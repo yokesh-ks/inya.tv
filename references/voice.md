@@ -5,12 +5,9 @@
 
 1. Install once, in an isolated venv (keeps its heavy deps — torch, transformers, etc. — off system Python):
    ```
-   python3 -m venv .venv_chatterbox
-   source .venv_chatterbox/bin/activate
-   pip install "setuptools==70.3.0" chatterbox-tts
+   bash scripts/setup_chatterbox.sh
    ```
-   The `setuptools==70.3.0` pin is **required**, not optional: `chatterbox-tts`'s `resemble-perth` watermarking dependency imports `pkg_resources`, which `setuptools>=81` dropped. With a newer `setuptools`, the import fails silently inside a `try/except ImportError`, and the real symptom only shows up later as `TypeError: 'NoneType' object is not callable` when `ChatterboxTTS.from_pretrained()` tries to build the watermarker — install the pin up front rather than debugging that error.
-   First run also downloads the model weights from Hugging Face (a few GB); it's cached after that, no GPU required (CPU works, just slower — ~10s per short sentence observed).
+   This creates `.venv_chatterbox`, pins `setuptools==70.3.0` (**required**, not optional: `chatterbox-tts`'s `resemble-perth` watermarking dependency imports `pkg_resources`, which `setuptools>=81` dropped — with a newer `setuptools` the import fails silently inside a `try/except ImportError`, and the real symptom only shows up later as `TypeError: 'NoneType' object is not callable` when `ChatterboxTTS.from_pretrained()` tries to build the watermarker), installs `chatterbox-tts`, and runs a smoke-test generation to download the model weights from Hugging Face (a few GB, cached after that; no GPU required — CPU works, just slower, ~10s per short sentence observed). Re-run it any time; it reuses an existing venv.
 2. Pick or clone a voice: Chatterbox supports zero-shot voice cloning from a short reference clip, or its built-in default voice. For a calm, friendly, matter-of-fact storyteller, use the default voice unless the user supplies a reference clip.
 3. Generate the narration **paragraph by paragraph** (one call per paragraph keeps pacing even and lets you redo one line) via the Chatterbox Python API, with the venv activated, saving each as `productions/<slug>/voice/part_XX.wav`:
    ```python
