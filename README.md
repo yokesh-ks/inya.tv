@@ -5,14 +5,14 @@ Makes "build-up" 3D explainer Reels/Shorts in the style reverse-engineered from
 each specific visual failure forces one smart fix, added to one continuous
 toon-outlined 3D world, until the ending reverses, loops or closes the system.
 
-Driven by the `stackup-shorts` Claude Code skill in [.agents/SKILL.md](.agents/SKILL.md),
+Driven by the `stackup-shorts` Claude Code skill in [AGENTS.md](AGENTS.md),
 which runs the full pipeline: idea scoring, script, voiceover (Chatterbox/ElevenLabs/
 Google AI Studio), HyperFrames/Three.js scene build, camera and graphics passes,
 music/SFX, snapshot review, and render.
 
 ## Layout
 
-- `.agents/` — the skill: references (`story-formula.md`, `visual-system.md`,
+- `AGENTS.md`, `references/`, `scripts/`, `research/`, `assets/` — the skill: references (`story-formula.md`, `visual-system.md`,
   `camera-direction.md`, `graphics-library.md`, `voice.md`, `engine-map.md`),
   scripts (`cut_gaps.py`, `voice_boost.py`, `find_music.py`, `find_sound.py`,
   `render_progress.sh`), research notes, and the shipped example engine

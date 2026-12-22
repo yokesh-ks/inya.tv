@@ -9,7 +9,7 @@ A **suburban corner in spring**, built as a dollhouse cutaway so the camera can 
 - **Hero color:** the robin family (an orange breast on the parents; the fledgling is speckled with an orange-brown hint). Everything else is pastel: pale blue sky, sage grass, cream walls.
 - **"You":** simple low-detail character, a **mustard-yellow hoodie** (our own, not his orange or red).
 - **Easter eggs:** our logo on the shoebox side and as a fridge magnet. 1–2 only.
-- **Look:** toon-flat, thick black outlines, paper grain. See `.agents/references/visual-system.md`.
+- **Look:** toon-flat, thick black outlines, paper grain. See `references/visual-system.md`.
 
 ## Beats
 | # | ~Time | Words (anchor) | Picture / action | Prop appears | Camera | Label / icon | SFX |
