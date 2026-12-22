@@ -8,6 +8,12 @@
    bash scripts/setup_chatterbox.sh
    ```
    This creates `.venv_chatterbox`, pins `setuptools==70.3.0` (**required**, not optional: `chatterbox-tts`'s `resemble-perth` watermarking dependency imports `pkg_resources`, which `setuptools>=81` dropped — with a newer `setuptools` the import fails silently inside a `try/except ImportError`, and the real symptom only shows up later as `TypeError: 'NoneType' object is not callable` when `ChatterboxTTS.from_pretrained()` tries to build the watermarker), installs `chatterbox-tts`, and runs a smoke-test generation to download the model weights from Hugging Face (a few GB, cached after that; no GPU required — CPU works, just slower, ~10s per short sentence observed). Re-run it any time; it reuses an existing venv.
+
+   To check the install actually produces real, non-silent audio (not just imports cleanly), run:
+   ```
+   bash scripts/test_chatterbox.sh
+   ```
+   It generates a short line, writes `/tmp/chatterbox_test.wav`, and fails if the output is empty, too short, or near-silent (peak amplitude < 0.01) — the failure mode that otherwise only surfaces later during a real production run.
 2. Pick or clone a voice: Chatterbox supports zero-shot voice cloning from a short reference clip, or its built-in default voice. For a calm, friendly, matter-of-fact storyteller, use the default voice unless the user supplies a reference clip.
 3. Generate the narration **paragraph by paragraph** (one call per paragraph keeps pacing even and lets you redo one line) via the Chatterbox Python API, with the venv activated, saving each as `productions/<slug>/voice/part_XX.wav`:
    ```python

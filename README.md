@@ -14,8 +14,8 @@ music/SFX, snapshot review, and render.
 
 - `AGENTS.md`, `references/`, `scripts/`, `research/`, `assets/` — the skill: references (`story-formula.md`, `visual-system.md`,
   `camera-direction.md`, `graphics-library.md`, `voice.md`, `engine-map.md`),
-  scripts (`setup_chatterbox.sh`, `cut_gaps.py`, `voice_boost.py`, `find_music.py`,
-  `find_sound.py`, `render_progress.sh`), research notes, and the shipped example engine
+  scripts (`setup_chatterbox.sh`, `test_chatterbox.sh`, `cut_gaps.py`, `voice_boost.py`,
+  `find_music.py`, `find_sound.py`, `render_progress.sh`), research notes, and the shipped example engine
   (`assets/example-baby-bird/`, `assets/engine/`).
 - `.claude/agents/` — subagents used in the pipeline (`beat-sheet-planner`,
   `fact-checker`, `scene-builder`, `snapshot-reviewer`).
