@@ -1,0 +1,13 @@
+# Python
+.venv_chatterbox/
+__pycache__/
+*.pyc
+
+# Node / HyperFrames
+node_modules/
+
+# OS
+.DS_Store
+
+# Productions (not committed)
+productions/
