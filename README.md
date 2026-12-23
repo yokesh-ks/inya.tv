@@ -17,6 +17,18 @@ skills under `.claude/skills/`.
   render.
 - More skills (e.g. an image generator) land here as they're built.
 
+Two more skills are vendored under a separate tree, `.agents/skills/`
+(tracked via `skills-lock.json`, pinned to a commit/hash per skill):
+
+- **last30days** (`.agents/skills/last30days/`) — researches a topic over
+  the last 30 days across Reddit, X, job boards, patents, podcasts, news
+  and more, and writes a briefing. Backed by the `src/research/` subsystem
+  (~150 files: per-source scrapers, auth/cookie extraction, synthesis and
+  storage) and `scripts/research.py`, `doctor.py`, `health.py`, and the
+  other research-specific scripts.
+- **carousel-creator** (`.agents/skills/carousel-creator/`) — plans,
+  renders and posts Instagram carousels via WoopSocial.
+
 ## Layout
 
 - `.claude/skills/<name>/` — each skill: its `SKILL.md` and anything
