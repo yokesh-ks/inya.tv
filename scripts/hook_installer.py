@@ -122,6 +122,11 @@ def _custom_hook_path(path: Path) -> Path:
     return path.parent.parent / ".config" / "last30days" / f"{path.parent.name}-brief-hook.json"
 
 
+def _is_relocated_hook_path(script: Path) -> bool:
+    """Recognize a hook script by its structural location under repo-root scripts/."""
+    return script.is_absolute() and script.parts[-2:] == ("scripts", HOOK_MARKER)
+
+
 def _handler_has_marker(handler: object, path: Path) -> bool:
     if not isinstance(handler, dict):
         return False
@@ -141,9 +146,7 @@ def _handler_has_marker(handler: object, path: Path) -> bool:
     if not command.endswith(f'{HOOK_MARKER}"'):
         return False
     script = Path(command.rsplit('"', 2)[-2])
-    if script != hook_script_path() and not (
-        script.is_absolute() and script.parts[-3:] == ("last30days", "scripts", HOOK_MARKER)
-    ):
+    if script != hook_script_path() and not _is_relocated_hook_path(script):
         return False
     return command in (_command_string(script), _command_string(script, "claude"))
 
