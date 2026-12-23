@@ -9,7 +9,7 @@ Curated external resources for building the Three.js/HyperFrames scenes in this 
   - [fontesk.com](https://fontesk.com/license/free-for-commercial-use,ofl-gpl/) — free fonts, commercial + personal use
   - [fontspace.com](https://www.fontspace.com/commercial-fonts) — 15,000+ free fonts for commercial use
 
-- **Shaders** (toon outline shader in `scene_template.html`, see `references/engine-map.md`)
+- **Shaders** (toon outline shader in `scene_template.html`, see `.claude/skills/build-up-shorts/references/engine-map.md`)
   - [glslsandbox.com](http://glslsandbox.com) — online GLSL shader creation
   - [shadertoy.com](https://www.shadertoy.com) — share and discover shaders
   - [spector.babylonjs.com](https://spector.babylonjs.com) — WebGL scene troubleshooting

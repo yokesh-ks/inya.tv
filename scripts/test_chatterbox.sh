@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Verify the Chatterbox voiceover path actually produces audio (see scripts/setup_chatterbox.sh,
-# references/voice.md Option A). Generates a short line and checks the output is a real, non-silent WAV.
+# .claude/skills/build-up-shorts/references/voice.md Option A). Generates a short line and checks the output is a real, non-silent WAV.
 # usage: bash scripts/test_chatterbox.sh
 set -euo pipefail
 
