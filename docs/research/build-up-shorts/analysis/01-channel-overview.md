@@ -43,6 +43,48 @@ Index file: `raw/reels_index.json`. Downloads, metadata and thumbnails: `raw/vid
 5. **Comments-per-like is highest on the twists** (human pet: 1 comment per 291 likes; puppy: 1 per 642). Absurd premise + real advice = debate + tagging friends.
 6. **Weak reels break a rule:** a tiny faceless subject (ant), hard cuts + short + no character (ATM), or no early danger (quiet-corner kittens).
 
+## Update — 2026-12-23 follow-up (live check via Chrome, logged in)
+
+Re-checked the profile 13 days after the snapshot above. The channel has grown to **28 posts, 154K followers**, and the bio now reads "I make 2.5D animations" (no longer pet-care-framed). Instagram shows **likes**, not plays, on this pass, so these numbers aren't directly comparable to the plays column above — but the *relative* ranking within this pass is a clean, same-metric signal the original analysis didn't have.
+
+Posts from the last ~2 weeks, by likes:
+
+| Title | Sub-format | Likes | Posted |
+|---|---|---|---|
+| If you build a drone, don't forget the gyroscope | Object build-up (mechanism) | **524K** | 12-13 |
+| How you build a Storm Chaser (tornado-chase truck) | Object build-up (vehicle) | **309K** | 12-12 |
+| Why does a grill need two holes (sources cited in caption) | Object build-up (mechanism) | **231K** | 12-09 |
+| Your switch 2 is actually a Gameboy 2! | Tech/nostalgia explainer | 44.4K | 12-19 |
+| How to live in a container | Habitat build-up | 25.3K | 12-18 |
+| If 2 cars box you, do this… | Safety PSA explainer | 21.6K | 12-20 |
+| From a Tiger to a Saber-Toothed Cat | Evolution/morph explainer | 12.5K | 12-18 |
+
+**This complicates finding #1 above.** On 2026-12-10 data, object/mechanism reels capped around 2M plays versus 17M for the best animal reel. Two weeks later, on likes, the three *best-performing* posts are all object/vehicle build-ups (drone, storm-chaser truck, grill), each several multiples ahead of the animal/myth/PSA posts from the same window. Whether this is a real format shift, an algorithm/reach change, or just this particular window favoring mechanical subjects isn't established from one snapshot — but it's enough to stop treating "objects cap low" as a safe assumption going forward. Re-check again before leaning hard on either conclusion.
+
+### Account-level growth curve (Social Blade + InsTrack, both checked 2026-12-23)
+
+This isn't just a per-post snapshot — the account's actual follower-growth and engagement-rate curve corroborates it, day by day:
+
+| Date | Followers | Daily gain | Engagement rate | What posted that day |
+|---|---|---|---|---|
+| 12-11 | 87,291 | +3,786 | 363.7% | — |
+| 12-12 | 91,627 | +4,336 | 353.5% | **Storm Chaser build (309K likes)** |
+| 12-13 | 99,181 | +7,554 | 344.4% | **Drone + gyroscope build (524K likes)** |
+| 12-14 | 126,820 | **+27,639** | 274.3% | (viral spread of the drone post) |
+| 12-15 | 135,278 | +8,458 | 279.0% | — |
+| 12-16 | 139,122 | +3,844 | 274.2% | — |
+| 12-17 | 141,732 | +2,610 | 172.8% | — |
+| 12-18 | 144,330 | +2,598 | 112.6% | Container home, Tiger→saber-tooth |
+| 12-19 | 147,272 | +2,942 | 113.6% | Switch 2 / Gameboy |
+| 12-20 | 149,918 | +2,646 | 112.7% | "If 2 cars box you" |
+| 12-21 | 152,329 | +2,411 | 82.2% | — |
+| 12-22 | 153,601 | +1,272 | 82.7% | — |
+| 12-23 | 154,148 | +547 | 82.5% | — |
+
+Social Blade's rolling-average view: 131% engagement rate, 201K average likes, Grade A, 1,904th overall SB rank, 89,833rd by engagement-rate rank (much stronger than its 383,815th follower-count rank — i.e. small-ish account, outsized engagement).
+
+**Reading it straight:** the account's single biggest growth day (+27,639 followers) landed the day *after* the drone/gyroscope mechanism build-up, on the tail of the storm-chaser build the day before. Daily engagement rate was at its peak (344–364%) across the two mechanism posts and has fallen by more than 4x (to ~82%) over the ten days since the channel moved on to PSA/myth/nostalgia explainers. That's a dated, measurable trend in the account's own numbers, not just a one-time comparison of a few posts' like-counts — it's the strongest evidence yet for the mechanism-build-up finding above, though it's still one account's one growth spike, not a controlled test.
+
 ## Quick links
 - Visual system: [02-visual-language.md](02-visual-language.md)
 - Script formula: [03-script-formula.md](03-script-formula.md)

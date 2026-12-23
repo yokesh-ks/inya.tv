@@ -23,7 +23,11 @@ Bonus: a real situation people face (found kittens, a pet giving birth), so they
 1. **Role-swap keeper** (12.4M / 6.9M): an unusual keeper looks after a familiar creature, or you look after an impossible one. Normal habits are described as strange animal behavior. Ends with a reversal.
 2. **Babies arc** (17M / 10.3M / 5.6M): newborns from day 1 to independence, with time skips, a mistakes ladder, and a title danger in the middle.
 3. **Self-sustaining system** (7.1M): each fix creates the next problem, ending in a closed loop where everything feeds everything.
-4. **Object build-up / teardown** (2–4M): the minimum machine → every part added for a reason. It works, but it tops out lower. Use it as a filler franchise.
+4. **Object build-up / teardown** (2–4M views historically, but see below): the minimum machine → every part added for a reason.
+
+**⚠ Re-check (2026-12-23):** a live pass of the channel 13 days after the original snapshot found the three best-performing *recent* posts (likes, not plays — not directly comparable to the ranking above) are all object/mechanism build-ups: a drone + gyroscope (524K likes), a storm-chaser truck build (309K), and "why does a grill need two holes" (231K) — each several times ahead of that window's animal/myth/PSA posts (12K–44K likes). That's the opposite of what the original 18-reel dataset showed.
+
+This is backed by the account's own growth curve, not just those three posts: Social Blade and InsTrack both show the channel's single biggest growth day (+27,639 followers in a day) landed right after the drone/gyroscope post, on the tail of the storm-chaser post the day before — and daily engagement rate has fallen from ~350% during those two mechanism posts to ~82% over the ten days since the channel moved to PSA/myth/nostalgia content. Don't treat "objects cap low" as settled; re-check again before the next big format bet, and treat object/mechanism build-ups as a live contender, not just filler. Detail: [01-channel-overview.md § Update — 2026-12-23](../analysis/01-channel-overview.md#update--2026-12-23-follow-up-live-check-via-chrome-logged-in).
 
 ## 20 original ideas (pre-scored)
 
@@ -50,7 +54,18 @@ Bonus: a real situation people face (found kittens, a pet giving birth), so they
 | 19 | How an elevator never falls | Object build-up | "If you tie a box to a rope and pull it up, you already have an elevator." | Safety brakes; ends with the cable cut and it stops | 8 |
 | 20 | Never raise ducklings without this ramp | Babies arc | "If ducklings hatch in your bathroom, the bathtub is already a pond." | Drowning risk (no oil yet), a ramp, a heat lamp | 10 |
 
-**Launch order:** 3 → 1 → 9 → 7 → 5 → 8 → 13 → 10. Alternate real-care reels (trust and shares) with impossible-pet reels (comments and reach). Turn any reel that pops into a series ("…your dragon gets a baby").
+### Mechanism/vehicle build-ups (added 2026-12-23, after the re-check above)
+
+Scored against the same rubric; these score lower on living-subject/care-instinct by design, but the re-check shows the sub-format itself may currently outperform — score them on naive-start, danger-beat and myth-flip strength instead, and fact-check every claim (cite sources in the caption, as @codebruh_ now does on the grill reel).
+
+| # | Title | Sub-format | Naive start (line 1) | Title / danger beat | Score |
+|---|---|---|---|---|---|
+| 21 | Why does a scuba tank need two valves | Object mechanism | "If you strap a tank of air to your back, you can already breathe underwater." | Single regulator fails underwater with no backup; the octopus/backup second stage | 9 |
+| 22 | Why a parachute needs a second, smaller chute | Object mechanism | "If you sew a sheet to some rope, you've already got a parachute." | Main chute streamers/fails to open; the pilot chute pulls it out | 9 |
+| 23 | Why does a fire extinguisher need a gauge AND a pin | Object mechanism | "If you fill a can with foam, you've already got a fire extinguisher." | Pressure drops silently over time (gauge), accidental discharge (pin) | 8 |
+| 24 | How a bike helmet actually stops a skull fracture | Object mechanism + myth | "If you put a plastic shell on your head, it's already a helmet." | The foam crush-zone myth, MIPS rotation layer, the one-crash-only rule | 9 |
+
+**Launch order:** 3 → 1 → 9 → 7 → 5 → 8 → 13 → 10, then alternate in a mechanism build-up (21–24) every third or fourth slot to test the re-check finding against our own numbers. Alternate real-care reels (trust and shares) with impossible-pet reels (comments and reach). Turn any reel that pops into a series ("…your dragon gets a baby").
 
 ## Titles and captions
 - Title = a warning pointing at the middle beat: **"Never [do X] to your [creature]"**, **"Your [creature] does NOT need [myth]"**, **"Before you [common action], do this.."**, **"Why does a [thing] need [weird part]"**.
