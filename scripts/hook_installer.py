@@ -42,7 +42,9 @@ _GROK_BOT_MESSAGE = (
 
 def hook_script_path() -> Path:
     """Return the canonical absolute path to capture_brief_hook.py."""
-    return (Path(__file__).resolve().parents[1] / HOOK_MARKER).resolve()
+    return (
+        Path(__file__).resolve().parents[1] / "src" / "research" / HOOK_MARKER
+    ).resolve()
 
 
 def _home_dir(home: Path | str | None) -> Path:
@@ -123,8 +125,8 @@ def _custom_hook_path(path: Path) -> Path:
 
 
 def _is_relocated_hook_path(script: Path) -> bool:
-    """Recognize a hook script by its structural location under repo-root scripts/."""
-    return script.is_absolute() and script.parts[-2:] == ("scripts", HOOK_MARKER)
+    """Recognize a hook script by its structural location under src/research/."""
+    return script.is_absolute() and script.parts[-3:] == ("src", "research", HOOK_MARKER)
 
 
 def _handler_has_marker(handler: object, path: Path) -> bool:
