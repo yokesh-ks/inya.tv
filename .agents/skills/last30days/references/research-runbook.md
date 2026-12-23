@@ -37,7 +37,7 @@ Common patterns:
 **Confirm the topic with a branded, truthful message. Build ACTIVE_SOURCES_LIST from the engine's own source diagnostic — do NOT infer availability by checking env vars or `.env`.** Run `--diagnose` to include runtime credentials such as macOS Keychain entries.
 
 ```bash
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --diagnose --include-research-backend
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --diagnose --include-research-backend
 ```
 
 `--include-research-backend` adds `research_backend` (`hosted` or `local`) to the diagnostic JSON. Include any requested `--corpus`, `--deep-research`, and `--perplexity-search-type` flags to account for local routing.
@@ -70,7 +70,7 @@ Use the `--diagnose` JSON `available_sources` array as `ACTIVE_SOURCES_LIST`. Di
 
 **Reddit backend pin:** Reddit defaults to the free keyless backend. With `SCRAPECREATORS_API_KEY`, ScrapeCreators Reddit **search** backfills when the free path returns **fewer than 5 items** (at most one backfill per distinct query, date window and subreddit set per run, roughly 10 API calls at default depth). To avoid that spend, suggest `LAST30DAYS_REDDIT_SC_MIN_ITEMS=0` (backfill only when the free path returns nothing; any other `<N>` backfills below N). If public Reddit is shallow, bot-gated, or missing nested comments, suggest `LAST30DAYS_REDDIT_BACKEND=scrapecreators` with the key to make ScrapeCreators primary, free path as fallback. Do not set these automatically for normal runs.
 
-**Doctor health check:** When the user asks for a health check ("is X working?", "why is a source missing?", "what's broken?", "did setup work?"), run `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" doctor` (append `--json` for the machine contract) and relay the audit and fix prescriptions. `doctor` renders a four-state audit (WORKING, TURNED ON - UNVERIFIED, NOT WORKING, COULD BE ON), one line per source, plus CLI health and backup/comment sub-lanes. `doctor --postmortem` reports what broke in the last run; use it right after a run that returned less than expected. `doctor --probe` runs a bounded live test of free and keyless sources (never credit-gated ones); a plain `doctor` auto-probes when there is no fresh run. **MANDATORY standing rule.** Before research that depends on login-backed sources (X via cookies, Reddit's ScrapeCreators backfill), consult `doctor --cached --json` — it serves the report cached at `~/.config/last30days/doctor-cache.json` within its TTL (`LAST30DAYS_DOCTOR_TTL` seconds, default 900) for the cost of one file read. Re-run live `doctor` only when the cache is stale or the previous run reported a degraded login-backed source. When X is in ACTIVE_SOURCES_LIST, announce its predicted backend from the report's `sources.x.active_backend` (e.g. "X will use: bird") in the pre-research status line.
+**Doctor health check:** When the user asks for a health check ("is X working?", "why is a source missing?", "what's broken?", "did setup work?"), run `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" doctor` (append `--json` for the machine contract) and relay the audit and fix prescriptions. `doctor` renders a four-state audit (WORKING, TURNED ON - UNVERIFIED, NOT WORKING, COULD BE ON), one line per source, plus CLI health and backup/comment sub-lanes. `doctor --postmortem` reports what broke in the last run; use it right after a run that returned less than expected. `doctor --probe` runs a bounded live test of free and keyless sources (never credit-gated ones); a plain `doctor` auto-probes when there is no fresh run. **MANDATORY standing rule.** Before research that depends on login-backed sources (X via cookies, Reddit's ScrapeCreators backfill), consult `doctor --cached --json` — it serves the report cached at `~/.config/last30days/doctor-cache.json` within its TTL (`LAST30DAYS_DOCTOR_TTL` seconds, default 900) for the cost of one file read. Re-run live `doctor` only when the cache is stale or the previous run reported a degraded login-backed source. When X is in ACTIVE_SOURCES_LIST, announce its predicted backend from the report's `sources.x.active_backend` (e.g. "X will use: bird") in the pre-research status line.
 
 When a repair is requested or doctor indicates a host-specific repair, return to the root **Source repair requested or indicated by doctor** gate and read `references/setup-wizard.md` in full before giving the applicable repair procedure or acting. A doctor result is not authorization to install tools, launch a browser, read cookies, or change configuration; follow the repair entry's consent and host restrictions. For a health-check-only request, relay the audit and repair guidance, then stop; do not fall through to topic planning or research.
 
@@ -615,8 +615,8 @@ For research topics matching administrative commands (for example `setup`), add 
 # SKILL_DIR is already bound to the directory containing the loaded root SKILL.md.
 # Never rebind it to this reference directory or search other installations.
 
-if [ ! -f "$SKILL_DIR/scripts/last30days.py" ]; then
-  echo "ERROR: scripts/last30days.py not found under SKILL_DIR=$SKILL_DIR" >&2
+if [ ! -f "$SKILL_DIR/../../../scripts/research.py" ]; then
+  echo "ERROR: ../../../scripts/research.py not found under SKILL_DIR=$SKILL_DIR" >&2
   echo "Re-check SKILL_DIR against the root SKILL.md loaded by the host; never use a reference directory." >&2
   exit 1
 fi
@@ -628,7 +628,7 @@ IFS= read -r -d '' RESEARCH_TOPIC <<'TOPIC_EOF' || true
 TOPIC_EOF
 # read reaches EOF without a NUL delimiter; drop the heredoc's final newline.
 RESEARCH_TOPIC=${RESEARCH_TOPIC%$'\n'}
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" "$RESEARCH_TOPIC" --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" --save-suffix=v3
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" "$RESEARCH_TOPIC" --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" --save-suffix=v3
 ```
 
 **If you ran Steps 0.55 and 0.75 (agent planning), replace the engine invocation above with this command and add the targeting flags before the heredoc:**
@@ -637,7 +637,7 @@ RESEARCH_TOPIC=${RESEARCH_TOPIC%$'\n'}
 # --plan - reads JSON from stdin. The quoted delimiter keeps apostrophes,
 # dollar signs, and backticks literal without a temporary file or cleanup.
 # Choose a delimiter that does not occur as a line in the JSON.
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" "$RESEARCH_TOPIC" --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" --save-suffix=v3 --plan - <<'PLAN_EOF'
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" "$RESEARCH_TOPIC" --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" --save-suffix=v3 --plan - <<'PLAN_EOF'
 {QUERY_PLAN_JSON_FROM_STEP_0.75}
 PLAN_EOF
 ```
@@ -645,7 +645,7 @@ PLAN_EOF
 When 2b or 2c finds URLs, send one JSON object containing the plan and evidence. Include each used source's matching flag and field. Serialize each value as JSON. Choose a quoted delimiter absent from the data. Omit unused flags and fields together. With one stdin flag, send its bare JSON as above.
 
 ```bash
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" "$RESEARCH_TOPIC" --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" --save-suffix=v3 --plan - --reddit-threads - --shortform-urls - <<'INPUT_EOF'
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" "$RESEARCH_TOPIC" --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" --save-suffix=v3 --plan - --reddit-threads - --shortform-urls - <<'INPUT_EOF'
 {
   "plan": {QUERY_PLAN_JSON_FROM_STEP_0.75},
   "reddit_threads": {"schema":"last30days-reddit-threads/1","topic":"{TOPIC}","threads":[{"url":"{THREAD_URL}"}]},

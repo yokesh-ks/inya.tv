@@ -32,11 +32,11 @@ IFS= read -r -d '' ORIGINAL_TOPIC <<'TOPIC_EOF' || true
 <original topic>
 TOPIC_EOF
 ORIGINAL_TOPIC=${ORIGINAL_TOPIC%$'\n'}
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --drill="$DRILL_TARGET" --followup-topic="$ORIGINAL_TOPIC" --followup-run="$FOLLOWUP_CACHE_ID"
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --drill="$DRILL_TARGET" --followup-topic="$ORIGINAL_TOPIC" --followup-run="$FOLLOWUP_CACHE_ID"
 ```
 
   The engine resolves a 1-based cluster number or fuzzy title/entity description from the matching `last-report.json` cache, re-researches only that cluster's contributing sources at deep depth, and merges and deduplicates the evidence. Relay the rendered **Original / Deeper** brief and use the cache ID from this drill for the next follow-up. If the drill emits no ID, clear the previous ID.
-- If they say **"verify freshness"**, **"check whether those facts are still current"**, or ask to gate action on current claims after a run → capture `ORIGINAL_TOPIC` via the same single-quoted heredoc pattern above and invoke `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --verify-freshness --followup-topic="$ORIGINAL_TOPIC" --followup-run="$FOLLOWUP_CACHE_ID"`. It loads the matching report cache, point-refetches only supported grounded data, updates the cached verdicts, and renders the compact Freshness Verification table. For a first-pass request, translate the intent into the normal engine invocation plus `--verify-freshness`. `LAST30DAYS_VERIFY_FRESHNESS=on` makes verification the default for topic runs.
+- If they say **"verify freshness"**, **"check whether those facts are still current"**, or ask to gate action on current claims after a run → capture `ORIGINAL_TOPIC` via the same single-quoted heredoc pattern above and invoke `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --verify-freshness --followup-topic="$ORIGINAL_TOPIC" --followup-run="$FOLLOWUP_CACHE_ID"`. It loads the matching report cache, point-refetches only supported grounded data, updates the cached verdicts, and renders the compact Freshness Verification table. For a first-pass request, translate the intent into the normal engine invocation plus `--verify-freshness`. `LAST30DAYS_VERIFY_FRESHNESS=on` makes verification the default for topic runs.
   GitHub star verdicts date the original count and the re-check by when each was read. Older reports can lack the original observation time.
 - If they say **"mark <topic> as covered"**, **"I covered X on the podcast"**, **"we published that article"**, or similar → capture `<topic name>` via a single-quoted heredoc (never interpolate untrusted topic names inside double quotes; choose a delimiter absent from the topic and strip the trailing newline) and place `--save-dir` before `--` so a leading `-` in the topic cannot be parsed as a flag:
 
@@ -45,11 +45,11 @@ IFS= read -r -d '' TOPIC_NAME <<'TOPIC_EOF' || true
 <topic name>
 TOPIC_EOF
 TOPIC_NAME=${TOPIC_NAME%$'\n'}
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --save-dir="${LAST30DAYS_MEMORY_DIR}" -- queue cover "$TOPIC_NAME"
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --save-dir="${LAST30DAYS_MEMORY_DIR}" -- queue cover "$TOPIC_NAME"
 ```
 
   (same `--save-dir` scoping as discovery runs - queue rows live in that directory's research.db). Covering requires the exact queued topic name; on an unknown name the engine exits 2 and points at `queue list` - relay that, run `queue list`, and offer the queued names instead of retrying with guesses.
-- If they say **"what's in my topic queue"**, **"what should I talk about next"**, **"show my content pipeline"**, or similar → invoke `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" queue list --save-dir="${LAST30DAYS_MEMORY_DIR}"` and relay the rendered list (uncovered surfaced topics with domain, surface count, and last-surfaced date). An empty queue is a valid answer - suggest a `/last30days trending` or domain discovery run to populate it. (These two bullets cover the in-session case, after a run is already in context. The same asks arriving cold - with no research run yet this session - are handled by the root-gated library/queue fast path, which runs the identical commands directly instead of falling into topic research.)
+- If they say **"what's in my topic queue"**, **"what should I talk about next"**, **"show my content pipeline"**, or similar → invoke `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" queue list --save-dir="${LAST30DAYS_MEMORY_DIR}"` and relay the rendered list (uncovered surfaced topics with domain, surface count, and last-surfaced date). An empty queue is a valid answer - suggest a `/last30days trending` or domain discovery run to populate it. (These two bullets cover the in-session case, after a run is already in context. The same asks arriving cold - with no research run yet this session - are handled by the root-gated library/queue fast path, which runs the identical commands directly instead of falling into topic research.)
 
 A drill that matches only local files stays local. For mixed clusters, remote queries use public evidence, and private drill context stays in local output.
 
@@ -146,10 +146,10 @@ Run only when the engine emitted `[last30days] STAR_OFFER: ...` on stderr during
 
 - **`STAR_OFFER: gh_ready:<login>` (modal host):** Ask once through the host's structured question tool (`AskUserQuestion` or equivalent): "Enjoying /last30days? Star `mvanhorn/last30days-skill` on GitHub as `@<login>`?" with two options: `Star on GitHub` and `Not now`.
   - Only if the user explicitly submits `Star on GitHub`, run:
-    `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --star-repo --expected-login "<login>"`
+    `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --star-repo --expected-login "<login>"`
   - Preselection, silence, cancel, timeout, or decline is never consent. Never star automatically, never retry a timed-out write, and never start `gh auth login`.
   - Relay the command's one-line outcome (or manual link if it could not star) separately from the report.
 - **`STAR_OFFER: link_only` (or non-modal host):** Add one short note separately after the invitation: `Enjoying /last30days? Star it on GitHub: https://github.com/mvanhorn/last30days-skill (shown once; set LAST30DAYS_NO_STAR_PROMPT=1 to disable)`. Never ask the user to log in to `gh`.
-- **Manual opt-out:** To dismiss permanently at any time without running research, run `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --dismiss-star-prompt` or set `LAST30DAYS_NO_STAR_PROMPT=1`.
+- **Manual opt-out:** To dismiss permanently at any time without running research, run `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --dismiss-star-prompt` or set `LAST30DAYS_NO_STAR_PROMPT=1`.
 
 ---

@@ -31,8 +31,8 @@ For a two-entity comparison, omit ` vs {TOPIC_C}` from the topic heredoc in eith
 # SKILL_DIR is already bound to the directory containing the loaded root SKILL.md.
 # Never rebind it to this reference directory or search other installations.
 
-if [ ! -f "$SKILL_DIR/scripts/last30days.py" ]; then
-  echo "ERROR: scripts/last30days.py not found under SKILL_DIR=$SKILL_DIR" >&2
+if [ ! -f "$SKILL_DIR/../../../scripts/research.py" ]; then
+  echo "ERROR: ../../../scripts/research.py not found under SKILL_DIR=$SKILL_DIR" >&2
   echo "Re-check SKILL_DIR against the root SKILL.md loaded by the host; never use a reference directory." >&2
   exit 1
 fi
@@ -71,7 +71,7 @@ cat >| "$COMPETITORS_PLAN_FILE" <<'PLAN_EOF'
 PLAN_EOF
 "${LAST30DAYS_PYTHON}" -I -m json.tool "$COMPETITORS_PLAN_FILE" >/dev/null || exit 2
 
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" "$COMPARISON_TOPIC" \
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" "$COMPARISON_TOPIC" \
   --emit=compact \
   --plan - \
   --save-dir="${LAST30DAYS_MEMORY_DIR}" \
@@ -121,7 +121,7 @@ PLAN_EOF
   "${LAST30DAYS_PYTHON}" -I -m json.tool "$COMPETITORS_PLAN_FILE" >/dev/null || exit 2
   COMPETITORS_PLAN_ARGS=(--competitors-plan "$COMPETITORS_PLAN_FILE")
 fi
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" "$COMPARISON_TOPIC" \
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" "$COMPARISON_TOPIC" \
   --emit=compact --auto-resolve \
   --save-dir="${LAST30DAYS_MEMORY_DIR}" --save-suffix=v3 \
   "${MAIN_TARGETING[@]}" \

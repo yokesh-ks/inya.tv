@@ -66,7 +66,7 @@ SLUG=$(printf '%s\n' "${TOPIC}" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '
 HTML_PATH=$(
   HTML_TMP=$(mktemp "${LAST30DAYS_MEMORY_DIR}/.last30days-html.XXXXXXXX") || exit "$?"
   trap 'rm -f -- "$HTML_TMP"' EXIT
-  "${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" "${TOPIC}" \
+  "${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" "${TOPIC}" \
     --emit=html \
     --cached-report \
     --synthesis-file "${SYNTHESIS_FILE}" \
@@ -134,7 +134,7 @@ When the user chooses the built-in `ht-ml.app` path, restore the saved `HTML_PAT
   [ -f "${SYNTHESIS_FILE:-}" ] || { printf '%s\n' 'The original synthesis draft is unavailable.' >&2; exit 1; }
   trap 'rm -f -- "$SYNTHESIS_FILE"' EXIT
   LAST30DAYS_PUBLISH_PASSWORD="${LAST30DAYS_PUBLISH_PASSWORD:-${PUBLISH_PASSWORD:-}}" \
-  "${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" "${TOPIC}" \
+  "${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" "${TOPIC}" \
     --emit=html \
     --cached-report \
     --synthesis-file "$SYNTHESIS_FILE" \

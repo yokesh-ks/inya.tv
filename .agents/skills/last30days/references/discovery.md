@@ -11,7 +11,7 @@ Read only for discovery/trending intent after any required onboarding. This is a
 ```bash
 # Global trending: --discover with NO domain. Domain trending: --discover "${DISCOVERY_DOMAIN}".
 printf 'Resolved save directory: <%s>\n' "$LAST30DAYS_MEMORY_DIR" >&2
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --discover --nominate-only --save-dir="${LAST30DAYS_MEMORY_DIR}"
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --discover --nominate-only --save-dir="${LAST30DAYS_MEMORY_DIR}"
 ```
 
   Relay nothing yet. Stdout is a judging digest - one line per nomination id (`n1`, `n2`, ...) plus the absolute path of the nominations bundle file it names (`discover-nominations.json` in the save dir). **READ that bundle file with your file-reading tool before judging**: its per-nomination evidence (full seed items with titles, snippets, URLs, engagement) is the judgment surface - the digest alone is not enough. If the sweep nominates nothing, leg 1 prints the "Nothing solid this window" brief directly: relay it verbatim and STOP - there are no legs 2-3.
@@ -39,7 +39,7 @@ printf 'Resolved save directory: <%s>\n' "$LAST30DAYS_MEMORY_DIR" >&2
 
 ```bash
 : "${LAST30DAYS_MEMORY_DIR?Restore the exact save directory captured in discovery leg 1}"
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --discover --judgments - --save-dir="${LAST30DAYS_MEMORY_DIR}" <<'JUDGE_EOF'
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --discover --judgments - --save-dir="${LAST30DAYS_MEMORY_DIR}" <<'JUDGE_EOF'
 {JUDGMENTS_JSON}
 JUDGE_EOF
 ```
@@ -67,7 +67,7 @@ JUDGE_EOF
 
 ```bash
 : "${LAST30DAYS_MEMORY_DIR?Restore the exact save directory captured in discovery leg 1}"
-"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --discover --finalize --angles - --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" <<'ANGLE_EOF'
+"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --discover --finalize --angles - --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}" <<'ANGLE_EOF'
 {ANGLES_JSON}
 ANGLE_EOF
 ```
@@ -78,5 +78,5 @@ ANGLE_EOF
   - ONE identical `--save-dir="${LAST30DAYS_MEMORY_DIR}"` threaded through all three commands. Capture the resolved value once through the runtime procedure before leg 1 and restore it unchanged for legs 2 and 3, even if configuration or working directory changes. The handoff files (`discover-nominations.json`, `discover-pending.json`) live in that directory; a different save dir on a later leg means the leg cannot find them. When saving is explicitly disabled with an empty value, all legs use the engine's config-directory handoff location; do not substitute the default memory directory.
   - Handoff files expire after one hour (TTL 3600s) - judge and finalize promptly, in the same session as the sweep.
   - Contract failures (missing/stale bundle or pending report, judgments/angles not bound to the current `bundle_id`, malformed file) exit 2 with the remedy named on stderr. Fix exactly what it names and re-run THAT leg.
-  - **Degradation rule:** if any leg fails twice (exit 2, invalid file, timeout), fall back to the one-shot `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/scripts/last30days.py" --discover [domain] --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}"` (Bash timeout 600000) and relay its brief - never leave the user with no output. Its one-shot heuristics note is expected on this path.
+  - **Degradation rule:** if any leg fails twice (exit 2, invalid file, timeout), fall back to the one-shot `"${LAST30DAYS_PYTHON}" "${SKILL_DIR}/../../../scripts/research.py" --discover [domain] --emit=compact --save-dir="${LAST30DAYS_MEMORY_DIR}"` (Bash timeout 600000) and relay its brief - never leave the user with no output. Its one-shot heuristics note is expected on this path.
   - **Hosts with shell-command time caps below ~8 minutes**, and users who ask for a fast/rough sweep: run the SAME protocol but add `--discover-shallow` to leg 1. That marks the bundle quick-tier, so leg 2 uses the faster shallow research pass (thinner cards, still quality-floored). Bare `--discover-shallow` outside the protocol keeps its existing one-shot meaning (listing evidence only) and belongs only on the fallback path.
