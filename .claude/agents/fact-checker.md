@@ -1,6 +1,6 @@
 ---
 name: fact-checker
-description: Use after the narration script is drafted and before voicing it. Verifies every claim, number and pet/safety fact in a stackup-shorts narration.md against a vet or reputable source, and writes productions/<date>-<slug>/facts.md. Cuts any beat it cannot verify instead of shipping unverified advice.
+description: Use after the narration script is drafted and before voicing it. Verifies every claim, number and pet/safety fact in a build-up-shorts narration.md against a vet or reputable source, and writes productions/<date>-<slug>/facts.md. Cuts any beat it cannot verify instead of shipping unverified advice.
 tools: WebSearch, Read, Write, Edit
 ---
 
