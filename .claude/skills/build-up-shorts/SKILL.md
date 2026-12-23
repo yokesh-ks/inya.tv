@@ -7,7 +7,7 @@ description: Make "build-up" 3D explainer Reels/Shorts in the style reverse-engi
 
 Turn a subject ("baby squirrel", "dragon", "elevator") into a finished 1080×1920 vertical reel, **100–150 s**, in the format that took @codebruh_ from 0 to 85M plays in 16 days.
 
-Research notes (if present, in `research/` next to this skill or `codebruh/` at the project root). Read them when you need evidence or examples:
+Research notes (if present, in `research/` at the repo root or `codebruh/` at the project root). Read them when you need evidence or examples:
 - `analysis/03-script-formula.md`: the script engine with measured numbers
 - `analysis/04-reel-breakdowns.md`: all 18 reels beat by beat, plus the pattern matrix
 - `analysis/02-visual-language.md`: camera, art style, text and icon system
@@ -28,10 +28,12 @@ A creature (or machine) starts with the **dumbest possible setup**, each **speci
 ## Requirements
 Node + `npx hyperframes`, Python 3, ffmpeg, a music/SFX source — **`scripts/find_music.py` + `scripts/find_sound.py`** (free, scriptable, no account, default) or the **Epidemic Sound** connector if connected — and a voice source — **Chatterbox** (local, open-source TTS, default; Claude makes the voice itself) or the **ElevenLabs connector** or Google AI Studio (the user makes it) if available. Load the `hyperframes` and `hyperframes-cli` skills for CLI details before the first render.
 
-Everything ships inside this skill:
+Shared repo-root infrastructure (paths relative to the repo root):
 - `assets/example-baby-bird/`: a complete shipped reel (scene_template.html + build.py + beats/facts/narration). **This is the engine: copy it and replace the scene-specific parts** (`references/engine-map.md`).
 - `assets/engine/`: hyperframes.json + package.json for the `video/` folder.
 - `scripts/`: `cut_gaps.py` (remove silences, optional speed-up), `voice_boost.py` (voice over the mix + limiter), `render_progress.sh`, `find_music.py` (search/download the CC0 music catalog), `find_sound.py` (search/download the CC0 SFX catalog).
+
+Skill-local (paths relative to this skill's own directory):
 - `references/`: `story-formula.md` (script), `visual-system.md` (look), **`camera-direction.md`** (camera angles + moves + placement rules), **`graphics-library.md`** (overlay + 3D graphic kit), **`voice.md`** (Chatterbox / ElevenLabs / AI Studio), `engine-map.md`.
 
 ## Pipeline

@@ -1,6 +1,6 @@
 ---
 name: snapshot-reviewer
-description: Use after each `npx hyperframes snapshot` pass, before rendering. Reads every contact sheet in a production's work/snaps/roundN/ against the AGENTS.md review checklist and reports concrete fixes (black frames, body-filled frames, arms over the subject, labels on faces, graphics density, cut violations).
+description: Use after each `npx hyperframes snapshot` pass, before rendering. Reads every contact sheet in a production's work/snaps/roundN/ against the build-up-shorts skill's review checklist and reports concrete fixes (black frames, body-filled frames, arms over the subject, labels on faces, graphics density, cut violations).
 tools: Read, Glob
 ---
 
