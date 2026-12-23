@@ -18,7 +18,7 @@ Used by any skill in this repo, always invoked relative to the repo root:
 - `scripts/` — audio/video helpers (`cut_gaps.py`, `voice_boost.py`,
   `find_music.py`, `find_sound.py`, `render_progress.sh`, Chatterbox
   setup/test scripts).
-- `research/` — reverse-engineering notes on source formats.
+- `docs/research/build-up-shorts/` — reverse-engineering notes on source formats.
 - `assets/` — shared fonts and example render engines.
 - `productions/` — one folder per finished piece of content (not committed —
   see `.gitignore`).

@@ -7,7 +7,7 @@ description: Make "build-up" 3D explainer Reels/Shorts in the style reverse-engi
 
 Turn a subject ("baby squirrel", "dragon", "elevator") into a finished 1080×1920 vertical reel, **100–150 s**, in the format that took @codebruh_ from 0 to 85M plays in 16 days.
 
-Research notes (if present, in `research/` at the repo root or `codebruh/` at the project root). Read them when you need evidence or examples:
+Research notes (if present, in `docs/research/build-up-shorts/` at the repo root). Read them when you need evidence or examples:
 - `analysis/03-script-formula.md`: the script engine with measured numbers
 - `analysis/04-reel-breakdowns.md`: all 18 reels beat by beat, plus the pattern matrix
 - `analysis/02-visual-language.md`: camera, art style, text and icon system

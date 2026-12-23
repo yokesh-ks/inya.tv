@@ -19,7 +19,7 @@ Score 0–2 each and make ≥ 9/12: **living subject with a face · care instinc
 | Self-sustaining system | 7.1M | Each fix creates the next problem; ends in a closed loop where everything feeds everything. |
 | Object build-up / teardown | 2–4M | The minimum machine → every part added for a reason, or an arms race (cheater vs machine). Filler franchise. |
 
-Pre-scored original ideas: `research/strategy/playbook.md`. **Never reuse his episodes** (puppy rail, human-pet terrarium, alien cat food, newborn human, etc.).
+Pre-scored original ideas: `docs/research/build-up-shorts/strategy/playbook.md`. **Never reuse his episodes** (puppy rail, human-pet terrarium, alien cat food, newborn human, etc.).
 
 ## 2. The engine (repeat 6–12 times)
 ```

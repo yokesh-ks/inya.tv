@@ -26,12 +26,14 @@ skills under `.claude/skills/`.
 - `.claude/agents/` — subagents shared across skills' pipelines
   (`beat-sheet-planner`, `fact-checker`, `scene-builder`,
   `snapshot-reviewer`).
-- `scripts/`, `research/`, `assets/` — shared infrastructure any skill can
-  use: scripts (`setup_chatterbox.sh`, `test_chatterbox.sh`,
-  `cut_gaps.py`, `voice_boost.py`, `find_music.py`, `find_sound.py`,
-  `render_progress.sh`), research notes, and shared assets (fonts, the
-  shipped example engine in `assets/example-baby-bird/`,
-  `assets/engine/`).
+- `scripts/`, `assets/` — shared infrastructure any skill can use: scripts
+  (`setup_chatterbox.sh`, `test_chatterbox.sh`, `cut_gaps.py`,
+  `voice_boost.py`, `find_music.py`, `find_sound.py`,
+  `render_progress.sh`), and shared assets (fonts, the shipped example
+  engine in `assets/example-baby-bird/`, `assets/engine/`).
+- `docs/research/build-up-shorts/` — reverse-engineering notes and the
+  idea-scoring playbook. `docs/Resource.md` — curated external Three.js/
+  HyperFrames resources.
 - `productions/<date>-<slug>/` — one folder per piece of content: script,
   beats, facts, deliverables (`<Title>.mp4`, `caption.txt`), and `work/`
   (intermediate scene, voice, music, sfx, render output). Not committed —
