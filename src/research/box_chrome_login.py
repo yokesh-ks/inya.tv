@@ -39,10 +39,12 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-SCRIPT_DIR = Path(__file__).parent.resolve()
-sys.path.insert(0, str(SCRIPT_DIR))
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
-from lib import chrome_cdp, env  # noqa: E402
+from src.research.auth import chrome_cdp
+from src.research.utils import env
 
 EXTRAS_CDP_PORT = chrome_cdp._BOX_CHROME_PORT
 LOGIN_URL = "https://x.com/login"

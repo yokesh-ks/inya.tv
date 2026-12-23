@@ -22,11 +22,13 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
-SCRIPT_DIR = Path(__file__).parent.resolve()
-sys.path.insert(0, str(SCRIPT_DIR))
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
-from lib import dedupe, entity_extract, schema
-from lib.private_files import prepare_private_sqlite_files
+from src.research.synthesis import dedupe
+from src.research.utils import entity_extract, schema
+from src.research.auth.private_files import prepare_private_sqlite_files
 
 DB_DIR = Path.home() / ".local" / "share" / "last30days"
 DB_PATH = DB_DIR / "research.db"

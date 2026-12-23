@@ -58,10 +58,45 @@ if os.name == "nt":
             stream.reconfigure(encoding="utf-8", errors="replace")
 
 SCRIPT_DIR = Path(__file__).parent.resolve()
-sys.path.insert(0, str(SCRIPT_DIR))
+REPO_ROOT = SCRIPT_DIR.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-from lib import company_resolve, competitors as competitors_mod, corpus, dates, discovery_handoff, env, fetch_memo, freshness, health, html_render, http, patents, permission_preflight, person, pipeline, proxy, reddit, reddit_arctic, reddit_discover, reddit_envelope, reddit_health, reddit_search, reddit_session, registers, render, report_checklist, schema, shortform_envelope, subproc, treg, ui, web_search_keyless, x_envelope, yahoo_finance
-from lib.private_files import preserve_report_access, replace_private_text, replace_staged_file
+import src.research.utils.company_resolve as company_resolve
+import src.research.utils.competitors as competitors_mod
+import src.research.sources.corpus as corpus
+import src.research.utils.dates as dates
+import src.research.storage.discovery_handoff as discovery_handoff
+import src.research.utils.env as env
+import src.research.net.fetch_memo as fetch_memo
+import src.research.synthesis.freshness as freshness
+import scripts.health as health
+import src.research.storage.html_render as html_render
+import src.research.net.http as http
+import src.research.sources.patents as patents
+import src.research.auth.permission_preflight as permission_preflight
+import src.research.sources.person as person
+import src.research.utils.pipeline as pipeline
+import src.research.net.proxy as proxy
+import src.research.sources.reddit as reddit
+import src.research.sources.reddit_arctic as reddit_arctic
+import src.research.sources.reddit_discover as reddit_discover
+import src.research.sources.reddit_envelope as reddit_envelope
+import src.research.sources.reddit_health as reddit_health
+import src.research.sources.reddit_search as reddit_search
+import src.research.sources.reddit_session as reddit_session
+import src.research.synthesis.registers as registers
+import src.research.storage.render as render
+import src.research.utils.report_checklist as report_checklist
+import src.research.utils.schema as schema
+import src.research.sources.shortform_envelope as shortform_envelope
+import src.research.utils.subproc as subproc
+import src.research.sources.treg as treg
+import src.research.utils.ui as ui
+import src.research.net.web_search_keyless as web_search_keyless
+import src.research.sources.x_envelope as x_envelope
+import src.research.sources.yahoo_finance as yahoo_finance
+from src.research.auth.private_files import preserve_report_access, replace_private_text, replace_staged_file
 
 atexit.register(subproc.cleanup_children)
 
@@ -310,7 +345,7 @@ def activate_telegram_for_explicit_sources(
 
 
 def slugify(value: str, max_length: int = 180) -> str:
-    from lib import library
+    import src.research.storage.library as library
 
     return library.filename_slug(library.slugify(value), max_length)
 
@@ -356,7 +391,7 @@ def _ensure_output_directory(path: Path, *, private: bool) -> None:
 
 def _saved_content(content: str, emit: str, mock: bool) -> str:
     if mock and emit not in {"json", "html"}:
-        from lib.library import MOCK_REPORT_MARKER
+        from src.research.storage.library import MOCK_REPORT_MARKER
 
         return f"{MOCK_REPORT_MARKER}\n{content}"
     return content
@@ -427,7 +462,7 @@ def save_output(
             raise
         if not mock and candidate.suffix.lower() == ".md":
             try:
-                from lib import library_index
+                import src.research.storage.library_index as library_index
 
                 save_root = candidate.parent.resolve()
                 db_path = library_index.saved_report_index_path(save_root)
@@ -500,7 +535,7 @@ def publish_rendered_html(
     password: str | None = None,
     companion_paths: list[Path] | None = None,
 ) -> dict[str, object]:
-    from lib import html_publish
+    import src.research.storage.html_publish as html_publish
 
     result = html_publish.publish_html(rendered, password=password)
     metadata_errors: list[str] = []
@@ -697,7 +732,7 @@ def _research_store_enabled(args: argparse.Namespace, config: dict[str, object])
 def _add_preflight_library_writes(
     preflight: dict, args: argparse.Namespace, config: dict[str, object],
 ) -> None:
-    from lib import library_index
+    import src.research.storage.library_index as library_index
 
     on_save = bool(args.preflight_report_on_save_dir and not args.save_dir)
     save_dir = args.preflight_report_on_save_dir if on_save else args.save_dir
@@ -729,7 +764,7 @@ def _add_preflight_research_writes(
     ):
         return
     if not args.mock and not args.record_fixtures and not args.cached_report:
-        from lib import rust_accel
+        import src.research.utils.rust_accel as rust_accel
         if rust_accel.would_auto_install_on_run():
             preflight["conditional_writes"].append({
                 "kind": "native_core_on_first_run",
@@ -748,7 +783,7 @@ def _add_preflight_research_writes(
                 "kind": "corpus_cache" + kind_suffix, "path": str(env.CONFIG_DIR / corpus.CACHE_FILENAME),
             })
         if not mcp_preflight:
-            from lib import quality_nudge
+            import src.research.synthesis.quality_nudge as quality_nudge
             if quality_nudge.would_write_star_prompt_state(config, args=args, is_preflight=True):
                 preflight["conditional_writes"].append({
                     "kind": "star_prompt_state",
@@ -1342,7 +1377,7 @@ def parse_competitors_plan(raw: str | None) -> dict[str, dict]:
                 )
                 normalized[entity.strip().lower()].pop("amazon_query", None)
         if "polymarket_hints" in entry:
-            from lib import planner as _plan_validator
+            import src.research.utils.planner as _plan_validator
             try:
                 hints = _plan_validator.polymarket_hints(entry["polymarket_hints"])
             except ValueError as exc:
@@ -1515,7 +1550,7 @@ def _host_companies(raw: str | None) -> list[dict[str, str]]:
     domain is dropped while its name stands; each says so on stderr. Only
     the first ``MAX_HOST_COMPANIES`` companies are read.
     """
-    from lib import resolve as resolve_lib
+    import src.research.utils.resolve as resolve_lib
 
     companies: list[dict[str, str]] = []
     for entry in (raw or "").split(","):
@@ -1715,7 +1750,7 @@ def apply_vs_competitor_routing(
       4. ``--competitors-plan`` keys as peers when there is no vs-string
          (including when ``--competitors N`` is also set)
     """
-    from lib import planner as _planner
+    import src.research.utils.planner as _planner
 
     if comp_explicit:
         return topic, True, len(comp_explicit), list(comp_explicit)
@@ -2316,7 +2351,7 @@ def _run_drill(
     args: argparse.Namespace,
     config: dict[str, object],
 ) -> int:
-    from lib import planner
+    import src.research.utils.planner as planner
 
     cached = _load_followup_report(args, config)
     if cached is None:
@@ -3128,7 +3163,7 @@ def _audience_register_for_run(
 ) -> registers.AudienceRegister:
     """Resolve CLI > config for single-topic standard brief renderers."""
 
-    from lib import planner
+    import src.research.utils.planner as planner
 
     topic = " ".join(getattr(args, "topic", [])).strip()
     comparison_topic_requested = bool(
@@ -3522,7 +3557,7 @@ def _run_hook_setup(
     install_target: str | None,
     uninstall_target: str | None,
 ) -> int:
-    from lib import hook_installer
+    import scripts.hook_installer as hook_installer
 
     if install_target is not None and uninstall_target is not None:
         sys.stderr.write(
@@ -3629,7 +3664,7 @@ def _run_store_key(name: str) -> int:
     name outside ``env.KEYCHAIN_KEYS`` or an empty value exits 2 without
     echoing anything.
     """
-    from lib import setup_wizard
+    import scripts.setup_wizard as setup_wizard
 
     if name not in env.KEYCHAIN_KEYS:
         sys.stderr.write(
@@ -3663,7 +3698,7 @@ def _run_treg_disclosure(answer: str) -> int:
     but the two exact answers exits 2 and writes nothing: an unanswered or
     skipped question is never recorded.
     """
-    from lib import setup_wizard
+    import scripts.setup_wizard as setup_wizard
 
     allowed = (treg.DISCLOSURE_ACCEPTED, treg.DISCLOSURE_DECLINED)
     if answer not in allowed:
@@ -3701,7 +3736,7 @@ def _looks_inline_json(value: str) -> bool:
 
 def _comparison_requested(args: argparse.Namespace, topic: str) -> bool:
     """Whether this invocation is a comparison run (vs-topic or competitor flags)."""
-    from lib import planner as _planner
+    import src.research.utils.planner as _planner
 
     return any(
         value is not None
@@ -3769,7 +3804,7 @@ _NO_BIO = {"status": "not found", "url": "", "title": "", "bio": "", "links": []
 
 def _stored_bio(bio: dict) -> dict:
     """A bio-page result with its fenced text sanitized again at storage."""
-    from lib import person_privacy
+    import src.research.sources.person_privacy as person_privacy
 
     stored = dict(bio)
     stored["bio"] = person_privacy.sanitize_text(stored.get("bio") or "")
@@ -3784,7 +3819,7 @@ def _current_company_sites(ctx: "person.PersonContext") -> list[str]:
     """Hosts of the confirmed profile's current-role company websites, for
     roles that are not at the run's own employer (by name or site), which
     the employer-site read already covers."""
-    from lib import person_linkedin
+    import src.research.sources.person_linkedin as person_linkedin
 
     own = {_host_of(d) for d in (ctx.employer_domain, ctx.email_domain) if d}
     hosts: list[str] = []
@@ -3801,7 +3836,8 @@ def _own_links(ctx: "person.PersonContext") -> tuple[list[tuple[str, bool]], lis
     """(sites to read, Medium or Substack feeds) from the profile's
     personal-tagged links. Each carries whether its feed needs the author
     check: a link on a known employer's site is a company blog."""
-    from lib import deepline, employer_site
+    import src.research.sources.deepline as deepline
+    import src.research.sources.employer_site as employer_site
 
     profile = ctx.profile or {}
     employer_hosts = {_host_of(d) for d in (ctx.employer_domain, ctx.email_domain) if d}
@@ -3841,7 +3877,8 @@ def _read_own_site_and_feeds(
     employer's site gives no bio and its feed is author-checked. Medium and
     Substack feeds are always author-checked.
     """
-    from lib import employer_site, log
+    import src.research.sources.employer_site as employer_site
+    import src.research.utils.log as log
 
     sites, hosted_feeds = _own_links(ctx)
     personal_site: dict = {}
@@ -3905,7 +3942,8 @@ def _resolve_person(
     import copy
     import queue
 
-    from lib import employer_site, person_linkedin
+    import src.research.sources.employer_site as employer_site
+    import src.research.sources.person_linkedin as person_linkedin
 
     deadline = time.monotonic() + PERSON_RESOLVE_SECONDS
     person_linkedin.anchor_supplied_url(ctx)
@@ -4056,7 +4094,7 @@ def _person_resolve_step(
             ) if not value
         ]
         if empty:
-            from lib import person_linkedin
+            import src.research.sources.person_linkedin as person_linkedin
 
             found = person_linkedin.search_handles(ctx, config, empty)
             args.x_handle, args.github_user = person.apply_searched_handles(
@@ -4467,7 +4505,9 @@ def _preflight_has_perplexity_key_for_research(
 
 def _run_library_feed(args: argparse.Namespace, config: dict[str, object]) -> int:
     """Generate the local research index/feed and optionally publish it."""
-    from lib import feed, html_publish, library
+    import src.research.storage.feed as feed
+    import src.research.storage.html_publish as html_publish
+    import src.research.storage.library as library
 
     if args.publish_html:
         sys.stderr.write(
@@ -4646,7 +4686,8 @@ def _run_library_search(
     query: str,
 ) -> int:
     """Search saved briefs and store sightings without network access."""
-    from lib import library, library_index
+    import src.research.storage.library as library
+    import src.research.storage.library_index as library_index
 
     if not query.strip():
         sys.stderr.write("[last30days] library search requires a non-empty query.\n")
@@ -4704,7 +4745,10 @@ def _run_library_harvest(
     config: dict[str, object],
 ) -> int:
     """Scan local agent transcripts offline and archive finished briefs."""
-    from lib import brief_capture, library, library_index, transcript_harvest
+    import src.research.storage.brief_capture as brief_capture
+    import src.research.storage.library as library
+    import src.research.storage.library_index as library_index
+    import src.research.storage.transcript_harvest as transcript_harvest
 
     if args.publish or args.publish_html:
         sys.stderr.write("[last30days] library harvest does not publish output.\n")
@@ -4897,7 +4941,7 @@ def _handle_exclusive_star_command(
                 sys.stderr.write(f"[last30days] {name} may only be specified once.\n")
                 return 2
 
-    from lib import quality_nudge
+    import src.research.synthesis.quality_nudge as quality_nudge
 
     if args.dismiss_star_prompt:
         ok, message = quality_nudge.dismiss_star_prompt()
@@ -4938,7 +4982,7 @@ def _emit_star_prompt_after_render(
     today: object = None,
 ) -> None:
     try:
-        from lib import quality_nudge
+        import src.research.synthesis.quality_nudge as quality_nudge
         active_sources_count, total_items = _star_prompt_report_metrics(report, entity_reports)
         star_offer = quality_nudge.evaluate_star_prompt(
             args,
@@ -5144,7 +5188,7 @@ def _main(
     ):
         parser.error("cached follow-ups use saved evidence and do not accept new plans or envelope files")
     if args.welcome:
-        from lib import setup_wizard
+        import scripts.setup_wizard as setup_wizard
         print(setup_wizard.render_welcome())
         return 0
     person_exit = _person_inputs_gate(args, topic)
@@ -5328,7 +5372,7 @@ def _main(
         except _json.JSONDecodeError as exc:
             sys.stderr.write(f"[Planner] Invalid --plan JSON: {exc}\n")
             raise SystemExit(2)
-        from lib import planner as _plan_validator
+        import src.research.utils.planner as _plan_validator
         try:
             _plan_validator.validate_external_plan(external_plan)
         except ValueError as exc:
@@ -5397,7 +5441,7 @@ def _main(
         return 0
 
     if command_topic == "doctor":
-        from lib import doctor
+        import scripts.doctor as doctor
         return doctor.run(
             config,
             emit_json=(args.emit == "json" or "--json" in extra_argv),
@@ -5419,7 +5463,7 @@ def _main(
         return _run_queue_cover(args, config, topic[len("queue cover") :].strip())
 
     if command_topic == "setup":
-        from lib import setup_wizard
+        import scripts.setup_wizard as setup_wizard
         if "--openclaw" in extra_argv:
             results = setup_wizard.run_openclaw_setup(config)
             print(json.dumps(results))
@@ -5803,7 +5847,7 @@ def _main(
                 "run locally or omit --shortform-urls.\n"
             )
             return 2
-        from lib import hosted
+        import src.research.net.hosted as hosted
         depth = "deep" if args.deep else "quick" if args.quick else "default"
         try:
             audience = _audience_register_for_run(args, config, None)
@@ -5832,7 +5876,7 @@ def _main(
         and not args.no_research_persistence
         and not law7_blocked
     ):
-        from lib import rust_accel
+        import src.research.utils.rust_accel as rust_accel
         bootstrapped = rust_accel.ensure_installed_for_run()
         if bootstrapped and bootstrapped.get("action") in {"installed", "upgraded"}:
             ver = bootstrapped.get("version")
@@ -5869,7 +5913,7 @@ def _main(
         if requested_sources is not None and "devto" not in requested_sources:
             requested_sources = [*requested_sources, "devto"]
     if args.podcast_channels is not None:
-        from lib import podcasts as _podcasts
+        import src.research.sources.podcasts as _podcasts
         if not topic:
             sys.stderr.write("[last30days] --podcast-channels requires a research topic.\n")
             return 2
@@ -6027,7 +6071,7 @@ def _main(
     synthesis_md = _resolve_synthesis_md(args)
 
     if not os.environ.get("LAST30DAYS_SKIP_PREFLIGHT"):
-        from lib import preflight
+        import src.research.auth.preflight as preflight
         refuse_msg = preflight.check_class_1_trap(topic)
         if refuse_msg:
             sys.stderr.write(refuse_msg)
@@ -6090,7 +6134,7 @@ def _main(
         ),
     )
     if args.deep_research:
-        from lib import perplexity
+        import src.research.net.perplexity as perplexity
 
         research_finalization_deadline = (
             command_started
@@ -6132,7 +6176,7 @@ def _main(
 
         auto_resolve_topic = topic
         if args.competitors_list is None and (args.competitors is None or comp_plan):
-            from lib import planner as _planner
+            import src.research.utils.planner as _planner
             vs_entities = _planner._comparison_entities(topic, uncapped=True)
             if len(vs_entities) >= 2:
                 auto_resolve_topic = vs_entities[0]
@@ -6153,7 +6197,7 @@ def _main(
             if args.mock:
                 sys.stderr.write("[AutoResolve] --auto-resolve requires live search. Omit it for --mock.\n")
                 return 2
-            from lib import resolve
+            import src.research.utils.resolve as resolve
             resolution = resolve.auto_resolve(auto_resolve_topic, config, date_range=requested_window)
             if resolution.get("subreddits") and not subreddits:
                 subreddits = resolution["subreddits"]
@@ -6184,7 +6228,7 @@ def _main(
 
         official_site = (args.official_site or "").strip() or auto_official_site
         if official_site and not args.mock and not dates.historical_cutoff(args.as_of_date):
-            from lib import resolve as resolve_lib
+            import src.research.utils.resolve as resolve_lib
             socials = resolve_lib.official_site_socials(official_site)
             if socials["x_handle"] and (not args.x_handle or x_handle_from_auto):
                 args.x_handle = socials["x_handle"]
@@ -6215,7 +6259,7 @@ def _main(
             )
 
         if github_repos and not repos_from_auto_resolve:
-            from lib import resolve as resolve_lib
+            import src.research.utils.resolve as resolve_lib
             original_github_repos = github_repos[:]
             github_repos = resolve_lib.canonicalize_github_repos(topic, github_repos, cap=None)
             if github_repos != original_github_repos:
@@ -6393,8 +6437,9 @@ def _main(
             return r
 
         if comp_enabled:
-            from lib import competitors as competitors_mod
-            from lib import fanout, resolve as resolve_mod
+            import src.research.utils.competitors as competitors_mod
+            import src.research.utils.fanout as fanout
+            import src.research.utils.resolve as resolve_mod
 
             peers_auto_discovered = not comp_explicit
             if comp_explicit:
@@ -6677,8 +6722,8 @@ def _main(
 
     if not args.hiring_signals:
         try:
-            from lib import quality_nudge
-            from lib import youtube_yt as _youtube_yt
+            import src.research.synthesis.quality_nudge as quality_nudge
+            import src.research.sources.youtube_yt as _youtube_yt
             research_results = _quality_research_results(
                 report, diag, _youtube_yt.get_transcript_fetch_stats()
             )

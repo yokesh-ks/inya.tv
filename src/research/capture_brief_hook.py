@@ -212,11 +212,12 @@ def _run_capture() -> None:
     if not text or "All agents reported back!" not in text or "last30days" not in text:
         return
 
-    scripts_dir = str(Path(__file__).resolve().parent)
-    if scripts_dir not in sys.path:
-        sys.path.insert(0, scripts_dir)
+    repo_root = str(Path(__file__).resolve().parents[2])
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
 
-    from lib import brief_capture, env
+    from src.research.storage import brief_capture
+    from src.research.utils import env
 
     if os.environ.get("LAST30DAYS_AUTO_CAPTURE") is None:
         file_env, project_env, _ = env._load_config_files(env.ConfigLoadPolicy())
@@ -240,7 +241,7 @@ def _run_capture() -> None:
     outcome = brief_capture.save_finished_brief(brief, save_dir)
     if outcome.status == "saved":
         try:
-            from lib import library_index
+            from src.research.storage import library_index
 
             save_root = Path(save_dir).expanduser().resolve()
             db_path = library_index.saved_report_index_path(save_root)

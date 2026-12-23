@@ -16,11 +16,14 @@ import tempfile
 import urllib.parse
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).parent.resolve()
-sys.path.insert(0, str(SCRIPT_DIR))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import store
-from lib import env as envlib, health, http, public_host, schema, usage
+from src.research import store
+from src.research.utils import env as envlib, schema, usage
+from src.research.net import http, public_host
+import scripts.health as health
 
 _parse_budget = store.parse_budget
 
@@ -407,7 +410,7 @@ def _research_topic(
         result = subprocess.run(
             [
                 sys.executable,
-                str(SCRIPT_DIR / "last30days.py"),
+                str(REPO_ROOT / "scripts" / "research.py"),
                 "--research-only",
                 "--emit=json",
                 "--json-profile=raw",

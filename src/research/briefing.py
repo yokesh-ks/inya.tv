@@ -20,11 +20,12 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).parent.resolve()
-sys.path.insert(0, str(SCRIPT_DIR))
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
-import store
-from lib.private_files import write_private_text
+from src.research import store
+from src.research.auth.private_files import write_private_text
 
 _parse_budget = store.parse_budget
 
