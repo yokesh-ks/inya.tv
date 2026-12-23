@@ -28,6 +28,8 @@ Two more skills are vendored under a separate tree, `.agents/skills/`
   other research-specific scripts.
 - **carousel-creator** (`.agents/skills/carousel-creator/`) — plans,
   renders and posts Instagram carousels via WoopSocial.
+- **ig-caption** (`.agents/skills/ig-caption/`) — writes and lints the
+  Instagram caption; `build-up-shorts` calls it at the delivery step.
 
 ## Layout
 

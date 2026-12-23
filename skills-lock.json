@@ -1,5 +1,12 @@
 {
   "skills": {
+    "ig-caption": {
+      "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "computedHash": "d1b6eb532690657cfb7a47228d486b6e8deda047ae03c017278860eeffc9fbbd",
+      "skillPath": "skills/ig-caption/SKILL.md",
+      "source": "Jakeschincariol/instagram-agent-skill",
+      "sourceType": "github"
+    },
     "instagram-carousel-skill": {
       "commit": "00722be062e804f8ff3ea4b031ebf139116b81e4",
       "computedHash": "c86a4b9cc016a5a5f8e70a4b8f123bc761fd963a7f8d3324c7458e221ed20f3e",
@@ -10,8 +17,8 @@
     "last30days": {
       "commit": "d95277f2d684b4004383158cd71772e82dfd5cdb",
       "computedHash": "477d7f43d71f1f4841eecc3d0491ec627c3e633c28734e422f404617735a86af",
-      "skillPath": "skills/last30days/SKILL.md",
-      "forkedFrom": "mvanhorn/last30days-skill@d95277f2d684b4004383158cd71772e82dfd5cdb"
+      "forkedFrom": "mvanhorn/last30days-skill@d95277f2d684b4004383158cd71772e82dfd5cdb",
+      "skillPath": "skills/last30days/SKILL.md"
     }
   },
   "version": 2

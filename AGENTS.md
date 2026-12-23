@@ -26,6 +26,11 @@ per skill, so updates are deliberate, not silent):
   writes, renders and posts Instagram carousels via WoopSocial; vendored
   from `social-media-skills/instagram-carousel-skill` (listed in
   `skills-lock.json` under that name).
+- **ig-caption** (`.agents/skills/ig-caption/SKILL.md`) — writes and lints
+  the Instagram caption (the visible-before-"...more" line, the one ask,
+  search terms, up to five hashtags) with `scripts/caption.py`; vendored from
+  `Jakeschincariol/instagram-agent-skill`. **`build-up-shorts`** invokes it
+  at the delivery step instead of writing `caption.txt` freehand.
 
 ## Shared infrastructure
 
