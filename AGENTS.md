@@ -1,21 +1,24 @@
 # inya.tv
 
-Social media content pipeline for inya.tv. Skills live under `.claude/skills/`,
-each one producing a specific kind of content end to end.
+Social media content pipeline for inya.tv, built as a set of skills that live
+under `.agents/skills/`, each producing a specific kind of content end to
+end. Every skill there is symlinked into `.claude/skills/` so Claude Code
+discovers and loads it.
 
 ## Skills
 
-- **build-up-shorts** (`.claude/skills/build-up-shorts/SKILL.md`) — turns a
-  subject into a finished "build-up" 3D explainer Reel/Short in the
-  @codebruh_ format (0 to 85M plays in 16 days). See that file for the full
-  pipeline, requirements and review checklist.
+- **build-up-shorts** (`.agents/skills/build-up-shorts/SKILL.md`, symlinked
+  at `.claude/skills/build-up-shorts`) — turns a subject into a finished
+  "build-up" 3D explainer Reel/Short in the @codebruh_ format (0 to 85M
+  plays in 16 days). See that file for the full pipeline, requirements and
+  review checklist. First-party: built in this repo, not vendored.
 - More skills (e.g. an image generator) land here as they're built.
 
 ### Vendored skills (`.agents/skills/`)
 
-Separate from the `.claude/skills/` tree above, `.agents/skills/` holds
-third-party skills pulled in via `skills-lock.json` (pinned to a commit/hash
-per skill, so updates are deliberate, not silent):
+Alongside `build-up-shorts`, `.agents/skills/` also holds third-party skills
+pulled in via `skills-lock.json` (pinned to a commit/hash per skill, so
+updates are deliberate, not silent):
 
 - **last30days** (`.agents/skills/last30days/SKILL.md`) — researches a topic
   over the last 30 days across many source types (Reddit, X, job boards,
