@@ -9,5 +9,11 @@ node_modules/
 # OS
 .DS_Store
 
-# Productions (not committed)
-productions/
+# Productions: keep source (scripts, markdown, html, json), ignore generated media
+productions/**/*.mp4
+productions/**/*.wav
+productions/**/*.mp3
+productions/**/*.png
+productions/**/*.jpg
+productions/**/*.jpeg
+productions/**/.hyperframes/
