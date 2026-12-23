@@ -16,6 +16,14 @@ How to get the @codebruh_ look. The working engine is `.claude/skills/build-up-s
 One row per beat: `anchor phrase | problem picture | fix prop(s) | label text + color | camera waypoint | icon | SFX`.
 Then design **one set** that can hold every fix: a laundry room corner, a backyard with a deck, a pond cross-section, a terrarium. Lay it out so the camera can glide between beat spots in under ~1.5 s. All props exist from t = 0 but stay hidden (scale 0) until their word.
 
+Make the camera waypoint and prop home position concrete, not just a move name —
+a production that only wrote "push in tight on the badge" left scene-builder to
+invent the actual position/target/fov on every beat, and redo it when a later
+snapshot round found the framing wrong. Give each waypoint an approximate
+position relative to the set's origin (or to the prop/character it frames), what
+it looks at, and an fov band; give each new prop a home position relative to
+existing set pieces, not just "pops in on its word".
+
 ## 2. Toon look
 - **Materials:** replace `MeshStandardMaterial` with `MeshToonMaterial` and a 3-step gradient map (a tiny DataTexture: `[90, 170, 255]`, `NearestFilter`). Keep colors flat and pastel: walls `#cfe3ee` / `#f2d9c9`, floors `#e9e4d8` with speckles. Give each scene **one saturated hero color** (the creature, the keeper's outfit).
 - **Lighting:** a HemisphereLight (intensity ~1.6) plus a soft DirectionalLight for the toon bands. Use few or no cast shadows; a dark ellipse "blob" under each character reads better. No ACES on toon: set `renderer.toneMapping = THREE.NoToneMapping`.
