@@ -194,7 +194,6 @@ _UTILS = {
     "transcribe": "transcribe",
     "windows_job": "windows_job",
     "job_boilerplate": "job_boilerplate",
-    "__init__": "__init__",
 }
 
 _DOMAIN_TABLES = {
@@ -213,6 +212,11 @@ for _domain, _table in _DOMAIN_TABLES.items():
 
 for _old_name, _new_stem in _SOURCES_JOB_BOARDS.items():
     MODULE_MAP[_old_name] = f"src.research.sources.{_new_stem}"
+
+# The lib-root __init__.py becomes the src.research package root itself
+# (src/research/__init__.py), not a file inside any domain subfolder -- it
+# is not part of the generic per-domain loop above.
+MODULE_MAP["__init__"] = "src.research"
 
 del _domain, _table, _old_name, _new_stem
 

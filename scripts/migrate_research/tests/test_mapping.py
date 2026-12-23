@@ -40,7 +40,11 @@ def test_every_lib_file_is_mapped():
 
 
 def test_no_module_maps_into_a_folder_named_research():
-    for dest in MODULE_MAP.values():
+    for name, dest in MODULE_MAP.items():
+        if name == "__init__":
+            # the lib-root __init__.py becomes the src.research package
+            # root itself, not a file inside some domain subfolder.
+            continue
         assert dest.startswith("src.research.")
         rest = dest[len("src.research.") :]
         assert ".research." not in f".{rest}."
@@ -48,6 +52,12 @@ def test_no_module_maps_into_a_folder_named_research():
 
 def test_relevance_module_maps_to_synthesis():
     assert MODULE_MAP["relevance"] == "src.research.synthesis.relevance"
+
+
+def test_lib_root_init_maps_to_package_root():
+    # the lib-root __init__.py is the package root itself (src/research/__init__.py),
+    # not a file inside utils/ or any other domain subfolder.
+    assert MODULE_MAP["__init__"] == "src.research"
 
 
 def test_job_boards_subfolder_preserved():
