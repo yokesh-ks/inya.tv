@@ -25,7 +25,7 @@ updates are deliberate, not silent):
   patents, podcasts, news, etc.) and writes a briefing; forked from
   `mvanhorn/last30days-skill`. Backed by the `src/research/` subsystem and
   several `scripts/` entries — see "Research pipeline" below.
-- **carousel-creator** (`.agents/skills/carousel-creator/SKILL.md`) — plans,
+- **ig-carousel** (`.agents/skills/ig-carousel/SKILL.md`) — plans,
   writes, renders and posts Instagram carousels via WoopSocial; vendored
   from `social-media-skills/instagram-carousel-skill` (listed in
   `skills-lock.json` under that name).

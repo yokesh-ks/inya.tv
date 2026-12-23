@@ -27,7 +27,7 @@ pinned to a commit/hash per skill):
   (~150 files: per-source scrapers, auth/cookie extraction, synthesis and
   storage) and `scripts/research.py`, `doctor.py`, `health.py`, and the
   other research-specific scripts.
-- **carousel-creator** (`.agents/skills/carousel-creator/`) — plans,
+- **ig-carousel** (`.agents/skills/ig-carousel/`) — plans,
   renders and posts Instagram carousels via WoopSocial.
 - **ig-caption** (`.agents/skills/ig-caption/`) — writes and lints the
   Instagram caption; `build-up-shorts` calls it at the delivery step.
