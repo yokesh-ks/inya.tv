@@ -49,6 +49,12 @@ Skip whichever of these the user has nothing for; don't block the cycle on evide
 doesn't exist yet. A first cycle with no history runs on `last30days` and the user's own sense
 of the channel alone, and says so.
 
+**Scope research to one domain, one topic at a time.** Planning and research happen inside a
+single chosen domain, never spanning several at once (see
+`docs/brand/domains.md` for the software-industry domain list). Run `last30days` for one topic,
+review what came back, then decide whether to
+move to the next topic — never fire it across several topics or domains in the same pass.
+
 ## Step 2: Decide the week
 
 Run `ig-plan`'s own decision logic for the Instagram side (it already reads
