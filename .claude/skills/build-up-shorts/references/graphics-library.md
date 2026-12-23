@@ -1,6 +1,6 @@
 # Graphics library (overlay + 3D graphic kit)
 
-Target density: **one new graphic every 1.5–3 s**, so the screen is never just "3D + caption" for more than 3 seconds. The baby-bird example has ~75 overlay events in 125 s, plus props that pop on words. All of these are already implemented in `assets/example-baby-bird/scene_template.html`. Copy them.
+Target density: **one new graphic every 1.5–3 s**, so the screen is never just "3D + caption" for more than 3 seconds. The baby-bird example has ~75 overlay events in 125 s, plus props that pop on words. All of these are already implemented in `.claude/skills/build-up-shorts/examples/baby-bird/scene_template.html`. Copy them.
 
 ## 1. The overlay system
 ```js

@@ -1,6 +1,6 @@
 # Camera direction (one continuous camera, no cuts)
 
-The camera is the editor. With zero cuts, every "shot change" is a glide, so camera work carries the pacing that cuts would normally give. These rules come from building and reviewing a full 125 s reel (the baby-bird example in `assets/example-baby-bird/`) frame by frame.
+The camera is the editor. With zero cuts, every "shot change" is a glide, so camera work carries the pacing that cuts would normally give. These rules come from building and reviewing a full 125 s reel (the baby-bird example in `.claude/skills/build-up-shorts/examples/baby-bird/`) frame by frame.
 
 ## 1. The keyframe system (as built in the engine)
 ```js

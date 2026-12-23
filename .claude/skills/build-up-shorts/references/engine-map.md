@@ -1,6 +1,6 @@
 # Engine map: reuse the baby-bird engine for any new reel
 
-`assets/example-baby-bird/` is a complete, shipped 125 s reel (toon Three.js world inside HyperFrames). Copy both files into a new production folder and replace only the scene-specific parts.
+`.claude/skills/build-up-shorts/examples/baby-bird/` is a complete, shipped 125 s reel (toon Three.js world inside HyperFrames). Copy both files into a new production folder and replace only the scene-specific parts.
 
 ## build.py (Python)
 | Section | Reuse? | What to change |

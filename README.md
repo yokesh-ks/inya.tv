@@ -30,7 +30,7 @@ skills under `.claude/skills/`.
   (`setup_chatterbox.sh`, `test_chatterbox.sh`, `cut_gaps.py`,
   `voice_boost.py`, `find_music.py`, `find_sound.py`,
   `render_progress.sh`), and shared assets (fonts, the shipped example
-  engine in `assets/example-baby-bird/`, `assets/engine/`).
+  engine in `.claude/skills/build-up-shorts/examples/baby-bird/`, `assets/engine/`).
 - `docs/research/build-up-shorts/` — reverse-engineering notes and the
   idea-scoring playbook. `docs/Resource.md` — curated external Three.js/
   HyperFrames resources.

@@ -1,6 +1,6 @@
 # Visual system (build-up reels)
 
-How to get the @codebruh_ look. The working engine is `assets/example-baby-bird/` (see `engine-map.md`); everything is a pure function of `t`. For camera work read `camera-direction.md`; for overlays and 3D graphics read `graphics-library.md`.
+How to get the @codebruh_ look. The working engine is `.claude/skills/build-up-shorts/examples/baby-bird/` (see `engine-map.md`); everything is a pure function of `t`. For camera work read `camera-direction.md`; for overlays and 3D graphics read `graphics-library.md`.
 
 ## Contents
 1. Beat sheet → world plan
