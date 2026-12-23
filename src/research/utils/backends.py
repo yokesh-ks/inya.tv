@@ -241,7 +241,7 @@ def _probe_bird(config: Dict[str, Any]) -> BackendFinding:
             name="bird",
             status=health.MISSING,
             detail="vendored bird-search client not found",
-            prescription="reinstall the skill (npx skills add . -g -y) to restore lib/vendor/bird-search",
+            prescription="reinstall the skill (npx skills add . -g -y) to restore assets/vendor/bird-search",
             requires=requires,
         )
     node = health.probe_dependency("node")

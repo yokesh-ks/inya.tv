@@ -2,7 +2,7 @@
 
 Uses a vendored subset of @steipete/bird v0.8.0 (MIT License) to search X
 via Twitter's GraphQL API. No external `bird` CLI binary needed - just Node.js.
-See scripts/lib/vendor/bird-search/package.json for authoritative version.
+See assets/vendor/bird-search/package.json for authoritative version.
 """
 
 import json
@@ -44,7 +44,7 @@ def _first_of(*values):
             return v
     return None
 
-_BIRD_SEARCH_MJS = Path(__file__).parent / "vendor" / "bird-search" / "bird-search.mjs"
+_BIRD_SEARCH_MJS = Path(__file__).resolve().parents[3] / "assets" / "vendor" / "bird-search" / "bird-search.mjs"
 
 DEPTH_CONFIG = {
     "quick": 12,
