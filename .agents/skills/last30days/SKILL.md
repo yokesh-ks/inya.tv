@@ -35,7 +35,6 @@ metadata:
         - python3
     primaryEnv: SCRAPECREATORS_API_KEY
     files:
-      - "scripts/*"
       - "references/*"
     homepage: https://github.com/mvanhorn/last30days-skill
     tags:
@@ -261,4 +260,4 @@ After the response and required citations, stop and wait unless governing instru
 - HN and Polymarket need no key; TikTok/Instagram prefer `SCRAPECREATORS_API_KEY` (10,000 free calls, then PAYG), else `yt-dlp`; `LAST30DAYS_REDDIT_BACKEND=scrapecreators` makes it primary
 - Agent hosts invoke the slash-command skill contract; `--agent` is skill-level guidance, not a Python CLI flag
 
-**Bundled scripts:** `scripts/last30days.py`, the `lib` folder, and `lib/vendor/bird-search` (MIT). Review before first use.
+**Bundled scripts:** this skill's code is no longer self-contained — it now lives at repo-root `scripts/research.py`, repo-root `src/research/`, and repo-root `assets/vendor/bird-search/` (MIT), not under this skill's own folder. Review before first use.

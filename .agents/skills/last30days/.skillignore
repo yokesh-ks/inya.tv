@@ -9,15 +9,8 @@ __pycache__/
 *.pyc
 assets/
 agents/
-scripts/build-skill.sh
-scripts/compare.sh
-scripts/evaluate_search_quality.py
-scripts/reddit_canary.py
-scripts/test_device_auth.py
-scripts/test-v1-vs-v2.sh
-scripts/verify_v3.py
-scripts/x_lane_parity.py
 
-# Keep visible to install-time security scans: installed credential helpers
-# (`scripts/setup-keychain.sh`, `scripts/setup-pass.sh`) and the vendored X
-# client (`scripts/lib/vendor/`).
+# The skill's dev/eval/packaging scripts and vendored X client moved to
+# repo-root `scripts/` and `assets/vendor/bird-search/` respectively; Hermes
+# scans only this skill directory, so those paths are no longer reachable
+# from here and no longer need entries in this file.

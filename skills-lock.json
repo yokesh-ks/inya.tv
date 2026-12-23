@@ -11,8 +11,7 @@
       "commit": "d95277f2d684b4004383158cd71772e82dfd5cdb",
       "computedHash": "477d7f43d71f1f4841eecc3d0491ec627c3e633c28734e422f404617735a86af",
       "skillPath": "skills/last30days/SKILL.md",
-      "source": "mvanhorn/last30days-skill",
-      "sourceType": "github"
+      "forkedFrom": "mvanhorn/last30days-skill@d95277f2d684b4004383158cd71772e82dfd5cdb"
     }
   },
   "version": 2
