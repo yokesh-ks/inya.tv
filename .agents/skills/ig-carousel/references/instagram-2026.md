@@ -13,8 +13,9 @@ quarter.*
 - **The profile grid shows 3:4** (since January 2025), so 4:5 posts lose a thin strip on each
   side in the grid.
 - **Hashtags:** at most 5 per post (Instagram's @creators account, December 2025).
-- **Through the API you can't add music** to a carousel. Alt text and collaborators exist in
-  Meta's API but WoopSocial doesn't set them yet; add them in the app after posting.
+- **Through the API you can't add music** to a carousel. This skill has no posting path of any
+  kind (manual upload only), so alt text and collaborators are always added in the app after
+  posting, never by a tool.
 - Reported since March 2026: the app lets you reorder or remove slides after posting.
 
 ## What Instagram has said about reach
@@ -45,6 +46,6 @@ Nobody can promise reach. Say what Instagram has said, never a multiplier.
   report per slide.
 - The app shows more for carousels (for example which slide was viewed most). Ask the user to
   read it there when it matters.
-- WoopSocial stores the lifetime numbers it collects (views, likes, comments, saves, shares,
-  unique impressions) with a collection date. Collection runs on its own schedule; a missing
-  number means "not reported", not zero.
+- Nothing here collects numbers automatically. The user reads them from Instagram's own
+  Insights (screenshots or numbers, with the date they looked) and reports them back for
+  `carousels.md`; a number they didn't see is "not reported", not zero.

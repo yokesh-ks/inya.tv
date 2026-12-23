@@ -18,8 +18,17 @@ Claude Code discovers and loads it.
   render. First-party — built in this repo, not vendored.
 - More skills (e.g. an image generator) land here as they're built.
 
-Two more skills are vendored alongside it (tracked via `skills-lock.json`,
-pinned to a commit/hash per skill):
+- **inya-cycle** — InyaTv's weekly cross-platform control room: decides what
+  gets made next for YouTube and Instagram together and routes each piece to
+  the skill that makes it. Routes only, makes nothing itself. First-party.
+
+No skill in this repo posts, uploads or schedules anything on any platform, and none depends on
+a paid or third-party API — every pipeline ends at a finished package in
+`productions/<date>-<slug>/` that the user posts themselves.
+
+More skills are vendored from upstream alongside the first-party ones, some adapted (stripped
+of any posting step or paid API, state redirected into the repo — see `AGENTS.md` for exactly
+what changed in each):
 
 - **last30days** (`.agents/skills/last30days/`) — researches a topic over
   the last 30 days across Reddit, X, job boards, patents, podcasts, news
@@ -27,10 +36,23 @@ pinned to a commit/hash per skill):
   (~150 files: per-source scrapers, auth/cookie extraction, synthesis and
   storage) and `scripts/research.py`, `doctor.py`, `health.py`, and the
   other research-specific scripts.
-- **ig-carousel** (`.agents/skills/ig-carousel/`) — plans,
-  renders and posts Instagram carousels via WoopSocial.
+- **ig-carousel** (`.agents/skills/ig-carousel/`) — plans, writes and
+  renders Instagram carousels, delivering the finished slides and caption
+  locally (adapted: no posting step).
 - **ig-caption** (`.agents/skills/ig-caption/`) — writes and lints the
   Instagram caption; `build-up-shorts` calls it at the delivery step.
+- **ig-plan** (`.agents/skills/ig-plan/`) — the Instagram-side weekly plan:
+  what to post, which format, when.
+- **ig-audit** (`.agents/skills/ig-audit/`) — post-mortem on InyaTv's own
+  past Instagram posts, from numbers the user pastes in.
+- **ig-viral** (`.agents/skills/ig-viral/`) — turns reels the user has
+  browsed to into a ranked swipe file.
+- **ig-human** (`.agents/skills/ig-human/`) — strips AI-slop phrasing and
+  invisible Unicode out of any draft before it's shown as final.
+- **youtube-skill** (`.agents/skills/youtube-skill/`) — packages a finished
+  video for YouTube (title, description, chapters, tags, thumbnails,
+  captions) and delivers it locally for the user to upload by hand
+  (adapted: no upload step, no paid transcription/ranking API).
 
 ## Layout
 

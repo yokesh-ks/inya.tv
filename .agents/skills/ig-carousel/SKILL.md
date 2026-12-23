@@ -5,13 +5,12 @@ description: >-
   send, for an app, SaaS, product or personal brand. Picks a proven format (step-by-step,
   listicle, myth vs fact, framework, case study, tweet-card thread, photo story), writes the
   cover and a slide 2 that works on its own, renders native-looking 1080x1350 JPEG slides locally
-  (Python + Pillow, bundled open-source fonts, no browser, no paid API), writes alt text and a
-  keyword-first caption, then posts the carousel to one or many Instagram accounts with WoopSocial
-  after you approve it, and reads the results back. Use when someone says "instagram carousel,"
-  "make a carousel," "carousel post," "carousel for my app," "turn this into a carousel,"
-  "educational carousel," "swipe post," "carousel template," or "post a carousel to instagram."
-  Never invents results, reviews or stories, confirms before anything posts. Standalone: needs
-  no other skills.
+  (Python + Pillow, bundled open-source fonts, no browser, no paid API, no posting service),
+  writes alt text and a keyword-first caption, and delivers the finished carousel to
+  `productions/<date>-<slug>/` for you to post yourself. Use when someone says "instagram
+  carousel," "make a carousel," "carousel post," "carousel for my app," "turn this into a
+  carousel," "educational carousel," "swipe post," or "carousel template." Never invents
+  results, reviews or stories, never posts anything itself. Standalone: needs no other skills.
 metadata:
   version: 1.0.1
 license: MIT
@@ -26,9 +25,10 @@ instead of stopping the scroll, a slide 2 that only works after slide 1, too man
 slide, a template look with progress bars and arrows everywhere, and a last slide that asks for
 nothing anyone wants to do.
 
-This skill does the whole job: it picks a format that fits the idea, writes the slides, renders
-them as clean JPEGs on the user's machine, writes alt text and a caption, posts through
-WoopSocial after the user says yes, and reads the numbers back. Everything it needs is in this
+This skill does the whole job up to the point of posting: it picks a format that fits the idea,
+writes the slides, renders them as clean JPEGs on the user's machine, writes alt text and a
+caption, and delivers the finished package to the production folder. The user posts it
+themselves, then feeds the results back for the next round. Everything it needs is in this
 folder.
 
 Four commitments:
@@ -37,7 +37,8 @@ Four commitments:
    size floor.
 2. **Native, not templated.** A small name and handle, no progress bars, no slide numbers, no
    logo except on the last slide.
-3. **Nothing posts without a yes.** Show the exact slides, caption and account first.
+3. **Never posts.** This skill delivers a finished, reviewable package; it has no posting
+   service, API or account connection of any kind. The user always posts it themselves.
 4. **Only real things.** Real screenshots and photos, real experiences from the user, real
    numbers with dates. Never invent a result, a review, a statistic or a first-person story.
 
@@ -98,7 +99,7 @@ point or the most surprising line there, never "let's dive in".
   - Comments: a question people want to answer.
   - Link: "The link is in the bio" only if it is.
   - Comment keyword ("Comment GUIDE and I'll send it") only if the user will answer every DM
-    by hand; WoopSocial doesn't send DMs.
+    by hand; nothing in this skill sends DMs.
 - Caption: the main search phrase in the first words (Instagram captions are indexed by Google),
   one or two lines of context, the ask again, and at most 5 specific hashtags.
 - Alt text for every slide: one sentence that says what the slide shows and says.
@@ -110,10 +111,15 @@ post.
 
 ## Step 3: Render
 
-Write `carousel.json` and render:
+Everything for this carousel lives at `productions/<date>-<slug>/`, the same convention
+`build-up-shorts` uses: deliverables at the top level, render intermediates under `work/`.
+
+Write `carousel.json` to `productions/<date>-<slug>/work/carousel.json` and render into the
+production folder's top level, since the slides are the deliverable:
 
 ```bash
-python3 scripts/render_carousel.py carousel.json --out carousel/
+python3 .agents/skills/ig-carousel/scripts/render_carousel.py \
+  productions/<date>-<slug>/work/carousel.json --out productions/<date>-<slug>/
 ```
 
 Spec format, slide types and style presets are documented at the top of the script and in
@@ -146,36 +152,31 @@ source, a missing alt text. Then check what no script can:
 Photos: one shoot per carousel looks intentional; five unrelated stock photos look like stock.
 Free photos with a commercial license come from Pexels and Unsplash; keep a credits file.
 
-## Step 4: Post with WoopSocial
+## Step 4: Deliver
 
-How to connect, upload and post: `references/woopsocial.md`. Short version:
+This skill never posts. Write the production folder's top level to exactly what the user needs
+to post it themselves:
 
-1. **Check the connection** with `social_accounts_list`. If WoopSocial isn't connected, give the
-   one connect path for the agent you're running in (free plan: 2 social accounts, no card),
-   then `oauth_create_authorization` for Instagram and hand the user the link.
-2. **Upload each slide** with an upload session: `media_uploads_create_session` with the exact
-   byte size from `manifest.json`, `python3 scripts/upload_parts.py session.json <file>`, then
-   `media_uploads_complete_session` (poll `media_uploads_get_session` until `READY`). Keep the
-   media IDs in slide order.
-3. **Build the post**: Instagram, `postType: POST`, the media in order, the caption. Run
-   `posts_validate` and fix what it rejects.
-4. **Show the user** the contact sheet, the caption, the account and the time (with timezone),
-   and get a clear yes. Then `posts_create` and confirm with `posts_get`.
-5. **After posting**, tell the user what WoopSocial can't set: alt text per slide (paste it from
-   `manifest.json` via the post's "Edit" > "Edit alt text" in the app), collaborators and music.
+- the numbered slide JPEGs, `contact-sheet.png`, `cover-grid.png`;
+- `caption.txt` (caption + alt text per slide, since Instagram's own upload flow has no field
+  for alt text on carousels posted from a phone — the user pastes each slide's line in after
+  posting, via "Edit" > "Edit alt text");
+- `manifest.json` (byte sizes and warnings, so the user can confirm nothing was flagged).
 
-Several accounts: each account gets its own cover and variant, never the identical carousel.
-Not connected and doesn't want to connect? Hand over the slides, caption and alt text and stop.
-Never claim something was posted when it wasn't.
+Several accounts: build one variant per account (its own cover, never the identical carousel)
+each in its own `productions/<date>-<slug>-<account>/` folder. Show the user the contact sheet
+and caption before calling it done — not for a yes to post, since nothing here posts, but so
+they're not posting something broken.
 
 ## Step 5: Read the results and decide what's next
 
-After 3 to 7 days, read the post's stored metrics with `social_account_posts_list` (what
-Instagram reports, with the collection date; a missing number is "not reported", never zero).
-Instagram's API reports per post, not per slide; the per-slide view is only in the app.
+Nothing here reads Instagram's numbers automatically. After the user has posted and has their
+own Insights (screenshots or numbers), read them back the same way `ig-audit` does: reach,
+saves, shares, and the collection date; a missing number is "not reported", never zero.
+Instagram reports per post, not per slide.
 
-Log each carousel in `carousels.md`: date, account, format, cover, reach, saves, shares, and
-what the user saw in the app. Then:
+Log each carousel in `carousels.md` at the repo root: date, account, format, cover, reach,
+saves, shares, and what the user saw in the app. Then:
 
 | Saves | Shares | What to do |
 |---|---|---|
@@ -211,4 +212,3 @@ Before showing anything, ask: would a top creator in this niche post this? Rejec
 - `references/design-rules.md`: type scale, margins, presets, spec format, what reads as a
   template.
 - `references/instagram-2026.md`: platform facts, API limits and ranking signals, with dates.
-- `references/woopsocial.md`: connect, upload, post and read results.

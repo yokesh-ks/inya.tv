@@ -5,6 +5,11 @@ under `.agents/skills/`, each producing a specific kind of content end to
 end. Every skill there is symlinked into `.claude/skills/` so Claude Code
 discovers and loads it.
 
+No skill in this repo posts, uploads or schedules anything on any platform, and none depends
+on a paid or third-party API. Every pipeline ends at a finished, reviewable package in
+`productions/<date>-<slug>/`; the user always posts it themselves, then feeds the results back
+by hand for the next cycle.
+
 ## Skills
 
 - **build-up-shorts** (`.agents/skills/build-up-shorts/SKILL.md`, symlinked
@@ -12,28 +17,65 @@ discovers and loads it.
   "build-up" 3D explainer Reel/Short in the @codebruh_ format (0 to 85M
   plays in 16 days). See that file for the full pipeline, requirements and
   review checklist. First-party: built in this repo, not vendored.
+- **inya-cycle** (`.agents/skills/inya-cycle/SKILL.md`) — InyaTv's weekly
+  cross-platform control room: decides what gets made next for YouTube
+  (`@inya-tv`) and Instagram (`@inya.tv`) together, routes each piece to the
+  skill that makes it, and folds last cycle's results (the user's own
+  numbers) back into the decision. Routes, never makes anything itself.
+  First-party. State at `state/social/` (`week.md`, `results.md`).
 - More skills (e.g. an image generator) land here as they're built.
 
 ### Vendored skills (`.agents/skills/`)
 
-Alongside `build-up-shorts`, `.agents/skills/` also holds third-party skills
-pulled in via `skills-lock.json` (pinned to a commit/hash per skill, so
-updates are deliberate, not silent):
+Alongside the first-party skills, `.agents/skills/` also holds third-party skills pulled in
+from upstream. Some are adapted from the original — each one below says exactly what changed,
+always in the same direction: strip the posting step, strip any paid/third-party API, redirect
+state files into the repo:
 
 - **last30days** (`.agents/skills/last30days/SKILL.md`) — researches a topic
   over the last 30 days across many source types (Reddit, X, job boards,
   patents, podcasts, news, etc.) and writes a briefing; forked from
   `mvanhorn/last30days-skill`. Backed by the `src/research/` subsystem and
   several `scripts/` entries — see "Research pipeline" below.
-- **ig-carousel** (`.agents/skills/ig-carousel/SKILL.md`) — plans,
-  writes, renders and posts Instagram carousels via WoopSocial; vendored
-  from `social-media-skills/instagram-carousel-skill` (listed in
-  `skills-lock.json` under that name).
+- **ig-carousel** (`.agents/skills/ig-carousel/SKILL.md`) — plans, writes
+  and renders Instagram carousels, then delivers the finished slides and
+  caption to `productions/<date>-<slug>/`; adapted from
+  `social-media-skills/instagram-carousel-skill` — the original's
+  WoopSocial upload step is removed entirely, not merely disabled.
 - **ig-caption** (`.agents/skills/ig-caption/SKILL.md`) — writes and lints
   the Instagram caption (the visible-before-"...more" line, the one ask,
   search terms, up to five hashtags) with `scripts/caption.py`; vendored from
   `Jakeschincariol/instagram-agent-skill`. **`build-up-shorts`** invokes it
   at the delivery step instead of writing `caption.txt` freehand.
+- **ig-plan** (`.agents/skills/ig-plan/SKILL.md`) — the Instagram-side
+  weekly control room `inya-cycle` calls: what to post, which format, when,
+  who to engage with. Vendored from `Jakeschincariol/instagram-agent-skill`;
+  state redirected from `~/.claude/instagram/` to repo-local
+  `state/instagram/`.
+- **ig-audit** (`.agents/skills/ig-audit/SKILL.md`) — post-mortem on
+  InyaTv's own past Instagram posts (outlier multiple against the account's
+  own median, hold-at-3s, non-follower reach), from numbers the user pastes
+  in. Vendored from `Jakeschincariol/instagram-agent-skill`; same state
+  redirect as `ig-plan`.
+- **ig-viral** (`.agents/skills/ig-viral/SKILL.md`) — turns reels the user
+  has browsed to by hand into a swipe file: ranked by multiple over each
+  account's own median, hook formula named. Reads, never scrapes or logs
+  in anywhere. Vendored from `Jakeschincariol/instagram-agent-skill`; same
+  state redirect.
+- **ig-human** (`.agents/skills/ig-human/SKILL.md`) — strips AI-slop
+  phrasing and invisible Unicode out of any draft (caption, pinned comment,
+  on-screen line) and scores what's left against a five-check panel, all
+  local heuristics, no network. Vendored from
+  `Jakeschincariol/instagram-agent-skill`, used unmodified.
+- **youtube-skill** (`.agents/skills/youtube-skill/SKILL.md`) — packages a
+  finished video for YouTube: transcribes it locally, finds the real search
+  phrase, writes titles/description/chapters/tags, renders thumbnail
+  options, and delivers everything to `productions/<date>-<slug>/` for the
+  user to upload by hand. Adapted from `social-media-skills/youtube-skill`
+  — the WoopSocial upload step and the optional Groq/OpenAI/YouTube-Data-API
+  paths are removed entirely; transcription is local-only (`faster-whisper`
+  or an existing transcript) and the search-phrase step uses YouTube's free,
+  keyless autocomplete only.
 
 ## Shared infrastructure
 
@@ -43,7 +85,15 @@ Used by any skill in this repo, always invoked relative to the repo root:
   `find_music.py`, `find_sound.py`, `render_progress.sh`, Chatterbox
   setup/test scripts).
 - `docs/research/build-up-shorts/` — reverse-engineering notes on source formats.
-- `assets/` — shared fonts and example render engines.
+- `assets/` — shared fonts and example render engines (`youtube-skill`'s
+  thumbnail renderer uses `assets/fonts/Inter.ttf` and the Poppins files
+  there, moved in from the skill's own folder since `Inter.ttf` was already
+  shared with `build-up-shorts`).
+- `models/` — shared model files (currently the YuNet face-detection ONNX
+  model `youtube-skill`'s thumbnail scoring uses, with its license).
+- `scripts/check_setup.py` — `youtube-skill`'s machine-readiness check
+  (ffmpeg, Pillow, transcription route), kept at the repo root alongside
+  the other setup/check scripts rather than inside the skill folder.
 - `productions/` — one folder per finished piece of content (not committed —
   see `.gitignore`).
 - `.claude/agents/` — subagents any skill's pipeline can dispatch.
@@ -67,8 +117,8 @@ solely to back the `last30days` skill:
   orchestration, persistence, watchlists, and browser-cookie capture.
 - `scripts/research.py`, `doctor.py`, `health.py` — run research and
   diagnose/health-check broken sources (the `last30days` doctor mode).
-- `scripts/migrate_research/`, `verify_v3.py` — one-off and verification
-  tooling for the research-storage migration.
+- `scripts/verify_v3.py` — verification tooling for the research-storage
+  migration.
 - `scripts/reddit_canary.py`, `x_lane_parity.py`, `test_device_auth.py`,
   `setup_wizard.py` — source-specific canaries/parity checks and
   first-run auth setup.
