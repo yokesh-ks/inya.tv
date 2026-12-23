@@ -15,7 +15,7 @@ from typing import Any
 
 import src.research.sources.hiring_signals as hiring_signals
 import src.research.sources.jobs_teams as jobs_teams
-from src.research.utils.job_boilerplate import BOILERPLATE_MIN_ROLES
+from src.research.utils.job_boilerplate import BOILERPLATE_MIN_ROLES  # noqa: F401 (re-exported)
 from src.research.utils.job_boilerplate import key as _key
 from src.research.utils.job_boilerplate import role_sentences, shared_sentence_counts
 DIGEST_MAX_ROLES = 40

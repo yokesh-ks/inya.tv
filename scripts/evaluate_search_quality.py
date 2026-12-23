@@ -18,11 +18,11 @@ from typing import Any, Callable, Optional
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lib import env as envlib
-from lib import schema
-from lib.providers import GEMINI_FLASH_LITE
+from src.research.utils import env as envlib
+from src.research.utils import schema
+from src.research.net.providers import GEMINI_FLASH_LITE
 
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
@@ -332,9 +332,18 @@ REDDIT_COVERAGE_ENV = {
 REDDIT_COVERAGE_SEARCH = "reddit"
 NO_BASELINE = ("", "none")
 
-_TITLE_JUDGE_SNIPPET = (
+_TITLE_JUDGE_SNIPPET_OLD = (
     "import json, sys\n"
     "from lib import rerank\n"
+    "payload = json.load(sys.stdin)\n"
+    "entity = rerank._primary_entity(payload['topic']).lower()\n"
+    "print(json.dumps([bool(rerank._entity_grounded(t, entity)) if entity else True"
+    " for t in payload['titles']]))\n"
+)
+
+_TITLE_JUDGE_SNIPPET_NEW = (
+    "import json, sys\n"
+    "from src.research.synthesis import rerank\n"
     "payload = json.load(sys.stdin)\n"
     "entity = rerank._primary_entity(payload['topic']).lower()\n"
     "print(json.dumps([bool(rerank._entity_grounded(t, entity)) if entity else True"
@@ -371,15 +380,23 @@ def _scripts_dir(repo_dir: Path) -> Path:
 
 
 def make_title_judge(repo_dir: Path) -> TitleJudge:
-    """On-topic verdicts for thread titles, from ``repo_dir``'s rerank check."""
+    """On-topic verdicts for thread titles, from ``repo_dir``'s rerank check.
+
+    Older checked-out revisions still have the pre-migration
+    ``scripts/lib/rerank.py`` layout; the current layout has the module at
+    ``src/research/synthesis/rerank.py`` with the repo root on ``sys.path``.
+    """
     scripts = _scripts_dir(repo_dir)
+    old_layout = (scripts / "lib").is_dir()
+    snippet = _TITLE_JUDGE_SNIPPET_OLD if old_layout else _TITLE_JUDGE_SNIPPET_NEW
+    cwd = scripts if old_layout else repo_dir
 
     def judge(topic: str, titles: list[str]) -> list[bool]:
         if not titles:
             return []
         result = subprocess.run(
-            [sys.executable, "-c", _TITLE_JUDGE_SNIPPET],
-            cwd=scripts,
+            [sys.executable, "-c", snippet],
+            cwd=cwd,
             input=json.dumps({"topic": topic, "titles": titles}),
             env={"PATH": os.environ.get("PATH", ""), "PYTHONUTF8": "1", "LAST30DAYS_CONFIG_DIR": ""},
             capture_output=True,
@@ -388,7 +405,7 @@ def make_title_judge(repo_dir: Path) -> TitleJudge:
             check=False,
         )
         if result.returncode != 0:
-            raise RuntimeError(f"title judge failed in {scripts}: {result.stderr.strip()[-400:]}")
+            raise RuntimeError(f"title judge failed in {cwd}: {result.stderr.strip()[-400:]}")
         verdicts = json.loads(result.stdout)
         if len(verdicts) != len(titles):
             raise RuntimeError("title judge returned the wrong number of verdicts")

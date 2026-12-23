@@ -78,7 +78,10 @@ def _command_string(script: Path, harness: str = "") -> str:
     # (Git Bash on Windows), so it can use the launcher that skips the Microsoft
     # Store `python3` placeholder. Other hosts keep the plain command.
     if harness == "claude":
-        launcher = script.parent / LAUNCHER_NAME
+        # The launcher lives in scripts/, not next to capture_brief_hook.py
+        # (which moved into src/research/ during the migration) -- derive it
+        # from the repo root the same way hook_script_path() does.
+        launcher = Path(__file__).resolve().parents[1] / "scripts" / LAUNCHER_NAME
         return f'sh "{launcher}" "{script}"'
     return f'python3 "{script}"'
 

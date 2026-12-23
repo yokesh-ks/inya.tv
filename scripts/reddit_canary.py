@@ -55,10 +55,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal, Optional
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lib import env, http, reddit_arctic, reddit_discover, reddit_health, reddit_hydrate, web_search_keyless  # noqa: E402
-from lib.reddit_refs import ARCTIC, ARCTIC_PENDING, ThreadRef, canonical_thread  # noqa: E402
+from src.research.net import http, web_search_keyless  # noqa: E402
+from src.research.sources import reddit_arctic, reddit_discover, reddit_health, reddit_hydrate  # noqa: E402
+from src.research.sources.reddit_refs import ARCTIC, ARCTIC_PENDING, ThreadRef, canonical_thread  # noqa: E402
+from src.research.utils import env  # noqa: E402
 
 CLEAN_ENV = {
     "LAST30DAYS_CONFIG_DIR": "",

@@ -35,7 +35,7 @@ import src.research.utils.env as env
 import scripts.health as health
 from src.research.sources.x_api import BEARER_COVERAGE_NOTE
 
-ENGINE_CLI = "python3 skills/last30days/scripts/research.py"
+ENGINE_CLI = "python3 scripts/research.py"
 SETUP_BROWSER_COOKIES_CLI = f"{ENGINE_CLI} setup --allow-browser-cookies"
 SETUP_GITHUB_CLI = f"{ENGINE_CLI} setup --github"
 TREG_SETUP_URL = "https://github.com/mvanhorn/last30days-skill/blob/main/CONFIGURATION.md#api-keys-env"

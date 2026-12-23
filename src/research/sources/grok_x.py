@@ -59,7 +59,7 @@ import src.research.utils.subproc as subproc
 import src.research.utils.usage as usage
 from src.research.utils.dates import x_date_filters
 from src.research.synthesis.relevance import token_overlap_relevance as _compute_relevance
-from src.research.sources.x_api import _HANDLE_RE, _SNOWFLAKE_EPOCH_MS, _clean_handle, _decode_snowflake, _looks_generated
+from src.research.sources.x_api import _HANDLE_RE, _SNOWFLAKE_EPOCH_MS, _clean_handle, _decode_snowflake, _looks_generated  # noqa: F401 (re-exported)
 
 
 def _log(msg: str) -> None:

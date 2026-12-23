@@ -6,7 +6,6 @@ import html
 import json
 import math
 import os
-import pathlib
 import re
 from collections import Counter
 from collections.abc import Collection
@@ -31,6 +30,7 @@ import src.research.sources.reddit_refs as reddit_refs
 import src.research.synthesis.registers as registers
 import src.research.synthesis.relevance as relevance
 import src.research.synthesis.rerank as rerank
+import src.research.utils.rust_accel as rust_accel
 import src.research.utils.schema as schema
 import src.research.synthesis.signals as signals
 import src.research.utils.skill_meta as skill_meta
@@ -58,8 +58,13 @@ def _skill_version() -> str:
     if env_version:
         return env_version
 
-    here = pathlib.Path(__file__).resolve()
-    for parent in here.parents:
+    # render.py now lives deep inside src/research/storage/, not inside the
+    # skill folder itself -- walking up from __file__ no longer finds the
+    # skill's manifests. rust_accel._skill_root() already knows the fixed,
+    # unmoved path from this package's location to the real skill root
+    # (post-migration Task 5 fix); mirror that here instead of duplicating it.
+    skill_root = rust_accel._skill_root()
+    for parent in (skill_root, *skill_root.parents):
         manifest = parent / ".claude-plugin" / "plugin.json"
         if manifest.is_file():
             try:
@@ -69,7 +74,7 @@ def _skill_version() -> str:
             if version:
                 return version
 
-    for parent in here.parents:
+    for parent in (skill_root, *skill_root.parents):
         skill_md = parent / "SKILL.md"
         if skill_md.is_file():
             return skill_meta.read_skill_version(skill_md) or "?"
