@@ -6702,7 +6702,8 @@ def _escape_atx_heading_prefix(line: str) -> str:
         return line
     hashes = match.group(1)
     rest = stripped[len(hashes) :]
-    return f"{leading}{'\\#' * len(hashes)}{rest}"
+    escaped = "\\#" * len(hashes)
+    return f"{leading}{escaped}{rest}"
 
 
 def _format_untrusted_evidence(
