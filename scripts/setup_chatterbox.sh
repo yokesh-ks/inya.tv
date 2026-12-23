@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup for the Chatterbox TTS voiceover path (see references/voice.md, Option A).
+# One-time setup for the Chatterbox TTS voiceover path (see .claude/skills/build-up-shorts/references/voice.md, Option A).
 # Creates an isolated venv so chatterbox-tts's heavy deps (torch, transformers, ...) stay off system Python,
 # then downloads the model weights with a quick smoke test.
 # usage: bash scripts/setup_chatterbox.sh
