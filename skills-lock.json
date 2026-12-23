@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "instagram-carousel-skill": {
+      "commit": "00722be062e804f8ff3ea4b031ebf139116b81e4",
+      "computedHash": "c86a4b9cc016a5a5f8e70a4b8f123bc761fd963a7f8d3324c7458e221ed20f3e",
+      "skillPath": "skills/instagram-carousel-skill/SKILL.md",
+      "source": "social-media-skills/instagram-carousel-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
