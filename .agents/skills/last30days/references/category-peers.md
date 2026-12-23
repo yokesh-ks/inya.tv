@@ -2,7 +2,7 @@
 
 Read for an identifiable product in a recognizable category during Step 0.55. Eligibility and the requirement to expand remain in the research runbook.
 
-Canonical category peers (single source of truth; `scripts/lib/categories.py` mirrors this for the `--auto-resolve` engine path):
+Canonical category peers (single source of truth; `src/research/utils/categories.py` mirrors this for the `--auto-resolve` engine path):
 
 | Category | Trigger keywords | Peer subs (priority order) |
 |----------|------------------|---------------------------|

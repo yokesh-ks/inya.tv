@@ -2,7 +2,7 @@
 """Compare the X results of two saved last30days report JSON files.
 
 Dev tool for checking one X lane against another on the same topic and
-window. Each input is the output of ``last30days.py <topic> --emit=json
+window. Each input is the output of ``research.py <topic> --emit=json
 --json-profile=raw``; the optional envelope is the candidate's ``--x-posts``
 file, so a baseline post the candidate fetched but did not keep still counts
 toward recall.

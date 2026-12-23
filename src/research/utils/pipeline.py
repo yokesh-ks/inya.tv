@@ -2931,7 +2931,7 @@ def run(
             raise NoRequestedSourceAvailable(
                 "None of the sources in --search can run here: "
                 + ", ".join(requested_sources)
-                + ". Run `last30days.py doctor` to see what each one needs."
+                + ". Run `research.py doctor` to see what each one needs."
             )
         raise RuntimeError("No sources are available for this run.")
     if (

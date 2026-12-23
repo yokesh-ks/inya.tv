@@ -4332,7 +4332,7 @@ def _validate_extra_argv(parser: argparse.ArgumentParser, topic: str, extra_argv
         message = (
             "unsupported Python CLI argument(s): "
             + ", ".join(skill_only)
-            + "; these are skill arguments and must not be forwarded to scripts/last30days.py"
+            + "; these are skill arguments and must not be forwarded to scripts/research.py"
         )
         if other_unknown:
             message += "; also unsupported: " + ", ".join(other_unknown)

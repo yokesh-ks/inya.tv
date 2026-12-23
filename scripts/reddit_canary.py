@@ -38,7 +38,7 @@ between runs through the Actions cache.
 
 Run locally (direct CLI; there is no slash-command form for this dev tool)::
 
-    python3 skills/last30days/scripts/reddit_canary.py --state-file tmp/reddit-canary/state.json
+    python3 scripts/reddit_canary.py --state-file tmp/reddit-canary/state.json
 """
 
 from __future__ import annotations

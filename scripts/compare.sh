@@ -3,8 +3,8 @@
 set -e
 
 if [ $# -eq 0 ]; then
-  echo "Usage: bash skills/last30days/scripts/compare.sh <topic>"
-  echo "  Example: bash skills/last30days/scripts/compare.sh Kevin Rose"
+  echo "Usage: bash scripts/compare.sh <topic>"
+  echo "  Example: bash scripts/compare.sh Kevin Rose"
   exit 1
 fi
 TOPIC="$*"

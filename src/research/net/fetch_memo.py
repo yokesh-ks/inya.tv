@@ -13,7 +13,7 @@ swallowed into the failure sink) reaches only the callers already waiting on
 that fetch; the next call fetches again, so the thin-source retry still makes
 a real second attempt after a transient failure.
 
-Reset once per command (``last30days.py``) and between tests (``conftest``).
+Reset once per command (``research.py``) and between tests (``conftest``).
 """
 
 from __future__ import annotations

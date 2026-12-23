@@ -569,6 +569,8 @@ def run_last30days(repo_dir: Path, topic: str, *, search: str, timeout_seconds: 
     engine = repo_dir / "skills" / "last30days" / "scripts" / "last30days.py"
     if not engine.exists():
         engine = repo_dir / "scripts" / "last30days.py"
+    if not engine.exists():
+        engine = repo_dir / "scripts" / "research.py"
     engine_text = engine.read_text(encoding="utf-8") if engine.exists() else None
     supports_research_only = engine_text is None or "--research-only" in engine_text
     if not supports_research_only:

@@ -78,7 +78,7 @@ def _resolve_transcript_timeout(
       4. ``DEFAULT_TRANSCRIPT_TIMEOUT`` (30s)
 
     Mirrors the ``os.environ.get(X) or config.get(X)`` pattern used for
-    LAST30DAYS_STORE in last30days.py so the env var works whether it's
+    LAST30DAYS_STORE in research.py so the env var works whether it's
     shell-exported or set in ~/.config/last30days/.env.
     """
     if timeout is not None:

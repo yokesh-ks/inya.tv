@@ -13,11 +13,10 @@ import time
 from pathlib import Path
 
 
-SKILL_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 PYTHON = sys.executable
-ENGINE = SKILL_ROOT / "scripts" / "last30days.py"
-EVALUATOR = SKILL_ROOT / "scripts" / "evaluate_search_quality.py"
+ENGINE = REPO_ROOT / "scripts" / "research.py"
+EVALUATOR = REPO_ROOT / "scripts" / "evaluate_search_quality.py"
 
 SMOKE_TOPIC = "openclaw skills"
 SMOKE_CASES = [
@@ -52,7 +51,10 @@ def run_command(cmd: list[str], *, env: dict[str, str] | None = None, timeout: i
 
 
 def verify_unit() -> dict[str, str]:
-    run_command([PYTHON, "-m", "pytest", "tests"], timeout=600)
+    run_command(
+        [PYTHON, "-m", "pytest", "src/research", "scripts/tests", "scripts/migrate_research/tests"],
+        timeout=600,
+    )
     run_command(
         [
             PYTHON,
@@ -62,12 +64,12 @@ def verify_unit() -> dict[str, str]:
                 [
                     "rg",
                     "--files",
-                    "skills/last30days/scripts",
-                    "tests",
+                    "src/research",
+                    "scripts",
                     "-g",
                     "*.py",
                     "-g",
-                    "!skills/last30days/scripts/lib/vendor/**",
+                    "!assets/vendor/bird-search/**",
                 ],
                 cwd=REPO_ROOT,
                 text=True,

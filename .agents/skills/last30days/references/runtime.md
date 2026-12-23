@@ -32,7 +32,7 @@ If the loaded root SKILL.md path contains `/.claude/plugins/marketplaces/` AND `
 
 ## Runtime Preflight
 
-Before running any `last30days.py` command in this skill, resolve a Python 3.12+ interpreter once and keep it in `LAST30DAYS_PYTHON`:
+Before running any `research.py` command in this skill, resolve a Python 3.12+ interpreter once and keep it in `LAST30DAYS_PYTHON`:
 
 ```bash
 try_last30days_python() {
@@ -158,7 +158,7 @@ Capture that exact value, including an empty string. Later library, discovery, a
 
 Set `LAST30DAYS_MEMORY_DIR` in the process environment, trusted project config, or global `~/.config/last30days/.env` to choose where raw research files are saved. Resolution follows that order after an explicit `--save-dir`. Only an absent setting defaults the skill to `~/Documents/Last30Days`; an explicitly empty value disables research file saves. The engine creates a nonempty directory on first save.
 
-The engine reads `LAST30DAYS_MEMORY_DIR` from either the process env or `~/.config/last30days/.env`, so direct CLI invocations (`python3 scripts/last30days.py ...`) without `--save-dir` will still save when the env var is set. Mirrors the `LAST30DAYS_STORE` env-or-flag convention. Explicit `--save-dir` always wins.
+The engine reads `LAST30DAYS_MEMORY_DIR` from either the process env or `~/.config/last30days/.env`, so direct CLI invocations (`python3 scripts/research.py ...`) without `--save-dir` will still save when the env var is set. Mirrors the `LAST30DAYS_STORE` env-or-flag convention. Explicit `--save-dir` always wins.
 
 When both `LAST30DAYS_API_KEY` and `LAST30DAYS_API_BASE` are set, and `LAST30DAYS_API_MODE` is not `proxy`, the engine routes ordinary research through the configured remote API. Leave either variable unset to use local sources. A configured `--corpus` / `LAST30DAYS_CORPUS_DIRS`, `--mock`, and `--deep-research` use the local engine. An explicit `--perplexity-search-type` uses the local engine when a direct `PERPLEXITY_API_KEY` is available. Without a direct key, the run stays hosted and reports that it skipped that option. A value set only through `LAST30DAYS_PERPLEXITY_SEARCH_TYPE` also keeps hosted routing.
 

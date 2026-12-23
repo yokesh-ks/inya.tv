@@ -28,9 +28,10 @@ class SubprocTimeout(Exception):
 # Live run_with_timeout children, process-wide. Each child is a session
 # leader (os.setsid), so a group kill aimed at the engine never reaches it;
 # the engine's SIGTERM handler and atexit hook drain this set instead. It
-# lives here, not in last30days.py, because the entrypoint runs as
-# __main__: importing it by name from lib/ executes a second module copy
-# with its own empty registry, and on a worker thread that copy cannot
+# lives here, not in research.py, because the entrypoint runs as
+# __main__: importing it by its module path (src.research.utils.subproc)
+# executes a second module copy with its own empty registry, and on a
+# worker thread that copy cannot
 # install its signal handler either. RLock because cleanup_children runs
 # inside a signal handler on the main thread, which may already hold the
 # lock in register_child_pid.

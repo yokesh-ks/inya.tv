@@ -124,7 +124,7 @@ def _resolve_search_url(config: Optional[Dict[str, Any]] = None) -> str:
 
     Default is api.bsky.app. Override via BSKY_SEARCH_HOST in shell env or
     .env file. The project's env.py loads .env into config but not into
-    os.environ, so check both — same hybrid pattern as last30days.py for
+    os.environ, so check both — same hybrid pattern as research.py for
     LAST30DAYS_STORE.
 
     Strictly validates user-supplied host values as bare public FQDNs:

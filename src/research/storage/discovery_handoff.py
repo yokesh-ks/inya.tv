@@ -180,7 +180,7 @@ def handoff_state_dir(
     config_dir: Path | None,
 ) -> Path | None:
     """Resolve the handoff state directory: ``save_dir`` when provided, else
-    the config dir (mirrors the report-cache convention in last30days.py).
+    the config dir (mirrors the report-cache convention in research.py).
     Both are accepted as arguments so this module never imports the CLI
     layer above it. Returns None when neither location is available."""
     if save_dir:

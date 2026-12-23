@@ -643,7 +643,7 @@ def _ytdlp_ssh_host() -> Optional[str]:
     To use a value from ~/.config/last30days/.env, export it into the
     environment before invoking the engine, e.g. in a wrapper:
         set -a; source ~/.config/last30days/.env; set +a
-        python3 last30days.py "..."
+        python3 research.py "..."
     """
     if "LAST30DAYS_YOUTUBE_SSH_HOST" in os.environ:
         host = os.environ.get("LAST30DAYS_YOUTUBE_SSH_HOST", "").strip()

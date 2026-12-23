@@ -2280,7 +2280,7 @@ def render_text(report: Dict[str, Any]) -> str:
         else:
             lines.append(
                 "compute core: python fallback (last30days-core binary not installed; "
-                "run `last30days.py setup` to install)"
+                "run `research.py setup` to install)"
             )
 
     run_ev = report.get("run_evidence") or {}
@@ -2333,7 +2333,7 @@ def render_text(report: Dict[str, Any]) -> str:
                 else ""
             )
             active_label = (
-                f"none active{bundled_note} — run `last30days.py setup --install-hooks`"
+                f"none active{bundled_note} — run `research.py setup --install-hooks`"
             )
         lines.append("")
         lines.append(f"brief capture hooks: {active_label}; finished briefs: {finished_count}")
