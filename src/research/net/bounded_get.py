@@ -23,9 +23,9 @@ import urllib.request
 from pathlib import Path
 
 if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from lib import subproc
+import src.research.utils.subproc as subproc
 
 CLEANUP_GRACE_SECONDS = 0.1
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024
@@ -83,7 +83,7 @@ def _error_record(exc):
 
 
 def _error_from_record(record):
-    from lib import public_host
+    import src.research.net.public_host as public_host
 
     if record["kind"] == "URLError":
         reason = record["reason"]
@@ -110,7 +110,7 @@ def _error_from_record(record):
 
 def _url_matches_policy(url: str, policy: dict[str, Any]) -> bool:
     """Validate ``url`` against a declarative JSON-serializable redirect policy."""
-    from lib import public_host
+    import src.research.net.public_host as public_host
 
     if not isinstance(url, str) or not url or url != url.strip():
         return False
@@ -292,7 +292,7 @@ def get(
     Returns ``(status, body, error)``, or ``(status, body, error, headers)``
     with ``with_headers`` (the response headers as name/value pairs).
     """
-    from lib import http
+    import src.research.net.http as http
 
     if req.get_method() != "GET":
         raise ValueError("bounded transport supports GET only")
@@ -396,7 +396,7 @@ def get(
 
 
 def _main():
-    from lib import http
+    import src.research.net.http as http
 
     payload = json.load(sys.stdin)
     req = urllib.request.Request(

@@ -90,15 +90,32 @@ def install_bin_path() -> Path:
     return Path.home() / ".local" / "share" / "last30days" / "bin" / _BINARY_NAME
 
 
+def _skill_root() -> Path:
+    """Return the installed last30days skill directory.
+
+    The skill's own manifests (``SKILL.md``, ``.claude-plugin/plugin.json``,
+    the ``.version`` build stamp) were not moved by the src/research/
+    migration -- only the implementation code was, out of
+    ``.agents/skills/last30days/scripts/lib/`` into this package. This
+    package always lives at a fixed depth under the repo root, so the repo
+    root is reachable from ``__file__``; the skill root is then a fixed,
+    unmoved path relative to it.
+    """
+    repo_root = Path(__file__).resolve().parents[3]
+    return repo_root / ".agents" / "skills" / "last30days"
+
+
 def _candidate_binary_paths() -> list[Path]:
     candidates: list[Path] = []
     override = (os.environ.get("LAST30DAYS_RUST_BIN") or "").strip()
     if override:
         candidates.append(Path(override).expanduser())
     candidates.append(install_bin_path())
-    parents = Path(__file__).resolve().parents
-    if len(parents) > 4:
-        candidates.append(parents[4] / "rust" / "target" / "release" / _BINARY_NAME)
+    # Same dev-build location as before the move: two levels above the
+    # (unmoved) skill root, i.e. a sibling ``rust/`` crate checked out next
+    # to ``.agents/skills/``.
+    skill_root = _skill_root()
+    candidates.append(skill_root.parent.parent / "rust" / "target" / "release" / _BINARY_NAME)
     found_on_path = shutil.which(_BINARY_NAME)
     if found_on_path:
         candidates.append(Path(found_on_path))
@@ -143,26 +160,37 @@ def platform_asset_name(
 
 
 def expected_skill_version(script_file: Path | None = None) -> str | None:
-    """Return validated ``X.Y.Z`` version from skill, plugin, or MCP sentinel metadata."""
-    here = (script_file if script_file is not None else Path(__file__)).resolve()
+    """Return validated ``X.Y.Z`` version from skill, plugin, or MCP sentinel metadata.
+
+    ``script_file``, when given, is treated as a file inside the skill's own
+    ``scripts/lib/``-style layout (``skill_root/scripts/lib/<file>``) for
+    test injectability; the default (no argument) resolves the real,
+    unmoved skill root instead, since this module's own location no longer
+    tracks it (see ``_skill_root``).
+    """
+    if script_file is not None:
+        here = script_file.resolve()
+        skill_root = here.parents[2] if len(here.parents) > 2 else None
+    else:
+        skill_root = _skill_root()
+
     candidates: list[str | None] = []
 
-    if len(here.parents) > 2:
-        candidates.append(skill_meta.read_skill_version(here.parents[2] / "SKILL.md"))
+    if skill_root is not None:
+        candidates.append(skill_meta.read_skill_version(skill_root / "SKILL.md"))
 
-    for parent in here.parents:
-        manifest = parent / ".claude-plugin" / "plugin.json"
-        if manifest.is_file():
-            try:
-                raw_ver = json.loads(manifest.read_text(encoding="utf-8")).get("version")
-            except (OSError, ValueError):
-                continue
-            if isinstance(raw_ver, str):
-                candidates.append(raw_ver)
-                break
+        for parent in (skill_root, *skill_root.parents):
+            manifest = parent / ".claude-plugin" / "plugin.json"
+            if manifest.is_file():
+                try:
+                    raw_ver = json.loads(manifest.read_text(encoding="utf-8")).get("version")
+                except (OSError, ValueError):
+                    continue
+                if isinstance(raw_ver, str):
+                    candidates.append(raw_ver)
+                    break
 
-    if len(here.parents) > 1:
-        candidates.append(_read_stamp(here.parents[1] / ".version"))
+        candidates.append(_read_stamp(skill_root / "scripts" / ".version"))
 
     for raw in candidates:
         if not raw:

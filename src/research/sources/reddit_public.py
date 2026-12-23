@@ -26,7 +26,7 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Mapping, Optional
 
-from lib import http
+import src.research.net.http as http
 import src.research.sources.reddit_refs as reddit_refs
 
 

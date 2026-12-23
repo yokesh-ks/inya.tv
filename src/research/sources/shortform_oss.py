@@ -1034,7 +1034,7 @@ def credits_exhausted(error: Optional[str]) -> bool:
 if __name__ == "__main__":
     from pathlib import Path
     import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     tt = normalize_post_url(
         "tiktok", "https://www.tiktok.com/%40pris.cesa/video/7692631242264595743?foo=1"
     )
