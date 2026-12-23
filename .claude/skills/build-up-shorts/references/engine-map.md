@@ -32,6 +32,18 @@ It prints `MISSING SFX: [...]`. Get those with `python scripts/find_sound.py sea
 | Overlay kit `O()`, `A()`, `FX()`, `lab/mx/mk/card/tag`, stamps, flash, grain, vignette | reuse | read `graphics-library.md` |
 | `host.render` order: world → `updateMatrixWorld` → dependent objects → camera → render → overlays | reuse | children that read world positions must update after their parents |
 
+## Optional: mechanical label/arm overlap markers
+`scripts/check_overlaps.py` can flag "label on face" and "arm over subject" from
+`npx hyperframes snapshot --elements elements.json` instead of by eye — but faces/arms
+are inside the WebGL canvas, not separate DOM nodes, so `--elements` can't see them
+until the scene also renders small overlay markers at those screen positions using
+the existing `O()`/`A()` kit, labelled with the sentinel prefixes the script expects
+(`⚓face:`, `⚓arm:`, `⚓subject:`), e.g. `O('<span class="hfregion">⚓face:bird</span>', t0, t1, A(() => birdHeadWorldPos))`.
+Markers need real, non-zero-opacity pixels to be detected at all (`opacity: 0` is
+invisible to `--elements`) — size them small (a few px) and color them to blend with
+the set so they don't show up in the render. This is optional: skip it and rely on
+the visual review alone if it's not worth the scene-specific wiring for a given reel.
+
 ## Gotchas found in production
 - Call `scene.updateMatrixWorld(true)` between updates that read another object's world position (box → bird → props).
 - Canvas textures must be re-flagged `needsUpdate` on the first frames (`host.__n` trick), or they render blank in the renderer.

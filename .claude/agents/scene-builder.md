@@ -12,3 +12,11 @@ Build (or revise) the scene for one production, working inside `productions/<dat
 4. Graphics pass, per `.claude/skills/build-up-shorts/references/graphics-library.md`: a new overlay or in-world 3D graphic every 1.5–3 s, at least 6 in-world 3D graphics total, stamps/flash on mistake calls, max 2 overlays on screen at once.
 
 Run `python work/build.py` to confirm it builds cleanly before handing back. Report what you built and any beat from `beats.md` you couldn't give a clear visual for.
+
+## Fix pass (after a snapshot-reviewer punch list)
+When called back with a punch list from `snapshot-reviewer`, apply **every item** in
+it before touching the renderer or re-snapshotting — never fix-one, re-render,
+check, repeat. Re-render once, then take **one** full snapshot round (every beat
+midpoint, not a single frame) to verify the whole batch at once. Only stop and
+report back once every punch-list item is checked off against that one
+verification pass; don't declare it done because it "feels" fixed.
