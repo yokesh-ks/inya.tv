@@ -213,6 +213,11 @@ for _domain, _table in _DOMAIN_TABLES.items():
 for _old_name, _new_stem in _SOURCES_JOB_BOARDS.items():
     MODULE_MAP[_old_name] = f"src.research.sources.{_new_stem}"
 
+# Bare "job_boards" (not "job_boards.<submodule>") is used when a file
+# outside the subpackage imports one of its submodules through the
+# subpackage name, e.g. `from .job_boards import detect as board_detect`.
+MODULE_MAP["job_boards"] = "src.research.sources.job_boards"
+
 # The lib-root __init__.py becomes the src.research package root itself
 # (src/research/__init__.py), not a file inside any domain subfolder -- it
 # is not part of the generic per-domain loop above.

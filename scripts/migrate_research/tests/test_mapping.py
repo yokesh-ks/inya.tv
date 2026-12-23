@@ -64,6 +64,13 @@ def test_job_boards_subfolder_preserved():
     assert MODULE_MAP["job_boards.detect"] == "src.research.sources.job_boards.detect"
 
 
+def test_job_boards_bare_name_maps_to_subpackage():
+    # real pattern from lib/jobs.py: `from .job_boards import detect as board_detect`
+    # imports a submodule *through* the subpackage name, so the bare name must
+    # also resolve (to the subpackage itself), not just dotted submodule keys.
+    assert MODULE_MAP["job_boards"] == "src.research.sources.job_boards"
+
+
 def test_setup_scripts_excluded_from_module_map():
     assert "setup_wizard" not in MODULE_MAP
     assert "setup_wizard" in SETUP_SCRIPTS
