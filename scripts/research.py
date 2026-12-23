@@ -717,7 +717,7 @@ def _scoped_store_db(args: argparse.Namespace) -> Path | None:
     """Scoped runs write findings inside the save dir, matching scoped reads."""
     path = pipeline.scoped_store_db_path(getattr(args, "save_dir", None))
     if getattr(args, "mock", False):
-        import store
+        from src.research import store
 
         path = path or store.DB_PATH
         return path.with_name("mock-" + path.name)
@@ -792,7 +792,7 @@ def _add_preflight_research_writes(
     _add_preflight_library_writes(preflight, args, config)
     if not _research_store_enabled(args, config):
         return
-    import store
+    from src.research import store
 
     store_args = argparse.Namespace(save_dir=args.preflight_report_on_save_dir, mock=args.mock) if mcp_preflight else args
     db_path = _scoped_store_db(store_args) or store.DB_PATH
@@ -800,7 +800,7 @@ def _add_preflight_research_writes(
 
 
 def persist_report(report: schema.Report, store_db: Path | None = None) -> dict[str, int]:
-    import store
+    from src.research import store
 
     private_corpus = _report_has_private_corpus(report)
     with store.scoped_db(store_db):
@@ -2568,7 +2568,7 @@ def _annotate_and_record_discovery_queue(
 
     import dataclasses
 
-    import store
+    from src.research import store
 
     run_ref = run_ref or f"discover:{report.domain or 'trending'}:{report.generated_at}"
     as_of = (report.generated_at or "")[:10] or report.range_to
@@ -2711,7 +2711,7 @@ def _require_discover_mock_parity(
 
 def _run_queue_list(args: argparse.Namespace, config: dict[str, object]) -> int:
     """List uncovered surfaced topics from the persistent discovery queue."""
-    import store
+    from src.research import store
 
     save_dir_exit = _validate_save_dir(args.save_dir)
     if save_dir_exit is not None:
@@ -2762,7 +2762,7 @@ def _run_queue_cover(
     name: str,
 ) -> int:
     """Mark a queued discovery topic covered; unknown names error loudly."""
-    import store
+    from src.research import store
 
     if not name:
         sys.stderr.write(
