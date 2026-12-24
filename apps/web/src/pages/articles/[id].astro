@@ -40,7 +40,7 @@ const checked = data.factsChecked.toLocaleDateString("en-GB", { dateStyle: "long
     mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
     image: new URL(data.ogImage ?? "/og/home.png", Astro.site),
     author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: new URL(site.logo, Astro.site) },
     citation: data.sources.map((source) => source.url),
   }}
 >

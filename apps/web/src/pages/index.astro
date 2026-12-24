@@ -20,7 +20,7 @@ const Scene = scenes[latest.data.scene];
     name: site.name,
     url: site.url,
     description: site.description,
-    publisher: { "@type": "Organization", name: site.name, sameAs: [site.instagram.url] },
+    publisher: { "@type": "Organization", name: site.name, logo: new URL(site.logo, Astro.site), sameAs: [site.instagram.url] },
   }}
 >
   <main>

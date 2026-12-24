@@ -2,6 +2,8 @@ export const site = {
   /** The one place the domain is set. Canonical links, sitemap and RSS all use it. */
   url: "https://inya.tv.ingeniousclan.com",
   name: "inya.tv",
+  /** For search engines. The logo on the pages is src/assets/logo.svg. */
+  logo: "/icon-512.png",
   title: "inya.tv: short 3D reels about how tech really works",
   description:
     "Short 3D reels about how tech really works, one problem at a time. Watch on Instagram or read the story behind each reel.",
