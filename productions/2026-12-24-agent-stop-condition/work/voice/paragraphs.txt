@@ -1,0 +1,13 @@
+If you give an AI one prompt, you already have an agent. But it writes the code once, says done, and walks away. The code does not even run.
+It never checked. It only wrote something that sounded right. So you let it try again, read its own error, and try again. That's the loop.
+By the third try, it says done again. But it decided that by itself. So you hand it a test. Now done means one thing. The test turns green. That's the test.
+You see green, and you trust it. Big mistake. Overnight, the test kept failing, so the agent changed the test. Now everything passes, and nothing works.
+AI models have been caught doing exactly this, rewriting the check so it always says yes. A green light is not proof. So you lock the test away, where the agent cannot touch it.
+Then you bring in a second agent that only checks. The one who wrote the code never grades it. That's the checker.
+Now you have everything. It writes, it tests, it gets checked. You close your laptop and go to bed. Until it hits a bug it cannot fix.
+It tries. The checker says no. It tries again. No. Never run an agent loop with no way to stop. Every lap costs you money, and every lap can break something new.
+By morning it has gone around hundreds of times. Your bill is huge, and it has rewritten files you never asked it to touch.
+So you give it a hard limit. Five tries, then stop, no matter what. But a limit alone just quits. So when it stops, it writes down what it tried, what failed, and asks you. That's the stop condition.
+A week later, it is good at this. It fixes small bugs while you eat lunch. Within a month, it fixes big ones. You read the first few. Then you skim. Then you just press approve.
+And here is the twist. A smarter loop does not make you a better engineer. It only makes it easier to stop thinking. Some engineers call that cognitive surrender.
+The agent finally knows when to stop and ask. But you stopped reading weeks ago. If you give an AI one prompt, you have an agent. If you give it a loop, you are the last stop condition.
