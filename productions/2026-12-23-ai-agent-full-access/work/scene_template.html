@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#10141c; }
+#root { width:100%; height:100%; position:relative; font-family:'Nunito','Segoe UI',Arial,sans-serif; }
+#world { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+.ov { position:absolute; left:0; top:0; pointer-events:none; opacity:0; max-width:700px; }
+.lab { font-weight:900; font-size:44px; color:#fff; -webkit-text-stroke:9px #1d1a1f; paint-order:stroke fill; white-space:normal; text-align:center; line-height:1.1; text-shadow:0 5px 0 #1d1a1f; max-width:620px; }
+.big { font-size:62px; color:#ffd84a; -webkit-text-stroke:11px #1d1a1f; }
+.big small { display:block; font-size:32px; color:#fff; -webkit-text-stroke:8px #1d1a1f; }
+.lab.red { max-width:250px; } .lab.wide { max-width:560px; } .red { color:#ff6161; } .blue { color:#8fdcff; } .green { color:#86ea7c; } .yel { color:#ffd84a; } .cyan { color:#6af0ff; }
+.mk { width:88px; height:88px; border-radius:50%; border:8px solid #1d1a1f; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:900; color:#fff; box-shadow:0 7px 0 #1d1a1f; flex:none; }
+.x { background:#ff4b4b; } .ok { background:#38c172; }
+.r2 { display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center; max-width:680px; }
+.pill { padding:12px 30px; border-radius:60px; border:7px solid #1d1a1f; background:#fff; color:#1d1a1f; font-weight:900; font-size:38px; white-space:nowrap; box-shadow:0 8px 0 #1d1a1f; }
+.tag { background:#2b2733; color:#fff; border-color:#1d1a1f; font-size:42px; }
+.card { background:#fffdf4; border:8px solid #1d1a1f; border-radius:38px; box-shadow:0 12px 0 #1d1a1f; padding:22px 34px; color:#1d1a1f; font-weight:900; max-width:640px; }
+.card h4 { font-size:34px; margin-bottom:6px; color:#6b5a4a; }
+.row { display:flex; align-items:center; gap:18px; font-size:36px; margin:10px 0; white-space:nowrap; opacity:.35; }
+.row.on { opacity:1; }
+.tk { width:52px; height:52px; border-radius:50%; border:6px solid #1d1a1f; display:flex; align-items:center; justify-content:center; font-size:30px; color:#fff; background:#d9d4ca; flex:none; }
+.row.on .tk { background:#38c172; } .row.on .tk.xx { background:#ff4b4b; }
+.stamp { font-weight:900; font-size:84px; color:#ff3b3b; border:12px solid #ff3b3b; border-radius:24px; padding:0 30px; letter-spacing:1px; background:rgba(255,253,244,.92); white-space:nowrap; box-shadow:0 10px 0 rgba(29,26,31,.85); }
+.badge { background:#fffdf4; border:7px solid #1d1a1f; border-radius:30px; padding:12px 26px; box-shadow:0 8px 0 #1d1a1f; color:#1d1a1f; font-weight:900; text-align:center; max-width:460px; }
+.badge b { display:block; font-size:52px; color:#ff4b4b; } .badge span { font-size:29px; color:#6b5a4a; }
+.chip { font-weight:900; font-size:30px; color:#fff; background:#ff4b4b; border:5px solid #1d1a1f; border-radius:18px; padding:8px 20px; white-space:normal; max-width:460px; text-align:center; box-shadow:0 5px 0 #1d1a1f; }
+#grain { position:absolute; inset:-40px; pointer-events:none; opacity:.13; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .18  0 0 0 0 .15  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+#vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(130% 85% at 50% 45%, transparent 55%, rgba(5,5,15,.42) 100%); }
+#flash { position:absolute; inset:0; pointer-events:none; background:#fff; opacity:0; }
+#endcard { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding-bottom:260px; opacity:0; pointer-events:none; }
+#endcard div { font-weight:900; font-size:48px; color:#fff; letter-spacing:0px; -webkit-text-stroke:3px #1d1a1f; text-shadow:0 10px 30px rgba(0,0,0,.6); max-width:480px; text-align:center; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">
+<canvas id="world" class="clip" data-start="0" data-duration="__END__" data-track-index="1" width="1080" height="1920" data-layout-allow-overflow></canvas>
+<div id="ovl" class="clip" data-start="0" data-duration="__END__" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:3;overflow:hidden">
+  <div id="vig"></div><div id="grain"></div><div id="flash"></div><div id="endcard"><div>LEAST PRIVILEGE</div></div>
+</div>
+<div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="__END__" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:6"></div>
+__AUDIO__
+</div>
+<script>
+(function(){
+  var D = __DATA__; var clock = { t: 0 }, host = { render: null, D: D }; window.__scene = host;
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__hf.buildReady["scene"] = new Promise(function(r){ host.ready = r; });
+  var tl = gsap.timeline({ paused: true });
+  tl.to(clock, { t: D.end, duration: D.end, ease: "none", onUpdate: function(){ if (host.render) host.render(clock.t); } }, 0);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+})();
+</script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
+const host = window.__scene, D = host.D, E = D.E, RW = __RW__, RH = __RH__, PI = Math.PI;
+const canvas = document.getElementById("world");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(RW, RH, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x0b0d14, 6, 16);
+const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.02, 100);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, eOut = t => 1 - Math.pow(1 - t, 3), eIn = t => t * t * t;
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const bump = (t, a, b, r = .2) => sm(a, a + r, t) * (1 - sm(b - r, b, t));
+const backOut = x => { const c = 1.9, y = x - 1; return 1 + (c + 1) * y * y * y + c * y * y; };
+const V = (x, y, z) => new THREE.Vector3(x, y, z), vl = (a, b, t) => a.clone().lerp(b, t);
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+
+// ---------- toon materials + screen-space outlines
+const GM = new THREE.DataTexture(new Uint8Array([70, 170, 255]), 3, 1, THREE.RedFormat);
+GM.minFilter = GM.magFilter = THREE.NearestFilter; GM.generateMipmaps = false; GM.needsUpdate = true;
+const MC = new Map();
+const M = (c, x) => { if (!x && MC.has(c)) return MC.get(c); const m = new THREE.MeshToonMaterial({ color: c, gradientMap: GM, ...(x || {}) }); if (!x) MC.set(c, m); return m; };
+const BASIC = (c, x = {}) => new THREE.MeshBasicMaterial({ color: c, ...x });
+const OLM = new THREE.ShaderMaterial({
+  uniforms: { px: { value: 3.0 }, res: { value: new THREE.Vector2(RW, RH) }, col: { value: new THREE.Color(0x12101a) } },
+  vertexShader: `attribute vec3 onorm; uniform float px; uniform vec2 res;
+    void main(){ vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      vec3 n = normalize(normalMatrix * onorm); vec2 d = (projectionMatrix * vec4(n, 0.0)).xy; float l = length(d);
+      d = l > 1e-5 ? d / l : vec2(0.0); c.xy += d * px / res * 2.0 * c.w; gl_Position = c; }`,
+  fragmentShader: `uniform vec3 col; void main(){ gl_FragColor = vec4(col, 1.0); }`,
+  side: THREE.BackSide });
+function onorm(geo) {
+  if (geo.attributes.onorm) return; const p = geo.attributes.position, n = geo.attributes.normal, map = new Map();
+  const key = i => Math.round(p.getX(i) * 1e4) + "," + Math.round(p.getY(i) * 1e4) + "," + Math.round(p.getZ(i) * 1e4);
+  for (let i = 0; i < p.count; i++) { const k = key(i); const a = map.get(k) || [0, 0, 0]; a[0] += n.getX(i); a[1] += n.getY(i); a[2] += n.getZ(i); map.set(k, a); }
+  const arr = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const a = map.get(key(i)), l = Math.hypot(a[0], a[1], a[2]) || 1; arr[i * 3] = a[0] / l; arr[i * 3 + 1] = a[1] / l; arr[i * 3 + 2] = a[2] / l; }
+  geo.setAttribute("onorm", new THREE.BufferAttribute(arr, 3));
+}
+function addOutlines() { const list = []; scene.traverse(o => { if (o.isMesh && o.userData.ol && !o.userData.olDone) list.push(o); });
+  for (const o of list) { onorm(o.geometry); const m = new THREE.Mesh(o.geometry, OLM); m.userData.isOL = true; o.add(m); o.userData.olDone = true; } }
+
+// ---------- builders
+const TEX = [];
+function ctex(w, h, draw, rep) { const c = document.createElement("canvas"); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } t.userData = { c, draw }; draw(c.getContext("2d"), w, h); TEX.push(t); return t; }
+function redraw(t, ...a) { t.userData.draw(t.userData.c.getContext("2d"), t.userData.c.width, t.userData.c.height, ...a); t.needsUpdate = true; }
+function mesh(geo, mat, x = 0, y = 0, z = 0, parent = scene, ol = true) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.userData.ol = ol; parent.add(m); return m; }
+function rbox(w, h, d, r = .04, s = 3) { const g = new THREE.BoxGeometry(w, h, d, s, s, s), p = g.attributes.position, v = new THREE.Vector3(), hw = w / 2 - r, hh = h / 2 - r, hd = d / 2 - r;
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const c = V(clamp(v.x, -hw, hw), clamp(v.y, -hh, hh), clamp(v.z, -hd, hd)); const n = v.clone().sub(c); if (n.lengthSq() > 1e-9) n.setLength(r); p.setXYZ(i, c.x + n.x, c.y + n.y, c.z + n.z); }
+  g.computeVertexNormals(); return g; }
+const box = (w, h, d, mat, x, y, z, parent = scene, r = 0, ol = true) => mesh(r ? rbox(w, h, d, r) : new THREE.BoxGeometry(w, h, d), mat, x, y, z, parent, ol);
+const sph = (r, mat, x, y, z, parent = scene, ol = true, seg = 18) => mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * .7)), mat, x, y, z, parent, ol);
+function limb(a, b, r0, r1, mat, parent = scene, ol = true) { const d = b.clone().sub(a), L = d.length(); const m = mesh(new THREE.CylinderGeometry(r1, r0, L, 10), mat, 0, 0, 0, parent, ol); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m; }
+const wpos = o => { const v = V(); o.getWorldPosition(v); return v; };
+
+// ---------- palette: pastel set + one saturated hero color (cyan, the agent)
+const C = { floor: 0x232a3a, floorLine: 0x2f3a52, wall: 0x2a3142, wallBack: 0x242b3a, board: 0x1d2330,
+  cyan: 0x4ff2ff, cyanDk: 0x1c9aa8, green: 0x7be08a, red: 0xff5a5a, amber: 0xffb15a, yel: 0xffd84a,
+  desk: 0x8a93a8, deskTop: 0xaab3c4, slotDark: 0x3a3f4e, metal: 0x9aa3b4, steel: 0x6a7284 };
+
+// ---------- lights (interior control room: cool key + cyan rim off the agent)
+const hemi = new THREE.HemisphereLight(0x8fb6ff, 0x12131c, 1.1); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xdfeeff, 1.3); key.position.set(-3, 6, 4); scene.add(key);
+const rim = new THREE.PointLight(0x4ff2ff, 2.4, 9, 2); rim.position.set(0, 1.6, -0.3); scene.add(rim);
+const fillAmber = new THREE.PointLight(0xffb15a, 0.0, 7, 2); fillAmber.position.set(.4, 1.8, -1.0); scene.add(fillAmber);
+
+// ---------- the Grant Room: floor disc + back wall + side hints
+const circuitTex = ctex(512, 512, (g, w, h) => {
+  g.fillStyle = "#1c2230"; g.fillRect(0, 0, w, h);
+  g.strokeStyle = "#2f3a52"; g.lineWidth = 3;
+  for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); }
+  g.fillStyle = "#3bd1d8"; for (let i = 0; i < 26; i++) { const x = (hash(i) * 7) % 1 * w, y = (hash(i + 50) * 11) % 1 * h; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
+}, [3, 3]);
+const floor = mesh(new THREE.CircleGeometry(3.0, 48), BASIC(0x1c2230, { map: circuitTex }), 0, 0, 0, scene, false); floor.rotation.x = -PI / 2;
+const floorRing = mesh(new THREE.RingGeometry(2.9, 3.0, 48), M(C.cyanDk), 0, .004, 0, scene, false); floorRing.rotation.x = -PI / 2;
+const backWall = box(6.4, 3.2, .12, M(C.wallBack), 0, 1.6, -2.86, scene, .04);
+const sideWallL = box(.12, 3.2, 3.0, M(C.wall), -2.9, 1.6, -1.4, scene, .04);
+const sideWallR = box(.12, 3.2, 3.0, M(C.wall), 2.9, 1.6, -1.4, scene, .04);
+
+// ---------- desk (z -0.6 to -1.3, surface y 0.9, x -1.4..1.4)
+const deskM = M(C.desk), deskTopM = M(C.deskTop);
+box(2.8, .78, .7, deskM, 0, .45, -0.95, scene, .03);
+box(2.86, .06, .76, deskTopM, 0, .9, -0.95, scene, .02);
+for (let i = -1; i <= 1; i++) box(.02, .5, .55, M(C.slotDark), i * .95, .5, -0.95, scene, 0, false);
+
+// ---------- permission board: 6 slots on the back wall, y=1.6, x as given
+const SLOT_X = [-1.25, -0.75, -0.25, 0.25, 0.75, 1.25];
+const SLOT_KEY = ["file", "shell", "network", "card", "memory", "token"];
+const slotIconDraw = (g, w, h, key, state) => {
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = state === "red" ? "#241417" : "#0e2420"; g.fillRect(0, 0, w, h);
+  g.strokeStyle = state === "red" ? "#ff5a5a" : "#7be08a"; g.lineWidth = 10; g.strokeRect(6, 6, w - 12, h - 12);
+  g.fillStyle = state === "red" ? "#ff8a8a" : "#9ef2a8"; g.font = "900 108px Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  const icon = { file: "\u{1F4C1}", shell: ">_", network: "\u{1F310}", card: "\u{1F4B3}", memory: "\u{1F9E0}", token: "\u{1F511}" }[key];
+  g.fillText(icon, w / 2, h / 2 + 6);
+  if (state === "red") { g.strokeStyle = "#ff3b3b"; g.lineWidth = 14; g.beginPath(); g.moveTo(14, 14); g.lineTo(w - 14, h - 14); g.moveTo(w - 14, 14); g.lineTo(14, h - 14); g.stroke(); }
+};
+const boardSlots = SLOT_KEY.map((k, i) => {
+  const tex = ctex(160, 160, (g, w, h) => slotIconDraw(g, w, h, k, "green"));
+  const g3 = new THREE.Group(); g3.position.set(SLOT_X[i], 1.6, -2.59); scene.add(g3);
+  const plate = mesh(new THREE.PlaneGeometry(.42, .42), BASIC(0xffffff, { map: tex }), 0, 0, 0, g3, false);
+  const frame = box(.46, .46, .03, M(0x12161f), 0, 0, -.02, g3, .02);
+  return { g: g3, tex, plate, frame, key: k, drawn: "green" };
+});
+function setSlot(i, state) { const s = boardSlots[i]; if (s.drawn !== state) { redraw(s.tex, s.key, state); s.drawn = state; } }
+
+// ---------- the Agent avatar: glowing low-poly cyan humanoid, (0,0,-1.1) facing +z
+const AGENT = new THREE.Group(); AGENT.position.set(0, 0, -1.1); AGENT.scale.setScalar(.88); scene.add(AGENT);
+const cyanM = M(C.cyan), cyanGlowM = BASIC(0x9af8ff, { transparent: true, opacity: .55 });
+const aHips = new THREE.Group(); aHips.position.y = 0.78; AGENT.add(aHips);
+const aTorso = mesh(new THREE.CapsuleGeometry(.185, .5, 6, 14), cyanM, 0, .36, 0, aHips); aTorso.scale.set(1.05, 1, .75);
+const aChest = new THREE.Group(); aChest.position.y = .62; aHips.add(aChest);
+const aNeck = new THREE.Group(); aNeck.position.y = .06; aChest.add(aNeck);
+const aHead = new THREE.Group(); aHead.position.y = .17; aNeck.add(aHead);
+const aSkull = mesh(new THREE.SphereGeometry(.145, 24, 18), cyanM, 0, 0, 0, aHead); aSkull.scale.set(.92, 1.08, .92);
+const aVisor = mesh(new THREE.TorusGeometry(.09, .018, 8, 20, PI), BASIC(0x0c1018), 0, .01, .1, aHead, false); aVisor.rotation.set(0, 0, PI);
+[-1, 1].forEach(s => { const e = mesh(new THREE.SphereGeometry(.028, 10, 8), cyanGlowM, s * .06, .01, .125, aHead, false); });
+const aArms = []; [-1, 1].forEach(s => { const sh = new THREE.Group(); sh.position.set(s * .23, .0, 0); aChest.add(sh);
+  const up = mesh(new THREE.CapsuleGeometry(.055, .26, 4, 10), cyanM, 0, -.16, 0, sh);
+  const el = new THREE.Group(); el.position.y = -.3; sh.add(el);
+  const fo = mesh(new THREE.CapsuleGeometry(.048, .24, 4, 10), cyanM, 0, -.14, 0, el);
+  const hand = new THREE.Group(); hand.position.y = -.28; el.add(hand);
+  mesh(new THREE.SphereGeometry(.055, 12, 10), cyanM, 0, -.02, 0, hand);
+  aArms.push({ sh, el, hand }); });
+const aLegs = []; [-1, 1].forEach(s => { const hp = new THREE.Group(); hp.position.set(s * .1, 0, 0); aHips.add(hp);
+  const th = mesh(new THREE.CapsuleGeometry(.08, .28, 4, 10), cyanM, 0, -.18, 0, hp);
+  const kn = new THREE.Group(); kn.position.y = -.34; hp.add(kn);
+  mesh(new THREE.CapsuleGeometry(.065, .32, 4, 10), cyanM, 0, -.2, 0, kn);
+  const ft = new THREE.Group(); ft.position.y = -.4; kn.add(ft);
+  box(.1, .06, .2, M(0x12161f), 0, -.03, .04, ft, .02);
+  aLegs.push({ hp, kn, ft }); });
+// chest sash / file-access badge clip point
+const aSash = box(.05, .22, .02, M(0x1c9aa8), .16, -.15, .09, aChest, .01);
+const badgeTex = ctex(96, 96, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#1d2330"; g.beginPath(); g.roundRect(8, 14, w - 16, h - 24, 10); g.fill(); g.strokeStyle = "#7be08a"; g.lineWidth = 7; g.stroke(); g.fillStyle = "#9ef2a8"; g.font = "900 46px Arial"; g.textAlign = "center"; g.fillText("\u{1F4C1}", w / 2, h / 2 + 12); });
+const FILEBADGE = mesh(new THREE.PlaneGeometry(.1, .1), BASIC(0xffffff, { map: badgeTex, transparent: true }), 0, 0, .025, aSash, false);
+// inner glow core (the "one saturated hero color" read even without bloom)
+const aGlow = mesh(new THREE.SphereGeometry(.16, 16, 12), cyanGlowM, 0, .62, 0, aHips, false); aGlow.scale.set(.9, 1.3, .7);
+const aBlob = mesh(new THREE.CircleGeometry(.32, 24), BASIC(0x000000, { transparent: true, opacity: .28, depthWrite: false }), 0, .005, 0, scene, false); aBlob.rotation.x = -PI / 2;
+
+// ---------- prop: sandbox folder (fix #1), drops into a glass cage at (0.5,0.95,-0.9)
+const SANDBOX = new THREE.Group(); SANDBOX.position.set(0.5, 0.95, -0.9); scene.add(SANDBOX);
+const folderTex = ctex(128, 96, (g, w, h) => { g.fillStyle = "#ffd84a"; g.fillRect(0, 0, w, h); g.fillStyle = "#e0a62c"; g.fillRect(0, 0, w, 18); });
+box(.16, .02, .12, BASIC(0xffffff, { map: folderTex }), 0, -.03, 0, SANDBOX, .01);
+const cage = box(.24, .26, .22, BASIC(0xbfe9ff, { transparent: true, opacity: .25, depthWrite: false }), 0, .02, 0, SANDBOX, .01, false);
+mesh(new THREE.EdgesGeometry(new THREE.BoxGeometry(.24, .26, .22)), new THREE.LineBasicMaterial({ color: 0x8fdcff }), 0, .02, 0, SANDBOX, false);
+
+// ---------- prop: terminal console (wrong tool) at (0.6,1.0,-1.2); swapped for allowlist at fix #2
+const TERM = new THREE.Group(); TERM.position.set(0.6, 1.0, -1.2); scene.add(TERM);
+box(.26, .04, .16, M(0x14161c), 0, -.03, 0, TERM, .015);
+const termTex = ctex(128, 80, (g, w, h) => { g.fillStyle = "#0c0f14"; g.fillRect(0, 0, w, h); g.fillStyle = "#3bd1d8"; g.font = "700 20px monospace"; g.fillText("$ run_task()", 6, 24); g.fillText("> ok", 6, 46); });
+const termScreen = mesh(new THREE.PlaneGeometry(.2, .12), BASIC(0xffffff, { map: termTex }), 0, .06, -.02, TERM, false); termScreen.rotation.x = -.25;
+const cursor = mesh(new THREE.PlaneGeometry(.014, .02), BASIC(0x3bd1d8), .05, .035, -.003, TERM, false); cursor.rotation.x = -.25;
+const dbRing = mesh(new THREE.RingGeometry(.02, .028, 24), BASIC(0xff5a5a, { transparent: true, opacity: 0 }), 0, -.045, 0, TERM, false); dbRing.rotation.x = -PI / 2;
+
+const ALLOW = new THREE.Group(); ALLOW.position.set(0.6, 1.0, -1.2); scene.add(ALLOW);
+box(.22, .3, .02, M(0xfffdf4), 0, 0, 0, ALLOW, .01);
+const allowTex = ctex(176, 240, (g, w, h) => { g.fillStyle = "#fffdf4"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1d1a1f"; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12);
+  for (let i = 0; i < 5; i++) { const y = 34 + i * 40; g.strokeStyle = "#38c172"; g.lineWidth = 8; g.beginPath(); g.moveTo(22, y); g.lineTo(32, y + 10); g.lineTo(50, y - 10); g.stroke();
+    g.strokeStyle = "#cfc9b8"; g.lineWidth = 4; g.beginPath(); g.moveTo(64, y); g.lineTo(w - 20, y); g.stroke(); } });
+mesh(new THREE.PlaneGeometry(.2, .27), BASIC(0xffffff, { map: allowTex }), 0, 0, .012, ALLOW, false);
+
+// ---------- prop: database rack (victim), cracks red on the delete-table beat
+const DB = new THREE.Group(); DB.position.set(-1.2, 0.9, -1.6); scene.add(DB);
+box(.22, .5, .18, M(0x3a4254), 0, -.02, 0, DB, .02);
+const dbLights = []; for (let i = 0; i < 3; i++) dbLights.push(mesh(new THREE.BoxGeometry(.02, .02, .01), BASIC(0x7be08a), .07, .15 - i * .1, .1, DB, false));
+const dbCrack = mesh(new THREE.PlaneGeometry(.2, .46), BASIC(0xff5a5a, { transparent: true, opacity: 0, depthWrite: false }), 0, -.02, .091, DB, false);
+const dbRing2 = mesh(new THREE.RingGeometry(.02, .3, 32), BASIC(0xff5a5a, { transparent: true, opacity: 0, side: THREE.DoubleSide }), 0, -.27, 0, DB, false); dbRing2.rotation.x = -PI / 2;
+
+// ---------- prop: network globe above desk center-back (0,1.65,-1.3)
+const GLOBE = new THREE.Group(); GLOBE.position.set(0, 1.65, -1.3); scene.add(GLOBE);
+const globeTex = ctex(256, 128, (g, w, h) => { g.fillStyle = "#1c6b78"; g.fillRect(0, 0, w, h); g.strokeStyle = "#bfe9ff"; g.lineWidth = 2;
+  for (let i = 0; i < 8; i++) { g.beginPath(); g.ellipse(w / 2, h / 2, (i + 1) * 14, h / 2, 0, 0, 7); g.stroke(); }
+  for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, i * h / 6); g.lineTo(w, i * h / 6); g.stroke(); } });
+const globeSphere = mesh(new THREE.SphereGeometry(.16, 24, 16), BASIC(0xffffff, { map: globeTex }), 0, 0, 0, GLOBE);
+const dotTex = ctex(32, 32, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#4ff2ff"; g.beginPath(); g.arc(w / 2, h / 2, 10, 0, 7); g.fill(); });
+const ghostTex = ctex(256, 128, (g, w, h) => {});
+const globeGhost = mesh(new THREE.SphereGeometry(.165, 20, 14), BASIC(0xffffff, { map: ghostTex, transparent: true, opacity: .7 }), 0, 0, 0, GLOBE, false);
+function drawGhost(off) { const c = ghostTex.userData.c, g = c.getContext("2d"); g.clearRect(0, 0, 256, 128); g.fillStyle = "rgba(230,250,255,.55)"; g.font = "16px monospace";
+  for (let i = 0; i < 8; i++) g.fillText("01 10 11 00", (off * 40 + i * 70) % 300 - 40, 10 + i * 16); ghostTex.needsUpdate = true; }
+
+// ---------- prop: firewall gate (fix #3), slides up in front of the globe at (0,1.35,-1.55)
+const GATE = new THREE.Group(); GATE.position.set(0, 1.35, -1.55); scene.add(GATE);
+box(.34, .5, .04, M(0x5a6478), 0, 0, 0, GATE, .02);
+for (let i = -1; i <= 1; i++) for (let j = -2; j <= 2; j++) box(.1, .08, .042, M(0x4a5468), i * .11, j * .09, .001, GATE, .006, false);
+
+// ---------- prop: card (payment) at (0.3,0.9,-0.75); replaced by spending gate at fix #4
+const CARD = new THREE.Group(); CARD.position.set(0.3, 0.9, -0.75); scene.add(CARD);
+box(.16, .01, .1, M(0xffb15a), 0, 0, 0, CARD, .012);
+const cardGlow = mesh(new THREE.PlaneGeometry(.17, .11), BASIC(0xffe0a0, { transparent: true, opacity: .3, depthWrite: false }), 0, .007, 0, CARD, false); cardGlow.rotation.x = -PI / 2;
+const BAG = new THREE.Group(); BAG.position.set(0.55, 1.1, -0.7); scene.add(BAG);
+box(.09, .12, .06, M(0x9ec77a), 0, 0, 0, BAG, .02);
+const SPEND = new THREE.Group(); SPEND.position.set(0.3, 0.9, -0.75); scene.add(SPEND);
+box(.1, .1, .09, M(0x6a7284), 0, .03, 0, SPEND, .015);
+mesh(new THREE.TorusGeometry(.035, .012, 8, 16), M(0x6a7284), 0, .1, 0, SPEND);
+const keypadTex = ctex(64, 64, (g, w, h) => { g.fillStyle = "#1d2330"; g.fillRect(0, 0, w, h); g.fillStyle = "#4ff2ff"; g.font = "900 14px monospace"; g.textAlign = "center"; g.fillText("* * *", w / 2, h / 2 + 5); });
+mesh(new THREE.PlaneGeometry(.06, .06), BASIC(0xffffff, { map: keypadTex }), 0, .03, .046, SPEND, false);
+
+// ---------- prop: memory crystal/orb at (0.4,1.6,-1.15)
+const ORB = new THREE.Group(); ORB.position.set(0.4, 1.6, -1.15); scene.add(ORB);
+const orbMat = BASIC(0xffb15a, { transparent: true, opacity: .85 });
+const orbMesh = mesh(new THREE.IcosahedronGeometry(.1, 1), orbMat, 0, 0, 0, ORB, false);
+const memTex = ctex(128, 128, (g, w, h) => {});
+const memPlane = mesh(new THREE.PlaneGeometry(.14, .14), BASIC(0xffffff, { map: memTex, transparent: true, opacity: .8 }), 0, 0, .09, ORB, false);
+function drawMem(u) { const c = memTex.userData.c, g = c.getContext("2d"); g.clearRect(0, 0, 128, 128); g.fillStyle = `rgba(255,220,180,${0.75 * (1 - u)})`; g.font = "12px monospace";
+  for (let i = 0; i < 6; i++) g.fillText("pw:" + (1000 + i * 37 + Math.floor(u * 90)), 4, 18 + i * 20); memTex.needsUpdate = true; }
+
+// ---------- prop: shared-password chain (vulnerable) at (-0.6,0.9,-0.9); replaced by token vault at fix #6
+const CHAIN = new THREE.Group(); CHAIN.position.set(-0.6, 0.9, -0.9); scene.add(CHAIN);
+box(.1, .08, .03, M(0x6a7284), 0, .06, 0, CHAIN, .015);
+mesh(new THREE.TorusGeometry(.03, .01, 8, 14), M(0x6a7284), 0, .13, 0, CHAIN);
+for (let i = 0; i < 4; i++) { const link = mesh(new THREE.TorusGeometry(.025, .007, 6, 10), M(0x8a93a8), i % 2 ? .02 : -.02, .18 + i * .045, 0, CHAIN); link.rotation.x = i % 2 ? PI / 2 : 0; }
+const VAULT = new THREE.Group(); VAULT.position.set(-0.6, 0.9, -0.9); scene.add(VAULT);
+box(.16, .18, .13, M(0x5a6478), 0, 0, 0, VAULT, .02);
+box(.1, .1, .01, M(0x3a4254), 0, 0, .066, VAULT, .01, false);
+const keyIconTex = ctex(48, 48, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#4ff2ff"; g.beginPath(); g.arc(16, 16, 9, 0, 7); g.fill(); g.fillRect(14, 22, 5, 20); g.fillRect(14, 36, 10, 5); });
+mesh(new THREE.PlaneGeometry(.045, .045), BASIC(0xffffff, { map: keyIconTex, transparent: true }), 0, .02, .072, VAULT, false);
+const vaultRing = mesh(new THREE.RingGeometry(.03, .038, 24, 1, 0, PI * 2), BASIC(0x4ff2ff, { transparent: true, opacity: .9, side: THREE.DoubleSide }), 0, -.02, .072, VAULT, false);
+
+// ---------- prop: envelope (phishing) flies in from off-frame right, lands at (0.9,1.3,-0.8)
+const ENV = new THREE.Group(); ENV.position.set(3.5, 1.3, -0.8); scene.add(ENV);
+box(.16, .01, .11, M(0xfffdf4), 0, 0, 0, ENV, .008);
+const flap = mesh(new THREE.BoxGeometry(.16, .01, .08), M(0xe8e2d0), 0, .005, -.05, ENV, 0, false); flap.geometry.translate(0, 0, .04);
+const ENV_HOME = V(0.9, 1.3, -0.8);
+
+// ---------- prop: browser-extension icon (parasite) snaps onto agent's forearm
+const EXT = new THREE.Group(); scene.add(EXT);
+const extTex = ctex(48, 48, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#ff5a5a"; g.beginPath(); g.roundRect(6, 6, 36, 36, 8); g.fill(); g.fillStyle = "#fffdf4"; g.font = "900 22px Arial"; g.textAlign = "center"; g.fillText("+", 24, 32); });
+mesh(new THREE.BoxGeometry(.05, .05, .02), BASIC(0xff5a5a), 0, 0, 0, EXT, .006);
+mesh(new THREE.PlaneGeometry(.045, .045), BASIC(0xffffff, { map: extTex, transparent: true }), 0, 0, .011, EXT, false);
+
+// ---------- grocery "no" stamp + credential-leak key shard + stat ticker ring (small accents)
+const keyShard = mesh(new THREE.ConeGeometry(.018, .05, 4), M(0x4ff2ff), -0.6, 1.1, -0.9, scene, true, 8); keyShard.visible = false;
+
+addOutlines();
+
+// ---------- timing windows (fix lifespans; "once added, stays for the rest of the reel")
+const T_TERM_IN = E.write - .15, T_TERM_OUT = E.takeshell + 1.1, T_ALLOW_IN = E.takeshell + 1.15;
+const T_CARD_IN = E.until - .2, T_CARD_OUT = E.removecard + .75, T_SPEND_IN = E.removecard + .8;
+const T_CHAIN_IN = E.onecred - .1, T_CHAIN_OUT = E.swaptoken + .85, T_VAULT_IN = E.swaptoken + .9;
+const T_GLOBE_FULL_END = E.cutnetwork + 1.0, T_EXT_OUT = E.cutnetwork + 1.0;
+
+// ---------- the agent rig: idle, chest-reach, flicker on breach, look direction
+function expr(t) {
+  aHips.rotation.set(0, 0, 0); aChest.rotation.set(0, 0, 0); aHead.rotation.set(0, 0, 0);
+  aArms.forEach((a, i) => { const s = i ? 1 : -1; a.sh.rotation.set(0, 0, s * .06); a.el.rotation.set(-.1, 0, 0); });
+  const breathe = Math.sin(t * 1.8) * .012; aChest.scale.setScalar(1 + breathe);
+  aHead.rotation.y = Math.sin(t * .5) * .05;
+  // reach toward chest badge for the file-read beat
+  const r1 = bump(t, E.reads - .1, E.reads_end + .9, .3);
+  aArms[1].sh.rotation.x = lerp(aArms[1].sh.rotation.x, -.9, r1); aArms[1].el.rotation.x = lerp(aArms[1].el.rotation.x, -.7, r1); aArms[1].sh.rotation.z += .15 * r1;
+  // look toward the terminal / globe / card / orb / chain across the fixes
+  const look = (a, b, yaw) => { const u = bump(t, a, b, .3); aHead.rotation.y = lerp(aHead.rotation.y, yaw, u); };
+  look(E.write, E.takeshell + 1, .35); look(E.bigmistake, E.cutnetwork + 1, .1); look(E.until, E.removecard + 1, .22);
+  look(E.stillrem, E.wipemem + 1, -.4); look(E.onecred, E.swaptoken + 1, -.3);
+  // breach glitch: red flicker + jitter
+  const glitch = (t > E.opensemail && t < E.cutnetwork + .3) ? (Math.sin(t * 40) > .7 ? 1 : 0) : 0;
+  const flashT = bump(t, E.installsit - .05, E.installsit + .35, .08);
+  cyanM.color.setHex(glitch ? 0xff5a5a : 0x4ff2ff);
+  AGENT.position.x = (glitch ? (hash(Math.floor(t * 50)) - .5) * .03 : 0);
+  fillAmber.intensity = glitch ? 1.6 : lerp(fillAmber.intensity, 0, .1);
+}
+
+function updateBoard(t) {
+  setSlot(0, t > E.sofolder + .3 ? "green" : "green");
+  setSlot(3, t > T_CARD_OUT ? "red" : "green");
+  // all six pulse in sequence on "check every box"
+  SLOT_KEY.forEach((k, i) => { const a = E.check + i * .42; const p = bump(t, a, a + .5, .2); boardSlots[i].g.scale.setScalar(1 + p * .22); });
+  const narrow = [[0, E.sofolder + .4], [1, E.takeshell + 1.2], [2, E.cutnetwork + 1.1], [4, E.wipemem + 1.2], [5, E.swaptoken + 1.0]];
+  narrow.forEach(([i, tt]) => { const u = sm(tt, tt + .4, t); boardSlots[i].plate.scale.set(1, lerp(1, .4, u), 1); boardSlots[i].plate.position.y = lerp(0, -.09, u); });
+  const cardU = sm(T_CARD_OUT, T_CARD_OUT + .3, t); if (cardU > 0 && boardSlots[3].drawn !== "red") setSlot(3, "red");
+}
+
+function updateSandbox(t) {
+  const u = backOut(seg(t, E.sofolder - .05, E.sofolder + .35)) + .0001;
+  SANDBOX.visible = t > E.sofolder - .1; SANDBOX.scale.setScalar(Math.max(u, .0001));
+  const dropU = clamp(seg(t, E.sofolder - .2, E.sofolder + .05));
+  SANDBOX.position.y = lerp(1.6, 0.95, eIn(dropU));
+}
+
+function updateTerminal(t) {
+  const inU = backOut(seg(t, T_TERM_IN, T_TERM_IN + .35)) + .0001;
+  const outU = sm(T_TERM_OUT, T_TERM_OUT + .3, t);
+  TERM.visible = t > T_TERM_IN - .05 && t < T_TERM_OUT + .35;
+  TERM.scale.setScalar(Math.max(inU, .0001) * (1 - outU));
+  cursor.visible = Math.sin(t * 6) > 0;
+  const crack = bump(t, E.wrongmove, E.deletes + 1.3, .25);
+  dbRing.material.opacity = crack * .8 * (0.5 + 0.5 * Math.sin(t * 10));
+  const allowInU = backOut(seg(t, T_ALLOW_IN, T_ALLOW_IN + .35)) + .0001;
+  ALLOW.visible = t > T_ALLOW_IN - .05; ALLOW.scale.setScalar(Math.max(allowInU, .0001));
+}
+
+function updateDB(t) {
+  const inU = backOut(seg(t, E.wrongmove - .05, E.wrongmove + .3)) + .0001;
+  DB.visible = t > E.wrongmove - .1; DB.scale.setScalar(Math.max(inU, .0001));
+  const crackU = sm(E.deletes, E.deletes + .3, t);
+  dbCrack.material.opacity = crackU * (.5 + .4 * Math.sin(t * 14));
+  dbRing2.material.opacity = crackU * .7 * (.5 + .5 * Math.sin(t * 6));
+  dbRing2.scale.setScalar(1 + Math.sin(t * 3) * .1);
+  dbLights.forEach((l, i) => l.material.color.setHex(crackU > .4 ? 0xff5a5a : 0x7be08a));
+}
+
+function updateGlobe(t) {
+  const inU = backOut(seg(t, E.bigmistake - .1, E.bigmistake + .3)) + .0001;
+  GLOBE.visible = t > E.bigmistake - .15; GLOBE.scale.setScalar(Math.max(inU, .0001));
+  const shrink = sm(E.cutnetwork, E.cutnetwork + .5, t);
+  globeSphere.scale.setScalar(lerp(1, .12, shrink)); globeSphere.material.map = shrink > .5 ? dotTex : globeTex; globeSphere.material.needsUpdate = true;
+  globeGhost.visible = t < T_GLOBE_FULL_END + .2; globeGhost.material.opacity = .7 * (1 - shrink);
+  if (t > E.browseweb && t < T_GLOBE_FULL_END + .5) drawGhost(t * 2);
+  GLOBE.rotation.y = t * .25;
+  const gateU = backOut(seg(t, E.firewall - .1, E.firewall + .3)) + .0001;
+  GATE.visible = t > E.firewall - .15; GATE.scale.setScalar(Math.max(gateU, .0001));
+  GATE.position.y = lerp(0.6, 1.35, eOut(seg(t, E.firewall - .1, E.firewall + .3)));
+}
+
+function updateEnvAndExt(t) {
+  const flyU = ease(seg(t, E.opensemail - .15, E.opensemail + .35));
+  ENV.visible = t > E.opensemail - .2 && t < E.installsit + 1.2;
+  ENV.position.copy(vl(V(3.5, 1.3, -0.8), ENV_HOME, flyU));
+  const openU = bump(t, E.installsit - .3, E.installsit + .6, .2);
+  flap.rotation.x = -openU * 2.2;
+  const extU = backOut(seg(t, E.installsit - .05, E.installsit + .3)) + .0001;
+  const extOutU = sm(T_EXT_OUT, T_EXT_OUT + .3, t);
+  EXT.visible = t > E.installsit - .1 && t < T_EXT_OUT + .35;
+  EXT.scale.setScalar(Math.max(extU, .0001) * (1 - extOutU));
+  if (EXT.visible) { const fp = wpos(aArms[1].el); EXT.position.copy(fp).add(V(.02, -.04, .05)); EXT.rotation.y = AGENT.rotation.y; }
+}
+
+function updateCardLine(t) {
+  const inU = backOut(seg(t, T_CARD_IN, T_CARD_IN + .3)) + .0001;
+  const outU = sm(T_CARD_OUT, T_CARD_OUT + .3, t);
+  CARD.visible = t > T_CARD_IN - .05 && t < T_CARD_OUT + .35; CARD.scale.setScalar(Math.max(inU, .0001) * (1 - outU));
+  cardGlow.material.opacity = .25 + Math.sin(t * 4) * .08;
+  const bagU = backOut(seg(t, E.realagents + .9, E.realagents + 1.25)) + .0001;
+  BAG.visible = t > E.realagents + .85 && t < T_CARD_OUT + .35; BAG.scale.setScalar(Math.max(bagU, .0001) * (1 - outU));
+  const spendU = backOut(seg(t, T_SPEND_IN, T_SPEND_IN + .35)) + .0001;
+  SPEND.visible = t > T_SPEND_IN - .05; SPEND.scale.setScalar(Math.max(spendU, .0001));
+  vaultRing.rotation.z = -t * .4;
+}
+
+function updateMemory(t) {
+  const inU = backOut(seg(t, E.stillrem - .1, E.stillrem + .3)) + .0001;
+  ORB.visible = t > E.stillrem - .15; ORB.scale.setScalar(Math.max(inU, .0001));
+  const wipeU = sm(E.wipemem, E.wipemem + .5, t);
+  drawMem(wipeU);
+  const flashU = bump(t, E.wipemem + .15, E.wipemem + .5, .15);
+  orbMat.color.setHex(flashU > .5 ? 0xffffff : 0xffb15a); orbMat.opacity = lerp(.85, .35, wipeU) + flashU * .5;
+  ORB.rotation.y = t * .3;
+}
+
+function updateChainVault(t) {
+  const inU = backOut(seg(t, T_CHAIN_IN, T_CHAIN_IN + .3)) + .0001;
+  const outU = sm(T_CHAIN_OUT, T_CHAIN_OUT + .3, t);
+  CHAIN.visible = t > T_CHAIN_IN - .05 && t < T_CHAIN_OUT + .35; CHAIN.scale.setScalar(Math.max(inU, .0001) * (1 - outU));
+  const shardU = bump(t, E.onecred + .1, E.onecred + .6, .2);
+  keyShard.visible = shardU > .02; keyShard.scale.setScalar(shardU); keyShard.position.y = 1.1 + (1 - shardU) * .1; keyShard.rotation.z = t * 8;
+  const vaultU = backOut(seg(t, T_VAULT_IN, T_VAULT_IN + .35)) + .0001;
+  VAULT.visible = t > T_VAULT_IN - .05; VAULT.scale.setScalar(Math.max(vaultU, .0001));
+}
+
+// ---------- camera keyframes (one continuous camera, one set, no cuts) -- values from beats.md
+const KF = [
+  { t: 0, p: t => vl(V(3.6, 3.5, 4.4), V(2.3, 2.1, 2.6), ease(seg(t, 0, 1.8))), l: t => vl(V(0, 1.7, -1.2), V(0, 1.0, -1.1), ease(seg(t, 0, 1.8))), f: t => lerp(48, 42, seg(t, 0, 1.8)), g: .01 },
+  { t: E.check, p: V(1.8, 1.8, 2.0), l: V(0, 1.5, -2.6), f: 38, g: 1.2 },
+  { t: E.reads, p: V(0.65, 1.55, 0.15), l: V(0, 1.3, -1.05), f: 34, g: 1.0 },
+  { t: E.but0, p: V(0.7, 1.3, -0.4), l: V(0.6, 1.0, -1.2), f: 32, g: .8 },
+  { t: E.actjudg, p: V(1.6, 1.7, 1.8), l: V(0, 1.1, -1.3), f: 38, g: 1.0 },
+  { t: E.sofolder, p: V(0.9, 1.5, 0.1), l: V(0.5, 0.95, -0.9), f: 30, g: 1.0 },
+  { t: E.sandbox, p: V(0.9, 1.5, 0.1), l: V(0.5, 0.95, -0.9), f: 27, g: .5 },
+  { t: E.butshell, p: V(0.9, 1.4, -0.1), l: V(0.6, 1.0, -1.2), f: 30, g: .9 },
+  { t: E.wrongmove, p: V(-0.65, 1.45, -0.2), l: V(-1.2, 0.95, -1.6), f: 28, g: .8 },
+  { t: E.shelldoesnt, p: V(1.3, 1.6, 1.0), l: V(0, 1.0, -1.2), f: 36, g: 1.0 },
+  { t: E.takeshell, p: V(0.9, 1.4, -0.1), l: V(0.6, 1.0, -1.2), f: 30, g: .9 },
+  { t: E.allowlist, p: V(0.9, 1.4, -0.1), l: V(0.6, 1.0, -1.2), f: 27, g: .5 },
+  { t: E.bigmistake, p: V(0.3, 1.9, -0.3), l: V(0, 1.65, -1.3), f: 32, g: .9 },
+  { t: E.browseweb, p: t => V(0.5 + Math.sin((t - E.browseweb) * .25) * .06, 1.9, -0.1 + (t - E.browseweb) * .003), l: V(0, 1.65, -1.3), f: 32, g: 1.0 },
+  { t: E.opensemail, p: V(1.15, 1.65, 0.35), l: V(0.3, 1.15, -1.0), f: 33, g: 1.0 },
+  { t: E.hiddeninstr, p: V(1.0, 1.4, 0.3), l: V(0, 1.1, -1.1), f: 34, g: 1.0 },
+  { t: E.cutnetwork, p: V(0.6, 2.0, 0.3), l: V(0, 1.65, -1.3), f: 32, g: .9 },
+  { t: E.firewall, p: V(0.6, 2.0, 0.3), l: V(0, 1.65, -1.3), f: 30, g: .5 },
+  { t: E.nowfolder, p: V(2.6, 2.3, 2.8), l: V(0, 1.1, -1.3), f: 44, g: 1.3 },
+  { t: E.until, p: V(1.6, 1.9, 0.9), l: V(0.15, 0.95, -0.9), f: 36, g: .6 },
+  { t: E.realagents, p: V(0.95, 1.55, 0.3), l: V(0.4, 1.05, -0.8), f: 30, g: .9 },
+  { t: E.stat31, p: V(0.95, 1.55, 0.3), l: V(0.4, 1.05, -0.8), f: 27, g: .5 },
+  { t: E.oneunapproved, p: V(1.3, 1.6, 0.6), l: V(0, 1.05, -1.0), f: 34, g: .9 },
+  { t: E.removecard, p: V(1.6, 1.9, 0.9), l: V(0.15, 0.95, -0.9), f: 36, g: .9 },
+  { t: E.spendinggate, p: V(1.6, 1.9, 0.9), l: V(0.15, 0.95, -0.9), f: 34, g: .5 },
+  { t: E.stillrem, p: V(0.9, 2.0, -0.25), l: V(0.4, 1.6, -1.15), f: 38, g: .9 },
+  { t: E.wipemem, p: V(0.9, 2.0, -0.25), l: V(0.4, 1.6, -1.15), f: 36, g: .5 },
+  { t: E.onecred, p: V(-0.3, 1.3, -0.1), l: V(-0.3, 0.95, -1.0), f: 30, g: .9 },
+  { t: E.permthesis, p: V(1.2, 1.6, 0.8), l: V(0, 1.1, -1.2), f: 36, g: .9 },
+  { t: E.swaptoken, p: V(-0.3, 1.3, -0.1), l: V(-0.6, 0.9, -0.9), f: 28, g: .9 },
+  { t: E.onetaskkey, p: V(-0.3, 1.3, -0.1), l: V(-0.6, 0.9, -0.9), f: 26, g: .5 },
+  { t: E.tokenvault, p: V(-0.3, 1.3, -0.1), l: V(-0.6, 0.9, -0.9), f: 27, g: .5 },
+  { t: E.bytheend, p: t => vl(V(2.3, 2.1, 2.6), V(3.4, 3.0, 3.6), ease(seg(t, E.bytheend, E.bytheend_end + 1.0))), l: V(0, 1.1, -1.3), f: t => lerp(42, 50, seg(t, E.bytheend, E.bytheend_end + 1.0)), g: 1.2 },
+  { t: E.lesspower, p: t => V(3.4 + Math.sin(t * .09) * .1, 3.0, 3.6 + Math.cos(t * .09) * .1), l: V(0, 1.1, -1.3), f: 50, g: 1.0 },
+  { t: E.thatsleast, p: V(3.4, 3.0, 3.6), l: V(0, 1.1, -1.3), f: 50, g: 1.0 },
+];
+const ev = (x, t) => typeof x === "function" ? x(t) : (x.clone ? x.clone() : x);
+function camK(i, t) { const k = KF[i], raw = { p: ev(k.p, t), l: ev(k.l, t), f: ev(k.f, t) };
+  if (i === 0 || t - k.t >= k.g) return raw; const b = sm(0, 1, (t - k.t) / k.g), q = camK(i - 1, t);
+  return { p: q.p.lerp(raw.p, b), l: q.l.lerp(raw.l, b), f: lerp(q.f, raw.f, b) }; }
+function camAt(t) { let i = 0; while (i < KF.length - 1 && KF[i + 1].t <= t) i++; return camK(i, t); }
+
+// ---------- overlays (DOM, projected from 3D anchors)
+const ovl = document.getElementById("ovl"), OVS = [];
+function O(html, a, b, pos, o = {}) { const d = document.createElement("div"); d.className = "ov"; d.innerHTML = html; ovl.insertBefore(d, document.getElementById("flash")); OVS.push({ d, a, b, pos, o }); return d; }
+const _v = new THREE.Vector3();
+function A(get, dy = 0, dx = 0) { return () => { _v.copy(get()).project(camera); return [clamp((_v.x + 1) / 2 * 1080 + dx, 280, 760), clamp((1 - _v.y) / 2 * 1920 + dy, 380, 1180)]; }; }
+const FX = (x, y) => () => [clamp(x, 280, 760), clamp(y, 380, 1180)];
+const lab = (txt, cls = "") => `<div class="lab ${cls}">${txt}</div>`;
+const mx = (txt, cls = "") => `<div class="r2"><div class="mk x">\u2715</div>${lab(txt, cls)}</div>`;
+const mk = (txt, cls = "") => `<div class="r2"><div class="mk ok">\u2713</div>${lab(txt, cls)}</div>`;
+const tag = txt => `<div class="pill tag">${txt}</div>`;
+const boardTop = () => V(0, 2.2, -2.6);
+
+// beat 1-2: hook + full access
+O(mk("ALL 6 PERMISSIONS GRANTED", "green"), E.check, E.full + 1.6, FX(540, 300));
+// beat 3: file badge reads everything
+O(lab("READS EVERY FILE", "cyan"), E.reads, E.reads_end + .9, A(() => wpos(FILEBADGE), -420));
+// beat 4: write access
+O(mx("WRITE ACCESS TOO", "red"), E.write, E.overnight - .05, A(() => wpos(TERM.position ? TERM : TERM), -150, 0));
+// beat 5: overnight mistake
+O(tag("\u23E9 OVERNIGHT"), E.overnight, E.actjudg - .1, FX(220, 170));
+O(`<div class="stamp">UNASKED EDIT</div>`, E.rewrites, E.actjudg - .15, FX(600, 540), { slam: 1, rot: -6 });
+// beat 7-8: fix #1 sandbox
+O(mk("ONE FOLDER ONLY", "green"), E.sofolder + .3, E.sandbox + .1, FX(540, 300));
+O(`<div class="lab big"><small>THAT'S THE</small>SANDBOX</div>`, E.sandbox + .1, E.butshell - .05, A(() => SANDBOX.position.clone().add(V(0, .55, 0)), -20));
+// beat 9-10: shell still there, wrong move
+O(lab("STILL HAS A SHELL", "yel"), E.butshell, E.wrongmove - .05, A(() => TERM.position.clone().add(V(0, .18, 0)), -20));
+O(`<div class="stamp">WRONG MOVE</div>`, E.wrongmove, E.deletes - .05, FX(540, 420), { slam: 1, rot: 7 });
+O(mx("TABLE DELETED", "red"), E.deletes, E.shelldoesnt - .1, A(() => DB.position.clone().add(V(0, .2, 0)), -20));
+// beat 12-13: fix #2 allowlist
+O(mk("5 APPROVED ACTIONS ONLY", "green"), E.noraw, E.allowlist + .1, FX(540, 300));
+O(`<div class="lab big"><small>THAT'S THE</small>ALLOWLIST</div>`, E.allowlist + .1, E.bigmistake - .1, A(() => ALLOW.position.clone().add(V(0, .5, 0)), -20));
+// beat 14-15: big mistake, network
+O(`<div class="stamp">BIG MISTAKE</div>`, E.bigmistake, E.leftconnected + 1.0, FX(540, 600), { slam: 1, rot: -7 });
+O(lab("FULLY ONLINE", "red"), E.leftconnected, E.weektwo - .1, A(() => GLOBE.position.clone().add(V(0, .3, 0)), -20));
+// beat 16-18: breach beat
+O(tag("\u23E9 WEEK 2"), E.weektwo, E.opensemail - .05, FX(260, 230));
+O(lab("UNKNOWN SENDER", "red"), E.opensemail, E.installsit + .5, FX(560, 460));
+O(`<div class="chip">HIDDEN INSTRUCTION</div>`, E.hiddeninstr, E.cutnetwork - .2, FX(460, 560));
+// beat 19-20: fix #3 firewall
+O(mk("ONE SITE ONLY", "green"), E.cutnetwork + .3, E.firewall + .1, FX(540, 300));
+O(`<div class="lab big"><small>THAT'S THE</small>FIREWALL</div>`, E.firewall + .1, E.nowfolder - .1, A(() => GATE.position.clone().add(V(0, .65, 0)), -20));
+// beat 21: false finish
+O(`<div class="r2" style="gap:14px"><div class="pill">SANDBOX \u2713</div><div class="pill">ALLOWLIST \u2713</div><div class="pill">FIREWALL \u2713</div></div>`, E.nowfolder + .2, E.until - .1, FX(540, 290));
+O(lab("UNTIL\u2026", "yel"), E.everythingneed + .6, E.until + .1, FX(540, 400));
+// beat 22-26: card / spending
+O(mx("SAVED CARD ON FILE", "red"), E.until, E.realagents - .1, A(() => CARD.position.clone().add(V(0, .2, 0)), -20));
+O(mx("BOUGHT GROCERIES", "red"), E.boughtgroceries, E.stat31 - .1, A(() => BAG.position, -90));
+O(`<div class="badge"><b>$31</b><span>NO CONFIRMATION</span></div>`, E.stat31, E.oneunapproved - .05, FX(540, 300));
+O(lab("ACROSS EVERY TOOL = A PATTERN", "red wide"), E.oneunapproved, E.removecard - .1, FX(540, 420));
+O(mk("TYPED APPROVAL NEEDED", "green"), E.typedapproval, E.spendinggate + .1, FX(540, 460));
+O(`<div class="lab big"><small>THAT'S THE</small>SPENDING GATE</div>`, E.spendinggate + .1, E.stillrem - .1, A(() => SPEND.position.clone().add(V(0, .55, 0)), -20));
+// beat 29-30: memory
+O(lab("REMEMBERS EVERYTHING", "amber yel"), E.stillrem, E.wipemem - .1, A(() => ORB.position.clone().add(V(0, .22, 0)), -20));
+O(mx("OLD PASSWORDS IN MEMORY", "red"), E.oldpasswords, E.wipemem - .1, FX(540, 620));
+O(mk("MEMORY WIPED"), E.wipemem + .5, E.onecred - .1, A(() => ORB.position.clone().add(V(0, .22, 0)), -20));
+// beat 31-32: credential leak
+O(mx("CREDENTIAL LEAKED", "red"), E.onecred, E.permthesis - .1, A(() => CHAIN.position.clone().add(V(0, .3, 0)), -20));
+// beat 33-35: fix #6 token vault
+O(mk("1 TASK \u00B7 1 KEY \u00B7 1 EXPIRY", "green"), E.swaptoken + .8, E.tokenvault + .1, FX(540, 300));
+O(`<div class="lab big"><small>THAT'S THE</small>TOKEN VAULT</div>`, E.tokenvault + .1, E.bytheend - .1, A(() => VAULT.position.clone().add(V(0, .4, 0)), -20));
+// ending
+O(`<div class="card"><h4>BY THE END</h4><div class="row on">\u2713 1 folder</div><div class="row on">\u2713 5 approved actions</div><div class="row on">\u2713 1 site</div><div class="row on">\u2713 approval to spend</div><div class="row on">\u2713 no memory between jobs</div></div>`, E.bytheend, E.lesspower - .2, FX(540, 360));
+O(`<div class="badge"><b id="taskcount">0</b><span>TASKS COMPLETED</span></div>`, E.lesspower + .3, E.thatsleast - .1, FX(650, 420), { upd: (d, t) => { const n = Math.floor(lerp(0, 47, sm(E.lesspower + .3, E.thatsleast - .3, t))); const el = d.querySelector("#taskcount"); if (el) el.textContent = n; } });
+
+let T = 0;
+function updateOverlays(t) {
+  for (const it of OVS) {
+    if (t < it.a - .01 || t > it.b + .25) { if (it.on) { it.d.style.opacity = 0; it.on = false; } continue; }
+    const i = clamp((t - it.a) / .26), o = clamp((t - it.b) / .2);
+    let s = it.o.slam ? lerp(2.3, 1, eIn(i)) : backOut(i); s *= 1 - o * .15;
+    const op = Math.min(1, i * 4) * (1 - o); const [x, y] = it.pos();
+    const rot = (it.o.rot || 0) + (it.o.wob ? Math.sin(t * 18) * 4 : 0);
+    it.d.style.opacity = op; it.d.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${s}) rotate(${rot}deg)`; it.on = true;
+    it.d.querySelectorAll("[data-t]").forEach(r => r.classList.toggle("on", t >= +r.dataset.t));
+    if (it.o.upd) it.o.upd(it.d, t);
+  }
+}
+const grain = document.getElementById("grain"), flash = document.getElementById("flash"), endcard = document.getElementById("endcard");
+const FLASHES = [[E.rewrites, .3], [E.wrongmove, .35], [E.bigmistake, .4], [E.installsit, .5], [E.until, .3], [E.wipemem + .15, .45], [E.onecred, .35]];
+
+host.render = (t) => {
+  T = t;
+  if ((host.__n = (host.__n || 0) + 1) <= 3) for (const tx of TEX) tx.needsUpdate = true;
+  // time-of-day flicker for "overnight" and "week 2" skips (cooler, dimmer)
+  const nf = Math.max(
+    (t > E.overnight - .05 && t < E.actjudg - .3) ? .5 - .5 * Math.cos(seg(t, E.overnight - .05, E.overnight + .8) * PI * 4) : 0,
+    (t > E.weektwo - .05 && t < E.opensemail - .1) ? .4 : 0);
+  hemi.intensity = lerp(1.1, .55, nf); key.intensity = lerp(1.3, .5, nf); scene.fog.color.setRGB(lerp(.043, .02, nf), lerp(.051, .02, nf), lerp(.078, .04, nf));
+  renderer.setClearColor(scene.fog.color);
+  rim.intensity = 2.4 + Math.sin(t * 2) * .2;
+  expr(t);
+  scene.updateMatrixWorld(true);
+  updateBoard(t); updateSandbox(t); updateTerminal(t); updateDB(t); updateGlobe(t); updateEnvAndExt(t); updateCardLine(t); updateMemory(t); updateChainVault(t);
+  scene.updateMatrixWorld(true);
+  // camera
+  const c = camAt(t); const drift = V(Math.sin(t * .37) * .012, Math.sin(t * .29 + 1) * .01, 0);
+  camera.position.copy(c.p).add(drift); camera.fov = c.f; camera.updateProjectionMatrix(); camera.lookAt(c.l);
+  scene.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+  // overlays
+  updateOverlays(t);
+  let fl = 0; FLASHES.forEach(f => { if (t >= f[0] && t < f[0] + .4) fl = Math.max(fl, f[1] * (1 - (t - f[0]) / .4)); }); flash.style.opacity = fl;
+  endcard.style.opacity = sm(E.thatsleast, E.thatsleast + .7, t);
+  grain.style.transform = `translate(${Math.floor(hash(Math.floor(t * 12)) * 40) - 20}px,${Math.floor(hash(Math.floor(t * 12) + 3) * 40) - 20}px)`;
+};
+host.render(0); host.ready();
+</script>
+</body>
+</html>

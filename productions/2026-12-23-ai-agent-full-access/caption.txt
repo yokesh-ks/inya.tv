@@ -1,0 +1,11 @@
+The 1 AI agent security rule that stops a $31 unapproved purchase from becoming a full account breach.
+
+Full access out of the box feels like the fast setup. But every agent that reads your files, runs your shell, browses the web and holds a saved card is one bad prompt injection away from acting on instructions you never gave it.
+
+Least privilege isn't paranoia, it's the actual fix: a sandboxed folder instead of the whole disk, an allowlist instead of a free shell, one site instead of the open web, a spending gate instead of a saved card, short-lived tokens instead of standing memory.
+
+Start every new agent there. Earn access slowly instead of granting it all on day one.
+
+Comment SETUP and I'll walk you through how to scope one down.
+
+#AIagents #AIsecurity #leastprivilege #promptinjection #cybersecurity
