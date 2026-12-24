@@ -82,7 +82,9 @@ state files into the repo:
 The public inya.tv site: a fresh Astro site (Tailwind 4, shadcn/ui components restyled in
 `src/components/ui/`) whose one job is sending visitors to the inya.tv Instagram. Static, no
 client framework code. Run `npm ci`, then `npm run dev`, `npm run check` or `npm run build` in
-`apps/web`. Nothing in this repo deploys it.
+`apps/web`. Hosting is Cloudflare Pages, connected to this repo from the Cloudflare dashboard:
+root directory `apps/web`, build command `npm run build`, output directory `dist`, production
+branch `main`. Nothing in this repo deploys it.
 
 - **One article per reel** in `src/content/articles/<slug>.mdx` (`.md` works too). Fields are
   documented in `src/content.config.ts`. Facts come from the production's `facts.md`, with its
