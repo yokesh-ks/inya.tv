@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { scenes } from "@/components/scenes";
+import { articlePath } from "@/lib/articles";
+
+interface Props {
+  articles: CollectionEntry<"articles">[];
+}
+---
+
+<ul class="flex flex-col gap-10">
+  {
+    Astro.props.articles.map((article) => {
+      const Scene = scenes[article.data.scene];
+      return (
+        <li class="group relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <div class="shrink-0 rounded-2xl bg-secondary p-4 sm:w-72" aria-hidden="true">
+            <Scene />
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="text-2xl leading-tight font-extrabold text-balance">
+              <a
+                href={articlePath(article)}
+                class="underline-offset-4 group-hover:underline after:absolute after:inset-0"
+              >
+                {article.data.title}
+              </a>
+            </h3>
+            <p class="max-w-prose">{article.data.description}</p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

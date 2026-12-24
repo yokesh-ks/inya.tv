@@ -1,0 +1,36 @@
+---
+import { scenes } from "@/components/scenes";
+import type { sceneNames } from "@/components/scenes/names";
+
+interface Props {
+  name: (typeof sceneNames)[number];
+}
+const Scene = scenes[Astro.props.name];
+---
+
+<Scene mode="scroll" />
+
+<script>
+  // On wide screens the scene sits beside the text and builds up as you read.
+  // On phones it is above the text, so it simply shows the finished world.
+  const scene = document.querySelector('[data-mode="scroll"]');
+  const stages = [...document.querySelectorAll<HTMLElement>("[data-stage]")];
+  const wide = matchMedia("(min-width: 64rem)");
+
+  function update() {
+    const line = innerHeight * 0.6;
+    const reached = stages
+      .filter((stage) => stage.getBoundingClientRect().top < line)
+      .map((stage) => Number(stage.dataset.stage));
+    const part = wide.matches ? Math.max(0, ...reached) : Infinity;
+    scene?.querySelectorAll<SVGGElement>("[data-part]").forEach((el) => {
+      el.toggleAttribute("data-off", Number(el.dataset.part) > part);
+    });
+  }
+
+  if (scene && stages.length) {
+    update();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+  }
+</script>

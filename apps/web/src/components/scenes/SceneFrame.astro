@@ -1,0 +1,43 @@
+---
+/**
+ * The frame every reel cartoon shares: outline style, labels and motion.
+ * Parts inside carry data-part numbers so they can appear in story order:
+ *   play   builds itself up once on load (home page)
+ *   scroll follows the Stage markers in an article (see ScrollScene.astro)
+ *   still  shows everything
+ */
+export interface SceneProps {
+  mode?: "play" | "scroll" | "still";
+}
+interface Props extends SceneProps {
+  label: string;
+  viewBox?: string;
+}
+const { mode = "still", label, viewBox = "10 34 620 496" } = Astro.props;
+---
+
+<svg viewBox={viewBox} role="img" aria-label={label} class="scene" data-mode={mode}>
+  <g stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <slot />
+  </g>
+</svg>
+
+<style>
+  .scene { display: block; width: 100%; height: 100%; }
+  .scene :global(.ink) { fill: currentColor; stroke: none; }
+  .scene :global(.label) { fill: currentColor; stroke: none; font-weight: 800; text-anchor: middle; }
+  .scene :global(.label.light) { fill: #fff; }
+  .scene :global([data-part]) { transform-box: fill-box; transform-origin: 50% 100%; }
+
+  /* Everything is visible by default, so the finished world shows without motion or JavaScript. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-mode="play"] :global([data-part]) { animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+    [data-mode="play"] :global([data-part="1"]) { animation-delay: 1s; }
+    [data-mode="play"] :global([data-part="2"]) { animation-delay: 2.4s; }
+    [data-mode="play"] :global([data-part="3"]) { animation-delay: 3.8s; }
+    [data-mode="play"] :global([data-part].late) { animation-delay: 5s; }
+    [data-mode="scroll"] :global([data-part]) { transition: scale 0.4s cubic-bezier(0.3, 1.5, 0.6, 1); }
+  }
+  [data-mode="scroll"] :global([data-part][data-off]) { scale: 0; }
+  @keyframes pop { from { transform: scale(0); } }
+</style>

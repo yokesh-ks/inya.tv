@@ -1,0 +1,89 @@
+---
+title: Why does a data center drink your town’s water?
+seoTitle: Why do data centers use so much water? | inya.tv
+description: Data centers evaporate water to cool hot chips, often from the public supply. How much they use, four ways to cool them, and where the water goes.
+answer: Because chips get hot, and evaporating water is a cheap way to cool them. In the US, that water usually comes from the same public system as your kitchen tap.
+hook: If you plug in enough servers, you already have a data center. But…
+pubDate: 2026-12-25T08:00:00+05:30
+factsChecked: 2026-12-24
+scene: data-center
+ogImage: /og/why-do-data-centers-use-so-much-water.png
+sources:
+  - title: "Data Centers and Water: FAQs (R49057)"
+    publisher: Congressional Research Service
+    url: https://www.congress.gov/crs-product/R49057
+  - title: Thermoelectric Power Water Use
+    publisher: US Geological Survey
+    url: https://www.usgs.gov/mission-areas/water-resources/science/thermoelectric-power-water-use
+---
+
+import { ComparisonTable } from "@/components/ComparisonTable";
+import ShareBar from "@/components/ShareBar.astro";
+import Stage from "@/components/Stage.astro";
+
+## Chips make heat
+
+<Stage part={1} />
+
+If you plug in enough servers, you already have a data center. But they are cooking themselves. Chips make heat, and too much heat stops them working.
+
+So you bolt on machines that chill the air. That works, but it takes a lot more electricity than the next idea.
+
+<Stage part={2} />
+
+The next idea is cheaper: let water evaporate and carry the heat away, the way sweat cools your skin. That’s the cooling tower.
+
+## Why the water doesn’t come back
+
+Water that evaporates floats off and leaves your town’s supply.
+
+You can’t just keep reusing what is left, either. The minerals stay behind, so the water gets crustier with every round. It is flushed away, most often into the public sewer, and replaced with fresh.
+
+<Stage part={3} />
+
+And the fresh water usually comes from the public system that fills your kitchen tap. About 97% of the water US data centers use on site does, according to Bluefield Research figures from 2025.
+
+## How much water is that?
+
+A 100-megawatt data center in the US can use about as much water a day as 2,600 homes. That is an International Energy Agency (IEA) estimate, averaged across different kinds of cooling. Hot weather pushes it higher.
+
+That is only the water used directly. By the same agency’s estimate, most of the water a data center that size is responsible for is used somewhere else, making its electricity:
+
+<ShareBar
+  parts={[
+    { label: "At the power plant", percent: 60 },
+    { label: "In the building", percent: 40 },
+  ]}
+/>
+
+## Four ways to cool a data center
+
+Every option saves on one thing and spends on another.
+
+<ComparisonTable
+  columns={["Cooling", "Water on site", "Electricity"]}
+  rows={[
+    ["Cooling tower", "Yes, it evaporates", "Less than chilled air"],
+    ["Chilled air", "None", "More than a tower"],
+    ["Sealed loop", "Depends on how it sheds the heat", "Depends on how it sheds the heat"],
+    ["Fans only", "None for cooling", "Extra, to run the fans"],
+  ]}
+/>
+
+The sealed loop is the one that sounds like a complete fix. The same water goes round and round, right up to the chips, and none of it escapes. But the heat is still in that water, and it has to get out somewhere. Send it to a cooling tower and you are evaporating again.
+
+## What one town did
+
+Marana, Arizona made a rule: no drinking water for cooling data centers (Ordinance No. 2024.029).
+
+One way to live with a rule like that is water reuse. You clean up used water from drains and cool with that instead.
+
+## So where does the water go?
+
+You can cool with giant fans and use no cooling water in the building at all. Then one day, you follow the power cord.
+
+<Stage part={4} />
+
+The fans need extra electricity, and many power plants boil water to make it, then use more water to cool down.
+
+So you never got rid of the water. You moved it.

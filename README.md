@@ -61,6 +61,9 @@ what changed in each):
   `story-formula.md`, `visual-system.md`, `camera-direction.md`,
   `graphics-library.md`, `voice.md`, `engine-map.md`). `.claude/skills/`
   holds a symlink to each, for Claude Code's skill loader.
+- `apps/web/` — the public inya.tv site (Astro): a home page led by the
+  newest reel and one article per reel. In that folder, `npm ci` then
+  `npm run dev`. See `AGENTS.md` for how to add an article.
 - `.claude/agents/` — subagents shared across skills' pipelines
   (`beat-sheet-planner`, `fact-checker`, `scene-builder`,
   `snapshot-reviewer`).

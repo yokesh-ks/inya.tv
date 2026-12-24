@@ -1,0 +1,80 @@
+---
+title: Why does an Nvidia AI chip cost so much?
+seoTitle: Why are Nvidia GPUs so expensive? | inya.tv
+description: By one estimate, Nvidia’s B200 costs about $6,400 to make and sells for $30,000 to $40,000. Here is where the rest of the money goes.
+answer: Because short supply and years of software built around it keep buyers in the queue. By one estimate, a B200 costs about $6,400 to make. It reportedly sells for $30,000 to $40,000.
+hook: If you want an AI chip, you start with a tiny square of silicon. But…
+pubDate: 2026-12-26T08:00:00+05:30
+factsChecked: 2026-12-24
+scene: gpu-price
+ogImage: /og/why-do-nvidia-gpus-cost-so-much.png
+sources:
+  - title: NVIDIA’s B200 costs around $6,400 to produce
+    publisher: Epoch AI
+    url: https://epoch.ai/data-insights/b200-cost-breakdown
+  - title: Financial results for third quarter fiscal 2027
+    publisher: NVIDIA
+    url: https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027
+  - title: Silicon Data GPU rental index
+    publisher: Silicon Data
+    url: https://www.silicondata.com/products/silicon-index
+  - title: Hyperscaler custom AI chips in 2026
+    publisher: Spheron
+    url: https://www.spheron.network/blog/hyperscaler-custom-ai-chips-2026-trainium-tpu-maia-mtia-vs-nvidia-gpu/
+---
+
+import { ComparisonTable } from "@/components/ComparisonTable";
+import Stage from "@/components/Stage.astro";
+
+## A tiny square of silicon
+
+If you want an AI chip, you start with a tiny square of silicon. On its own it can barely do anything, because it has nowhere to keep the numbers it’s working on. It’s like a chef with no shelves.
+
+<Stage part={1} />
+
+So you stack memory chips into little towers, right beside it. The memory costs more than the silicon does.
+
+<Stage part={2} />
+
+Then you set the pieces side by side on a special base, full of wires too fine to see. This is called advanced packaging, and very few factories can do it. One bad join and the whole expensive stack goes in the bin.
+
+## What it costs to make
+
+These are Epoch AI’s estimates for one Nvidia B200, not Nvidia’s own figures.
+
+<ComparisonTable
+  columns={["Part", "About", "Why"]}
+  rows={[
+    ["Fast memory", "$2,900", "Stacked in towers beside the chip"],
+    ["Silicon", "$900", "The part that does the maths"],
+    ["Failed joins", "$1,000", "The cost of the ones thrown away"],
+    ["The rest", "$1,600", "Packaging and the last few parts"],
+    ["Total", "$6,400", "Could be $5,700 to $7,300"],
+  ]}
+/>
+
+<Stage part={3} />
+
+Then you see the price tag. Reported selling prices are $30,000 to $40,000, about five times what it costs to build.
+
+## So is the rest all profit?
+
+No. Someone has to design the next chip. In the three months to 25 October 2026, Nvidia spent about $7.5 billion on research and development.
+
+Across the whole company that quarter, about 75 cents of every dollar was left after making the products. After research, running costs and tax, about 56 cents was still profit. That’s a lot, but it isn’t the whole gap.
+
+## Why people don’t buy a cheaper one
+
+The chip isn’t all you’re buying. Nvidia also gives away software called CUDA, and people have been writing code on top of it for about twenty years.
+
+<Stage part={4} />
+
+Try a cheaper chip from someone else, and that code can need rewriting and testing all over again. While you fix it, everyone else keeps building. That’s the lock-in.
+
+So everyone queues for the same chip, and the factories can’t pack them fast enough. When supply is short and nobody wants to leave, the price stays high.
+
+## Do you have to buy one?
+
+No. Many people rent by the hour instead. The older H100 rents for about $3 an hour, according to one price index.
+
+The biggest buyers have another way out. Google and Amazon design their own AI chips. Each one begins the same way, with a tiny square of silicon.

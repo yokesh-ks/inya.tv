@@ -1,0 +1,72 @@
+---
+import ArticleList from "@/components/ArticleList.astro";
+import InstagramButton from "@/components/InstagramButton.astro";
+import { scenes } from "@/components/scenes";
+import { site } from "@/config/site";
+import Base from "@/layouts/Base.astro";
+import { articlePath, getArticles } from "@/lib/articles";
+
+// The newest reel is the hero, everything older is the list below it.
+const [latest, ...earlier] = await getArticles();
+const Scene = scenes[latest.data.scene];
+---
+
+<Base
+  title={site.title}
+  description={site.description}
+  ogImage={latest.data.ogImage}
+  jsonLd={{
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    publisher: { "@type": "Organization", name: site.name, sameAs: [site.instagram.url] },
+  }}
+>
+  <main>
+    <section
+      class="flex min-h-svh flex-col gap-3.5 bg-secondary px-5 pt-4 pb-6 sm:px-16 lg:gap-0 lg:pt-7 lg:pb-10"
+    >
+      <span class="text-[1.375rem] font-extrabold lg:text-[1.75rem]">{site.name}</span>
+      <div
+        class="mx-auto grid w-full max-w-7xl grow grid-rows-[auto_minmax(11rem,1fr)_auto] gap-3.5 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-12 lg:gap-y-7"
+      >
+        <div class="flex flex-col gap-3 lg:self-end lg:gap-6">
+          <h1
+            class="text-[clamp(1.75rem,8vw,2.5rem)] leading-[1.12] font-extrabold tracking-tight text-balance lg:text-[clamp(2.5rem,4.4vw,3.75rem)]"
+          >
+            {latest.data.hook}
+          </h1>
+          <p class="max-w-md leading-snug lg:text-xl">
+            Short 3D reels about how tech really works, one problem at a time.
+          </p>
+        </div>
+        <div class="relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div class="absolute inset-0"><Scene mode="play" /></div>
+        </div>
+        <div class="flex flex-col items-center gap-1 lg:col-start-1 lg:row-start-2 lg:items-start lg:gap-3">
+          <InstagramButton
+            href={latest.data.reelUrl ?? site.instagram.url}
+            label="See the rest on Instagram"
+            class="w-full sm:w-auto"
+          />
+          <a
+            href={articlePath(latest)}
+            class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+          >
+            Or read the story
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {
+      earlier.length > 0 && (
+        <section class="mx-auto flex max-w-5xl flex-col gap-10 px-5 py-14 sm:px-16 sm:py-20">
+          <h2 class="text-3xl font-extrabold sm:text-4xl">More stories to read</h2>
+          <ArticleList articles={earlier} />
+        </section>
+      )
+    }
+  </main>
+</Base>

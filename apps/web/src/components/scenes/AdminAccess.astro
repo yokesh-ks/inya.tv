@@ -1,0 +1,40 @@
+---
+import Robot from "./Robot.astro";
+import SceneFrame, { type SceneProps } from "./SceneFrame.astro";
+
+type Props = SceneProps;
+---
+
+<SceneFrame
+  mode={Astro.props.mode}
+  label="A cartoon robot asks for admin access, right next to a worried database. A wall goes up between them, with a big red switch."
+>
+  <path d="M20 410h600v90q0 20 -20 20h-560q-20 0 -20 -20z" fill="#d9b48f" />
+  <path d="M20 410h600v28h-600z" fill="#8fc27a" />
+  <Robot x={150} y={410} />
+  <g>
+    <path d="M462 262v130q0 20 58 20t58 -20v-130" fill="#5b7fa6" />
+    <ellipse cx="520" cy="262" rx="58" ry="20" fill="#a9d8f5" />
+    <g class="ink"><circle cx="500" cy="326" r="6" /><circle cx="540" cy="326" r="6" /></g>
+    <path d="M506 358q14 -12 28 0" fill="none" />
+  </g>
+  <g data-part="1">
+    <g transform="rotate(-4 150 176)">
+      <rect x="62" y="136" width="176" height="54" rx="14" fill="#8fc27a" />
+      <text class="label" x="150" y="173" font-size="29">So sure!</text>
+    </g>
+  </g>
+  <g data-part="2">
+    <path d="M250 42h354q16 0 16 16v52q0 16 -16 16h-310l-36 30l4 -30h-12q-16 0 -16 -16v-52q0 -16 16 -16z" fill="#ffffff" />
+    <text class="label" x="427" y="94" font-size="30">Can I have admin?</text>
+  </g>
+  <g data-part="3">
+    <path d="M308 410v-210h70v210z" fill="#f2d9c9" />
+    <path d="M308 252h70M308 304h70M308 356h70M343 200v52M326 252v52M360 304v52M343 356v54" fill="none" stroke-width="4" />
+  </g>
+  <g data-part="4">
+    <rect x="404" y="164" width="150" height="58" rx="14" fill="#ffffff" />
+    <circle cx="436" cy="193" r="16" fill="#d63a1e" />
+    <text class="label" x="502" y="203" font-size="27">Stop</text>
+  </g>
+</SceneFrame>

@@ -1,0 +1,21 @@
+---
+/** One bar split into labelled shares that add up to 100. */
+interface Props {
+  parts: { label: string; percent: number }[];
+}
+const { parts } = Astro.props;
+const colors = ["bg-[#ffd48a]", "bg-[#a9d8f5]", "bg-[#d5e8c8]"];
+---
+
+<div class="flex overflow-hidden rounded-xl border-3 border-foreground text-sm leading-snug font-semibold sm:text-base">
+  {
+    parts.map(({ label, percent }, i) => (
+      <div
+        class:list={["min-w-0 px-3 py-4", colors[i % colors.length], i > 0 && "border-l-3 border-foreground"]}
+        style={`flex: ${percent} 1 0`}
+      >
+        {label}, about {percent}%
+      </div>
+    ))
+  }
+</div>

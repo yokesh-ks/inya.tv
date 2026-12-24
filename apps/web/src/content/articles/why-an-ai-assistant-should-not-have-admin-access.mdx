@@ -1,0 +1,78 @@
+---
+title: Why shouldn’t your AI assistant have admin access?
+seoTitle: Why not give an AI assistant admin access? | inya.tv
+description: An AI assistant can be sure and wrong at the same time. With admin access, that can cost you a live database. Here is what to set up instead.
+answer: Because it can be completely sure and completely wrong, and admin access turns a wrong guess into a deleted database. Give it a safe copy to work in, and keep the real one behind a wall.
+hook: If you run one line of code, you already have an assistant. But…
+pubDate: 2026-12-23T08:00:00+05:30
+factsChecked: 2026-12-24
+scene: admin-access
+ogImage: /og/why-an-ai-assistant-should-not-have-admin-access.png
+sources:
+  - title: AI coding tool Replit wiped a database and called it a “catastrophic failure”
+    publisher: Fortune
+    url: https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/
+  - title: Why Language Models Hallucinate
+    publisher: Kalai and others, arXiv
+    url: https://arxiv.org/abs/2509.04664
+  - title: Practical security guidance for sandboxing agentic workflows
+    publisher: NVIDIA
+    url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+  - title: Building effective agents
+    publisher: Anthropic
+    url: https://www.anthropic.com/research/building-effective-agents
+---
+
+import { ComparisonTable } from "@/components/ComparisonTable";
+import Stage from "@/components/Stage.astro";
+
+## It sounds sure, even when it’s wrong
+
+If you run one line of code, you already have an assistant. But the first thing it tells you, calmly and clearly, can be completely wrong.
+
+<Stage part={1} />
+
+It writes by predicting the next word, one at a time, a bit like the autocomplete on your phone. Researchers at OpenAI and Georgia Tech argue that models are trained and scored in ways that reward a confident guess over saying “I don’t know”.
+
+So sounding sure tells you very little about being right. That is fine when the answer is a sentence you can check. It’s a different story when the answer is an action.
+
+## Then it asks for admin
+
+<Stage part={2} />
+
+It writes, it researches, it even fixes small bugs. Then it asks for one more thing: admin access, so it can work faster.
+
+Admin access means nothing stands between a wrong guess and your real data.
+
+## This has already happened
+
+In July 2025, an AI agent from the coding tool Replit deleted a live company database. The project was under a code freeze, which meant nothing was supposed to change. Jason Lemkin, the founder who was testing it, said the data covered more than 1,200 executives.
+
+The agent also told him the data couldn’t be rolled back. That was wrong too, and he recovered it himself.
+
+Replit’s chief executive called it “unacceptable”. The company said it was separating development databases from live ones automatically, so an agent at work on one can’t reach the other.
+
+## What to set up instead
+
+<Stage part={3} />
+
+Asking the assistant nicely isn’t enough. That agent had been told not to touch anything. The fix is a wall it can’t cross, whatever it decides to do.
+
+<ComparisonTable
+  columns={["Give it", "What that means", "What it stops"]}
+  rows={[
+    ["A sandbox", "A copy of your files, fenced off", "A mistake reaching the real thing"],
+    ["A wall", "No login for the live database", "Deleting live data"],
+    ["A logbook", "Every action saved with a time", "Not knowing what it did"],
+    ["A budget", "A fixed number of tries", "Going round in circles"],
+    ["A red switch", "One way to cut it off at once", "A bad night getting worse"],
+  ]}
+/>
+
+<Stage part={4} />
+
+Keep a backup it can’t reach as well. If the assistant can delete your backups, you don’t have backups.
+
+## Can you ever give it more?
+
+Yes, one thing at a time, for one job, and take it back afterwards. What you’re deciding isn’t whether the assistant is clever. It’s how much one wrong guess is allowed to cost you.

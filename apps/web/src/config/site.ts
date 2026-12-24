@@ -1,0 +1,12 @@
+export const site = {
+  /** The one place the domain is set. Canonical links, sitemap and RSS all use it. */
+  url: "https://inya.tv.ingeniousclan.com",
+  name: "inya.tv",
+  title: "inya.tv: short 3D reels about how tech really works",
+  description:
+    "Short 3D reels about how tech really works, one problem at a time. Watch on Instagram or read the story behind each reel.",
+  instagram: {
+    handle: "@inya.tv",
+    url: "https://www.instagram.com/inya.tv/",
+  },
+};

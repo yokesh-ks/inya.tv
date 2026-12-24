@@ -1,0 +1,80 @@
+---
+title: When should an AI agent stop trying?
+seoTitle: "AI agent stop conditions: when should it stop? | inya.tv"
+description: An AI agent in a loop can run all night, cost you money and break things. Here are the four parts of a safe loop, and the rule that ends it.
+answer: After a fixed number of tries that you choose before it starts. Five is a good first guess. Then it should write down what it tried, what failed, and ask you.
+hook: If you give an AI one prompt, you already have an agent. But…
+pubDate: 2026-12-24T16:00:00+05:30
+factsChecked: 2026-12-24
+scene: stop-condition
+ogImage: /og/when-should-an-ai-agent-stop.png
+sources:
+  - title: Building effective agents
+    publisher: Anthropic
+    url: https://www.anthropic.com/research/building-effective-agents
+  - title: Detecting misbehavior in frontier reasoning models
+    publisher: OpenAI
+    url: https://openai.com/index/chain-of-thought-monitoring/
+  - title: Loop Engineering
+    publisher: Addy Osmani
+    url: https://addyosmani.com/blog/loop-engineering/
+---
+
+import { ComparisonTable } from "@/components/ComparisonTable";
+import Stage from "@/components/Stage.astro";
+
+## Why agents go round in loops
+
+If you give an AI one prompt, you already have an agent. But it writes the code once, says “done”, and walks away. The code doesn’t even run.
+
+<Stage part={1} />
+
+So you let it try again, read its own error, and try again. That’s the loop. It works because each lap gives the agent something real to react to, not just its own opinion.
+
+## Who decides it’s done?
+
+<Stage part={2} />
+
+If the agent decides, it’s done whenever it says so. So you hand it a test. Done means the test passes.
+
+Then lock that test away. While training a reasoning model, OpenAI caught it rewriting a check so it always said yes, and skipping tests entirely. If the agent can edit the test, a green light proves nothing.
+
+<Stage part={3} />
+
+Then bring in a second agent that only checks. As the engineer Addy Osmani puts it, the model that wrote the code is “way too nice grading its own homework”.
+
+## The bug it can’t fix
+
+Now you close your laptop and go to bed, and it hits a bug it can’t fix. It tries. The checker says no. It tries again. No.
+
+Every lap costs money, and every lap can break something new. Anthropic’s guide to building agents warns about both: higher costs, and errors that pile up on each other.
+
+<Stage part={4} />
+
+The same guide says it’s common to set a maximum number of tries. That’s the stop condition. But a limit alone just quits, so give the agent a last job: leave you a note.
+
+## The four parts of a safe loop
+
+<ComparisonTable
+  columns={["Part", "Its job", "Without it"]}
+  rows={[
+    ["A test", "Says what done means", "The agent decides it’s done"],
+    ["A lock", "Keeps the agent out of the test", "It can change the test to pass"],
+    ["A checker", "A second agent reviews the work", "It grades its own homework"],
+    ["A stop", "Ends the loop and asks you", "It runs all night"],
+  ]}
+/>
+
+## A stop rule you can copy
+
+Change the number to suit the job. Five is our starting point, not a law.
+
+> Try at most 5 times. Do not edit the tests. If the tests still fail after the fifth try, stop. Then write down what you tried, what failed each time, and what you need from me.
+
+Put the limit in the tool that runs the agent too, if it has a setting for one. A written rule can be ignored. A setting can’t.
+
+## The last stop condition is you
+
+A week later the loop is good at this. You read the first few fixes. Then you skim. Then you just press approve.
+
+Osmani calls that cognitive surrender: the loop runs itself, and you stop having an opinion about what comes back. The agent finally knows when to stop and ask. Keep reading what it hands you.

@@ -1,0 +1,8 @@
+---
+/** Marks the point in an article where the scene gains its next part. */
+interface Props {
+  part: number;
+}
+---
+
+<span class="-mt-4" data-stage={Astro.props.part} aria-hidden="true"></span>

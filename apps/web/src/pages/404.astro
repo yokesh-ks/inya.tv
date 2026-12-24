@@ -1,0 +1,17 @@
+---
+import { site } from "@/config/site";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base
+  title={`Page not found | ${site.name}`}
+  description={site.description}
+  jsonLd={{ "@type": "WebPage", name: "Page not found" }}
+>
+  <main class="flex min-h-[80svh] flex-col items-start justify-center gap-4 bg-secondary px-5 sm:px-16">
+    <h1 class="text-4xl font-extrabold text-balance">This page isn’t here</h1>
+    <p class="text-lg">
+      The link may be old. <a class="underline underline-offset-4" href="/">Go to the home page</a>
+    </p>
+  </main>
+</Base>
