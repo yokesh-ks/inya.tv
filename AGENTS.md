@@ -23,6 +23,12 @@ by hand for the next cycle.
   skill that makes it, and folds last cycle's results (the user's own
   numbers) back into the decision. Routes, never makes anything itself.
   First-party. State at `state/social/` (`week.md`, `results.md`).
+- **web-article** (`.agents/skills/web-article/SKILL.md`) — turns a finished
+  production into a draft article on the website (`apps/web`): text from the
+  production's `narration.md` and `facts.md`, a cartoon, the 1200x630 link
+  preview picture and the next free publish date. The `article-writer` agent
+  runs it as the last step of `build-up-shorts`. Stays `draft: true` until the
+  user approves it. First-party.
 - More skills (e.g. an image generator) land here as they're built.
 
 ### Vendored skills (`.agents/skills/`)
@@ -96,7 +102,9 @@ branch `main`. Nothing in this repo deploys it.
 - **`reelUrl`** is the reel's own Instagram link. Until it is set, buttons go to the profile.
 - **Cartoons** live in `src/components/scenes/`. Add a new one to `names.ts` and `index.ts`;
   `<Stage part={n} />` in an article marks where part `n` appears.
-- **Link preview pictures** are 1200x630 PNGs in `public/og/`, set with `ogImage`.
+- **Link preview pictures** are 1200x630 PNGs in `public/og/`, set with `ogImage`. They are
+  photographed from `src/pages/og/[id].astro`, a page that exists only in `npm run dev`, by the
+  `web-article` skill's `shots.mjs`.
 - The domain and Instagram address are set once, in `src/config/site.ts`.
 
 ## Shared infrastructure

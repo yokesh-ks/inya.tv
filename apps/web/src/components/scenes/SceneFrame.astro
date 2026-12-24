@@ -35,6 +35,7 @@ const { mode = "still", label, viewBox = "10 34 620 496" } = Astro.props;
     [data-mode="play"] :global([data-part="1"]) { animation-delay: 1s; }
     [data-mode="play"] :global([data-part="2"]) { animation-delay: 2.4s; }
     [data-mode="play"] :global([data-part="3"]) { animation-delay: 3.8s; }
+    [data-mode="play"] :global([data-part="4"]) { animation-delay: 5s; }
     [data-mode="play"] :global([data-part].late) { animation-delay: 5s; }
     [data-mode="scroll"] :global([data-part]) { transition: scale 0.4s cubic-bezier(0.3, 1.5, 0.6, 1); }
   }

@@ -1,0 +1,50 @@
+---
+/**
+ * The 1200x630 link preview picture for an article, as a page. It exists only
+ * in `npm run dev`; the web-article skill photographs it into public/og/.
+ */
+import "@/styles/global.css";
+import type { CollectionEntry } from "astro:content";
+import Logo from "@/assets/logo.svg";
+import { scenes } from "@/components/scenes";
+import { getArticles } from "@/lib/articles";
+
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+interface Props {
+  article: CollectionEntry<"articles">;
+}
+const { title, scene } = Astro.props.article.data;
+const Scene = scenes[scene];
+const size = title.length > 60 ? 44 : title.length > 44 ? 52 : 58;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="card">
+      <div class="words">
+        <Logo />
+        <p style={`font-size: ${size}px`}>{title}</p>
+      </div>
+      <div class="cartoon"><Scene mode="still" /></div>
+    </div>
+  </body>
+</html>
+
+<style>
+  .card { display: flex; align-items: center; width: 1200px; height: 630px; overflow: hidden; background: var(--secondary); }
+  .words { display: flex; flex: none; flex-direction: column; gap: 32px; width: 540px; padding-left: 64px; }
+  .words :global(svg) { width: 204px; height: auto; }
+  .words p { font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+  .cartoon { width: 565px; height: 450px; margin-left: 53px; }
+  :global(astro-dev-toolbar) { display: none; }
+</style>
