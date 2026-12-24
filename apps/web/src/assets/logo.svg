@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -76 385 105" role="img" aria-label="inya.tv">
+  <g transform="translate(-4 -66) scale(1.13)">
+    <path fill="none" stroke="#1463c4" stroke-width="7" stroke-linecap="round" d="M16 5L32 30M48 5L22 47"/>
+    <rect x="4" y="17" width="56" height="42" rx="13" fill="#1463c4"/>
+    <path fill="none" stroke="#ffffff" stroke-width="7" d="M23.7 17L32 30M40.5 17L22 47"/>
+    <path fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" d="M32 30L30.6 32.2M22 47L22.1 46.9"/>
+  </g>
+  <path fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#1b2333" d="M88 -44V0M88 -65V-64.9M110 0V-44M110 -24a18 20 0 0 1 36 0V0M167 -44V-24a18 20 0 0 0 36 0V-44M203 -44V4a18 18 0 0 1-32 11M265 -44V0M265 -22a20 22 0 1 0-40 0a20 22 0 1 0 40 0"/>
+  <path fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#1463c4" d="M285 0V-.1M311 -62V-14q0 14 14 14h3M303 -44h25M343 -44L360 0L377 -44"/>
+</svg>
