@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import SiteHeader from "@/components/SiteHeader.astro";
 import { site } from "@/config/site";
 
 interface Props {
@@ -42,6 +43,7 @@ const image = new URL(ogImage, Astro.site);
     />
   </head>
   <body>
+    <SiteHeader />
     <slot />
     <footer class="flex flex-wrap items-center gap-x-6 px-5 py-6 text-sm font-medium text-muted-foreground sm:px-16">
       <p class="mr-auto py-2">

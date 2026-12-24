@@ -10,6 +10,7 @@ const buttonVariants = cva(
       variant: {
         default:
           "border-3 border-foreground bg-primary text-primary-foreground hover:bg-[#ffc65c]",
+        dark: "bg-foreground text-background hover:bg-foreground/85",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
         outline:
@@ -26,6 +27,7 @@ const buttonVariants = cva(
         sm: "h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
         pill: "min-h-14 px-7 py-3 text-center leading-tight sm:text-lg [&_svg:not([class*='size-'])]:size-6",
+        compact: "min-h-11 gap-2 px-4 py-2 text-sm [&_svg:not([class*='size-'])]:size-5",
         icon: "size-9",
         "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8",

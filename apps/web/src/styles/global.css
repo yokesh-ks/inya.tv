@@ -20,6 +20,8 @@
   --border: #dfe3e8;
   --input: #dfe3e8;
   --ring: #1b2333;
+  /* The sticky header. The home hero and the article scene make room for it. */
+  --header-height: 4rem;
 }
 
 @theme inline {
@@ -45,6 +47,10 @@
 @layer base {
   * {
     @apply border-border outline-ring/60;
+  }
+  /* Keeps headings and focused links out from under the sticky header. */
+  html {
+    scroll-padding-top: var(--header-height);
   }
   body {
     @apply bg-background font-medium text-foreground antialiased;

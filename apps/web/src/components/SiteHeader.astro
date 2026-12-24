@@ -1,0 +1,29 @@
+---
+import InstagramButton from "@/components/InstagramButton.astro";
+import { site } from "@/config/site";
+---
+
+<header
+  class="site-header sticky top-0 z-10 flex h-(--header-height) items-center justify-between border-b border-transparent bg-secondary px-5 sm:px-16"
+>
+  <a href="/" class="inline-flex min-h-11 items-center text-[1.375rem] font-extrabold lg:text-[1.75rem]">
+    {site.name}
+  </a>
+  <InstagramButton href={site.instagram.url} variant="dark" size="compact">
+    <span>Follow<span class="sr-only min-[22.5rem]:not-sr-only"> on Instagram</span></span>
+  </InstagramButton>
+</header>
+
+<style>
+  /* A thin line under the header once the page has scrolled. Browsers without scroll timelines skip it. */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: edge linear both;
+      animation-timeline: scroll();
+      animation-range: 0 1px;
+    }
+  }
+  @keyframes edge {
+    to { border-color: rgb(27 35 51 / 0.2); }
+  }
+</style>
