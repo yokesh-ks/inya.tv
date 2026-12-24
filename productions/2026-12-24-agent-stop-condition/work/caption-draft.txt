@@ -1,0 +1,7 @@
+Never run an AI agent without a stop condition. 5 tries, then ask.
+
+A loop, a test, a second checker and a hard limit get you most of the way. The last part is on you: keep reading what your coding agent ships.
+
+Save this before your next overnight run.
+
+#aiagents #aicoding #softwareengineering
