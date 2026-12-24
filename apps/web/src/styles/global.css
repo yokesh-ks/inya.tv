@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-800.css";
+
+/* shadcn/ui theme tokens, set to the colours of the reels. */
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #1b2333;
+  --primary: #ffb52e;
+  --primary-foreground: #1b2333;
+  --secondary: #cfe3ee;
+  --secondary-foreground: #1b2333;
+  --muted: #eef4f8;
+  --muted-foreground: #4b5460;
+  --accent: #cfe3ee;
+  --accent-foreground: #1b2333;
+  --destructive: #d63a1e;
+  --border: #dfe3e8;
+  --input: #dfe3e8;
+  --ring: #1b2333;
+}
+
+@theme inline {
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  body {
+    @apply bg-background font-medium text-foreground antialiased;
+  }
+  a:focus-visible {
+    @apply rounded-sm outline-3 outline-offset-4 outline-ring;
+  }
+}
+
+/* Article text, written in Markdown. */
+@layer components {
+  .article {
+    @apply flex flex-col gap-4 text-[1.0625rem] leading-relaxed;
+  }
+  .article h2 {
+    @apply mt-8 scroll-mt-8 text-2xl leading-tight font-extrabold text-balance sm:text-3xl;
+  }
+  .article > h2:first-of-type {
+    @apply mt-0;
+  }
+  .article a {
+    @apply underline underline-offset-4;
+  }
+  .article blockquote {
+    @apply rounded-2xl bg-muted p-5 font-semibold;
+  }
+  .article ul {
+    @apply list-disc pl-5;
+  }
+}

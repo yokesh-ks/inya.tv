@@ -1,0 +1,38 @@
+---
+import Robot from "./Robot.astro";
+import SceneFrame, { type SceneProps } from "./SceneFrame.astro";
+
+type Props = SceneProps;
+---
+
+<SceneFrame
+  mode={Astro.props.mode}
+  label="A cartoon robot has bought groceries nobody approved. It is then given one folder, a gate in front of the bank card, and a key that expires."
+>
+  <path d="M20 410h600v90q0 20 -20 20h-560q-20 0 -20 -20z" fill="#d9b48f" />
+  <path d="M20 410h600v28h-600z" fill="#8fc27a" />
+  <Robot x={320} y={410} />
+  <g data-part="1">
+    <path d="M414 410l10 -92h92l10 92z" fill="#f9d49b" />
+    <circle cx="444" cy="310" r="17" fill="#ff7a59" /><path d="M474 318q-6 -46 14 -58q18 16 4 58" fill="#8fc27a" />
+    <path d="M414 410l10 -92h92l10 92z" fill="#f9d49b" />
+    <g transform="rotate(5 500 214)">
+      <rect x="402" y="176" width="204" height="58" rx="14" fill="#d63a1e" />
+      <text class="label light" x="504" y="215" font-size="29">$31, gone</text>
+    </g>
+  </g>
+  <g data-part="2">
+    <path d="M44 410v-104q0 -12 12 -12h44l16 20h80q12 0 12 12v84z" fill="#a9d8f5" />
+    <text class="label" x="126" y="376" font-size="27">1 folder</text>
+  </g>
+  <g data-part="3">
+    <path d="M548 410v-106M604 410v-106" fill="none" stroke-width="10" />
+    <path d="M540 326h72v26h-72z" fill="#ffffff" /><path d="M560 326l-12 26M584 326l-12 26M606 326l-12 26" fill="none" stroke="#d63a1e" />
+  </g>
+  <g data-part="4">
+    <rect x="36" y="58" width="264" height="104" rx="18" fill="#ffffff" />
+    <circle cx="80" cy="110" r="21" fill="#ffb52e" /><path d="M101 110h48v18M130 110v14" fill="none" stroke-width="8" />
+    <text class="label" x="226" y="102" font-size="25">Expires</text>
+    <text class="label" x="226" y="134" font-size="25">tonight</text>
+  </g>
+</SceneFrame>

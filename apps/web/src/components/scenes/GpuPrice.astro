@@ -1,0 +1,41 @@
+---
+import SceneFrame, { type SceneProps } from "./SceneFrame.astro";
+
+type Props = SceneProps;
+---
+
+<SceneFrame
+  mode={Astro.props.mode}
+  label="A cartoon chip sits between two towers of memory on a special base. Its price tag says more than 30,000 dollars, and a padlock is labelled CUDA."
+>
+  <path d="M20 410h600v90q0 20 -20 20h-560q-20 0 -20 -20z" fill="#d9b48f" />
+  <path d="M20 410h600v28h-600z" fill="#8fc27a" />
+  <g data-part="2">
+    <path d="M84 384v26M134 384v26M184 384v26M234 384v26M284 384v26M334 384v26" fill="none" stroke-width="9" />
+    <rect x="46" y="358" width="326" height="32" rx="8" fill="#8fc27a" />
+  </g>
+  <rect x="146" y="234" width="126" height="122" rx="14" fill="#5b7fa6" />
+  <g class="ink"><circle cx="186" cy="286" r="7" /><circle cx="232" cy="286" r="7" /></g>
+  <path d="M193 312q16 14 32 0" fill="none" />
+  <g data-part="1">
+    <rect x="62" y="326" width="72" height="30" rx="6" fill="#a9d8f5" />
+    <rect x="62" y="296" width="72" height="30" rx="6" fill="#a9d8f5" />
+    <rect x="62" y="266" width="72" height="30" rx="6" fill="#a9d8f5" />
+    <rect x="62" y="236" width="72" height="30" rx="6" fill="#a9d8f5" />
+    <rect x="284" y="326" width="72" height="30" rx="6" fill="#a9d8f5" />
+    <rect x="284" y="296" width="72" height="30" rx="6" fill="#a9d8f5" />
+    <rect x="284" y="266" width="72" height="30" rx="6" fill="#a9d8f5" />
+    <rect x="284" y="236" width="72" height="30" rx="6" fill="#a9d8f5" />
+  </g>
+  <g data-part="3">
+    <path d="M209 232q-6 -34 26 -50" fill="none" />
+    <path d="M226 170l40 -46h238q16 0 16 16v60q0 16 -16 16h-238z" fill="#ffb52e" />
+    <circle cx="262" cy="170" r="9" fill="#ffffff" />
+    <text class="label" x="394" y="184" font-size="42">$30,000+</text>
+  </g>
+  <g data-part="4">
+    <rect x="432" y="312" width="164" height="98" rx="16" fill="#ffffff" />
+    <path d="M478 312v-22a36 36 0 0 1 72 0v22" fill="none" stroke-width="11" />
+    <text class="label" x="514" y="374" font-size="38">CUDA</text>
+  </g>
+</SceneFrame>

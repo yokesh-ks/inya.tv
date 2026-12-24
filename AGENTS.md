@@ -77,6 +77,26 @@ state files into the repo:
   or an existing transcript) and the search-phrase step uses YouTube's free,
   keyless autocomplete only.
 
+## Website (`apps/web`)
+
+The public inya.tv site: a fresh Astro site (Tailwind 4, shadcn/ui components restyled in
+`src/components/ui/`) whose one job is sending visitors to the inya.tv Instagram. Static, no
+client framework code. Run `npm ci`, then `npm run dev`, `npm run check` or `npm run build` in
+`apps/web`. Nothing in this repo deploys it.
+
+- **One article per reel** in `src/content/articles/<slug>.mdx` (`.md` works too). Fields are
+  documented in `src/content.config.ts`. Facts come from the production's `facts.md`, with its
+  hedges kept, and every article lists its sources.
+- **`pubDate` decides what is live.** Write it with the India offset
+  (`2026-12-26T08:00:00+05:30`). A build includes only articles whose time has passed: the newest
+  is the home page hero (its `hook` and `scene`), the rest are the list below. Rebuild after a
+  reel goes out. `npm run dev` also shows upcoming articles.
+- **`reelUrl`** is the reel's own Instagram link. Until it is set, buttons go to the profile.
+- **Cartoons** live in `src/components/scenes/`. Add a new one to `names.ts` and `index.ts`;
+  `<Stage part={n} />` in an article marks where part `n` appears.
+- **Link preview pictures** are 1200x630 PNGs in `public/og/`, set with `ogImage`.
+- The domain and Instagram address are set once, in `src/config/site.ts`.
+
 ## Shared infrastructure
 
 Used by any skill in this repo, always invoked relative to the repo root:

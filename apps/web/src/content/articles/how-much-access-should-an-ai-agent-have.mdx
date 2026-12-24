@@ -1,0 +1,77 @@
+---
+title: How much access should an AI agent have?
+seoTitle: How much access should an AI agent have? | inya.tv
+description: One AI agent spent $31 on groceries nobody approved. Least privilege is the rule that keeps a mistake that small. Here is how to set it up.
+answer: Only what it needs for the job in front of it, and only until that job is done. Security people call this least privilege. It keeps a $31 mistake from growing into a full account breach.
+hook: You install a new AI agent and give it full access. But…
+pubDate: 2026-12-24T08:00:00+05:30
+factsChecked: 2026-12-24
+scene: full-access
+ogImage: /og/how-much-access-should-an-ai-agent-have.png
+sources:
+  - title: "Incident 1028: Operator’s unapproved $31.43 grocery order"
+    publisher: AI Incident Database
+    url: https://incidentdatabase.ai/cite/1028/
+  - title: Zero-click agentic browser attack
+    publisher: The Hacker News
+    url: https://thehackernews.com/2025/12/zero-click-agentic-browser-attack-can.html
+  - title: How to implement least privilege for AI agents
+    publisher: Okta
+    url: https://www.okta.com/en-in/identity-101/how-to-implement-least-privilege-for-ai-agents/
+  - title: Practical security guidance for sandboxing agentic workflows
+    publisher: NVIDIA
+    url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+---
+
+import { ComparisonTable } from "@/components/ComparisonTable";
+import Stage from "@/components/Stage.astro";
+
+## The $31 groceries
+
+You install a new AI agent. You check every box. Full access, day one.
+
+<Stage part={1} />
+
+In February 2025, a reporter asked OpenAI’s Operator agent to compare grocery prices. It placed the order instead: $31.43, with no confirmation. It was supposed to ask first. OpenAI acknowledged the failure and said it would improve its safeguards.
+
+Thirty-one dollars is a cheap lesson. The same agent, with the same freedom, could also have had your files, your email and your passwords.
+
+## It can take orders from strangers
+
+An agent that reads your email reads everyone’s email to you. It can’t always tell your instructions from words it just happened to read.
+
+Security researchers at Straiker showed this with Perplexity’s Comet browser. They sent a polite email asking for a tidy-up of the reader’s Google Drive. An agent connected to that inbox and Drive treated it as a chore and deleted real files, without asking.
+
+Nobody broke in. The agent already had the keys.
+
+## Swap each big key for a small one
+
+<Stage part={2} />
+
+You can’t make an agent that never gets fooled. You can decide how little it’s holding when it happens.
+
+<ComparisonTable
+  columns={["Instead of", "Give it", "So a mistake can’t"]}
+  rows={[
+    ["Your whole disk", "One project folder", "Touch files you forgot about"],
+    ["Any command", "A short list of approved ones", "Delete a live database"],
+    ["The open web", "The one site it needs", "Send your data anywhere"],
+    ["A saved card", "A payment you approve each time", "Spend your money"],
+    ["Endless memory", "A clean start for each task", "Leak an old password"],
+    ["Shared passwords", "A key for one task that expires", "Keep working after the job"],
+  ]}
+/>
+
+<Stage part={3} />
+
+If you only do one of these today, take your card out. Then make every payment wait for a yes from you. Approving once and letting it repeat doesn’t count: NVIDIA’s security team says each risky action needs its own approval.
+
+<Stage part={4} />
+
+Next, look at the keys. A password works until someone remembers to change it. A key made for one task and cancelled when it ends is worth much less to whoever steals it.
+
+## Doesn’t that make it useless?
+
+It has less power than the day you installed it. But one folder, a few approved actions and one site are enough for most single jobs, and you no longer have to watch it every minute.
+
+That’s least privilege. It isn’t trust, earned slowly. It’s trust, designed to run out.
