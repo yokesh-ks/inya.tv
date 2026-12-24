@@ -2,10 +2,12 @@
 import { render, type CollectionEntry } from "astro:content";
 import ArticleList from "@/components/ArticleList.astro";
 import InstagramButton from "@/components/InstagramButton.astro";
+import Link from "@/components/Link.astro";
 import ScrollScene from "@/components/ScrollScene.astro";
 import { site } from "@/config/site";
 import Base from "@/layouts/Base.astro";
 import { getArticles, reelLink } from "@/lib/articles";
+import { linkProps } from "@/lib/links";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -68,7 +70,7 @@ const checked = data.factsChecked.toLocaleDateString("en-GB", { dateStyle: "long
         </div>
       </aside>
       <div class="flex max-w-2xl flex-col gap-12">
-        <article class="article"><Content /></article>
+        <article class="article"><Content components={{ a: Link }} /></article>
         <section class="article">
           <h2>How we checked this</h2>
           <p>Every number above comes from these sources. We last checked them on {checked}.</p>
@@ -76,7 +78,7 @@ const checked = data.factsChecked.toLocaleDateString("en-GB", { dateStyle: "long
             {
               data.sources.map((source) => (
                 <li>
-                  <a href={source.url}>{source.title}</a>
+                  <a {...linkProps(source.url)}>{source.title}</a>
                   {`, ${source.publisher}`}
                 </li>
               ))

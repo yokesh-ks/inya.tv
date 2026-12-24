@@ -1,0 +1,9 @@
+---
+/** The <a> for links written in article text. See linkProps. */
+import type { HTMLAttributes } from "astro/types";
+import { linkProps } from "@/lib/links";
+
+const { href = "", ...rest } = Astro.props as HTMLAttributes<"a">;
+---
+
+<a {...rest} {...linkProps(String(href))}><slot /></a>
