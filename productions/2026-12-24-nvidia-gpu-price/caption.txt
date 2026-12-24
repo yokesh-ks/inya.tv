@@ -1,0 +1,12 @@
+Save this for the next time someone asks why an Nvidia GPU costs so much.
+
+One estimate puts the cost of making a B200 at about $6,400, mostly memory and packaging. Reported selling prices are $30,000 to $40,000.
+
+The gap is not all profit. Research comes out of it too, and years of software built on CUDA make switching to another AI chip hard work.
+
+The build cost is Epoch AI's estimate, not Nvidia's own figure. The cents-per-dollar numbers are for the whole company.
+
+#nvidia #gpu #aichips #semiconductors #tech
+
+--- pinned comment (post separately) ---
+If you could switch AI chips tomorrow, what would stop you?

@@ -1,0 +1,13 @@
+If you want an AI chip, you start with a tiny square of silicon. But on its own, it can barely do anything. It has nowhere to keep the numbers it is working on. It is like a chef with no shelves.
+So you stack memory chips into little towers, right beside it. That's the fast memory. By one estimate, it costs about twenty nine hundred dollars. The silicon square is only about nine hundred.
+But the pieces are still strangers. So you set them side by side on a special base, full of wires too fine to see. That's advanced packaging, and very few factories can do it.
+Big mistake to think that part is easy. One bad join, and the whole expensive stack goes in the bin. That waste adds about a thousand dollars to every good one.
+Add the last few parts, and one finished Nvidia B two hundred costs about six thousand four hundred dollars to make. Now you have everything.
+Until you see the price tag. It sells for thirty to forty thousand dollars. That is about five times what it cost to build.
+So you think, it's all profit. Wrong. Someone has to design the next chip. In just three months, Nvidia spent about seven and a half billion dollars on research.
+And the chip isn't really all you're buying. Nvidia also gives away software, called Cuda. For about twenty years, people have written their code on top of it.
+One day you try a cheaper chip from someone else. Suddenly your code needs rewriting and testing all over again. And while you fix it, everyone else keeps building. That's the lock in.
+So everyone keeps queueing for the same chip, and the factories can't pack them fast enough. When supply is short and nobody wants to leave, the price stays high.
+Last quarter, about seventy five cents of every dollar Nvidia took in was left after making the products. After research, running costs and tax, about fifty six cents was still profit.
+So many people never buy one. They rent it by the hour instead.
+And the biggest buyers, like Google and Amazon, started designing their own chips. Each one begins the same way. With a tiny square of silicon.
