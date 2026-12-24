@@ -20,6 +20,18 @@ const image = new URL(ogImage, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {
+      /* Google Tag Manager, which loads Google Analytics. Left out of `npm run dev`. */
+      import.meta.env.PROD && (
+        <>
+          <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6WZKVQ9" />
+          <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          </script>
+        </>
+      )
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
