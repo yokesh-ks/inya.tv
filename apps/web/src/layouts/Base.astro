@@ -48,6 +48,18 @@ const image = new URL(ogImage, Astro.site);
       <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={site.instagram.url}>
         {site.instagram.handle} on Instagram
       </a>
+      <div class="mt-2 flex w-full flex-wrap items-center gap-x-6 text-sm font-medium text-muted-foreground">
+        <p class="mr-auto py-2">
+          <span class="inline-block">Copyright © {new Date().getFullYear()} by <a class="underline underline-offset-4" href={site.company.url}>{site.company.name}</a>.</span>{" "}
+          <span class="hidden sm:inline" aria-hidden="true">|</span>{" "}
+          <span class="inline-block">Made with <span class="text-destructive" aria-hidden="true">♥&#xFE0E;</span><span class="sr-only">love</span> by <a class="underline underline-offset-4" href={site.maker.url}>{site.maker.name}</a></span>
+        </p>
+        <div class="flex flex-wrap gap-x-6">
+          {site.legal.map(({ label, url }) => (
+            <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={url}>{label}</a>
+          ))}
+        </div>
+      </div>
     </footer>
   </body>
 </html>

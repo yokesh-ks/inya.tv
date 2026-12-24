@@ -9,4 +9,11 @@ export const site = {
     handle: "@inya.tv",
     url: "https://www.instagram.com/inya.tv/",
   },
+  maker: { name: "Yokesh", url: "https://www.yokesh.in/" },
+  /** Keep the www in these: the address without it returns an error. */
+  company: { name: "Ingenious Clan", url: "https://www.ingeniousclan.com/" },
+  legal: [
+    { label: "Privacy Policy", url: "https://www.ingeniousclan.com/privacy" },
+    { label: "Terms of Service", url: "https://www.ingeniousclan.com/terms" },
+  ],
 };
