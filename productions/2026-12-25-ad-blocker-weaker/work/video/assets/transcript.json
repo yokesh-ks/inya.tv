@@ -1,0 +1,596 @@
+[
+  {
+    "text": "Your",
+    "start": 0.12,
+    "end": 0.22,
+    "id": "w0"
+  },
+  {
+    "text": "ad",
+    "start": 0.22,
+    "end": 0.33,
+    "id": "w1"
+  },
+  {
+    "text": "blocker",
+    "start": 0.33,
+    "end": 0.72,
+    "id": "w2"
+  },
+  {
+    "text": "used",
+    "start": 0.72,
+    "end": 0.92,
+    "id": "w3"
+  },
+  {
+    "text": "to",
+    "start": 0.96,
+    "end": 1.05,
+    "id": "w4"
+  },
+  {
+    "text": "check",
+    "start": 1.05,
+    "end": 1.33,
+    "id": "w5"
+  },
+  {
+    "text": "every",
+    "start": 1.33,
+    "end": 1.61,
+    "id": "w6"
+  },
+  {
+    "text": "request",
+    "start": 1.61,
+    "end": 2,
+    "id": "w7"
+  },
+  {
+    "text": "itself.",
+    "start": 2,
+    "end": 2.38,
+    "id": "w8"
+  },
+  {
+    "text": "It",
+    "start": 2.38,
+    "end": 2.5,
+    "id": "w9"
+  },
+  {
+    "text": "could",
+    "start": 2.5,
+    "end": 2.76,
+    "id": "w10"
+  },
+  {
+    "text": "block",
+    "start": 2.81,
+    "end": 3.07,
+    "id": "w11"
+  },
+  {
+    "text": "whatever",
+    "start": 3.07,
+    "end": 3.47,
+    "id": "w12"
+  },
+  {
+    "text": "it",
+    "start": 3.59,
+    "end": 3.64,
+    "id": "w13"
+  },
+  {
+    "text": "wanted",
+    "start": 3.64,
+    "end": 3.98,
+    "id": "w14"
+  },
+  {
+    "text": "as",
+    "start": 3.98,
+    "end": 4.09,
+    "id": "w15"
+  },
+  {
+    "text": "the",
+    "start": 4.09,
+    "end": 4.19,
+    "id": "w16"
+  },
+  {
+    "text": "page",
+    "start": 4.28,
+    "end": 4.48,
+    "id": "w17"
+  },
+  {
+    "text": "loaded.",
+    "start": 4.48,
+    "end": 4.88,
+    "id": "w18"
+  },
+  {
+    "text": "Then",
+    "start": 5,
+    "end": 5.1,
+    "id": "w19"
+  },
+  {
+    "text": "Chrome",
+    "start": 5.1,
+    "end": 5.42,
+    "id": "w20"
+  },
+  {
+    "text": "changed",
+    "start": 5.49,
+    "end": 5.8,
+    "id": "w21"
+  },
+  {
+    "text": "the",
+    "start": 5.8,
+    "end": 5.97,
+    "id": "w22"
+  },
+  {
+    "text": "rules",
+    "start": 5.97,
+    "end": 6.24,
+    "id": "w23"
+  },
+  {
+    "text": "for",
+    "start": 6.24,
+    "end": 6.4,
+    "id": "w24"
+  },
+  {
+    "text": "add-ons.",
+    "start": 6.4,
+    "end": 6.98,
+    "id": "w25"
+  },
+  {
+    "text": "Now",
+    "start": 7.1,
+    "end": 7.17,
+    "id": "w26"
+  },
+  {
+    "text": "the",
+    "start": 7.17,
+    "end": 7.35,
+    "id": "w27"
+  },
+  {
+    "text": "add-on",
+    "start": 7.36,
+    "end": 7.74,
+    "id": "w28"
+  },
+  {
+    "text": "hands",
+    "start": 7.74,
+    "end": 8.06,
+    "id": "w29"
+  },
+  {
+    "text": "a",
+    "start": 8.06,
+    "end": 8.07,
+    "id": "w30"
+  },
+  {
+    "text": "list",
+    "start": 8.19,
+    "end": 8.38,
+    "id": "w31"
+  },
+  {
+    "text": "of",
+    "start": 8.38,
+    "end": 8.51,
+    "id": "w32"
+  },
+  {
+    "text": "rules",
+    "start": 8.51,
+    "end": 8.79,
+    "id": "w33"
+  },
+  {
+    "text": "to",
+    "start": 8.89,
+    "end": 9,
+    "id": "w34"
+  },
+  {
+    "text": "the",
+    "start": 9,
+    "end": 9.09,
+    "id": "w35"
+  },
+  {
+    "text": "browser,",
+    "start": 9.51,
+    "end": 9.66,
+    "id": "w36"
+  },
+  {
+    "text": "and",
+    "start": 9.69,
+    "end": 9.83,
+    "id": "w37"
+  },
+  {
+    "text": "the",
+    "start": 9.83,
+    "end": 9.97,
+    "id": "w38"
+  },
+  {
+    "text": "browser",
+    "start": 9.97,
+    "end": 10.31,
+    "id": "w39"
+  },
+  {
+    "text": "blocks.",
+    "start": 10.31,
+    "end": 10.78,
+    "id": "w40"
+  },
+  {
+    "text": "Chrome",
+    "start": 10.9,
+    "end": 11.16,
+    "id": "w41"
+  },
+  {
+    "text": "says",
+    "start": 11.21,
+    "end": 11.5,
+    "id": "w42"
+  },
+  {
+    "text": "this",
+    "start": 11.5,
+    "end": 11.78,
+    "id": "w43"
+  },
+  {
+    "text": "is",
+    "start": 11.79,
+    "end": 11.87,
+    "id": "w44"
+  },
+  {
+    "text": "safer",
+    "start": 11.99,
+    "end": 12.29,
+    "id": "w45"
+  },
+  {
+    "text": "and",
+    "start": 12.29,
+    "end": 12.48,
+    "id": "w46"
+  },
+  {
+    "text": "faster.",
+    "start": 12.56,
+    "end": 12.97,
+    "id": "w47"
+  },
+  {
+    "text": "But",
+    "start": 13.3,
+    "end": 13.36,
+    "id": "w48"
+  },
+  {
+    "text": "the",
+    "start": 13.36,
+    "end": 13.54,
+    "id": "w49"
+  },
+  {
+    "text": "list",
+    "start": 13.54,
+    "end": 13.72,
+    "id": "w50"
+  },
+  {
+    "text": "has",
+    "start": 13.79,
+    "end": 13.96,
+    "id": "w51"
+  },
+  {
+    "text": "limits,",
+    "start": 13.96,
+    "end": 14.44,
+    "id": "w52"
+  },
+  {
+    "text": "and",
+    "start": 14.44,
+    "end": 14.58,
+    "id": "w53"
+  },
+  {
+    "text": "some",
+    "start": 14.58,
+    "end": 14.71,
+    "id": "w54"
+  },
+  {
+    "text": "clever",
+    "start": 14.77,
+    "end": 14.99,
+    "id": "w55"
+  },
+  {
+    "text": "filtering",
+    "start": 15.08,
+    "end": 15.31,
+    "id": "w56"
+  },
+  {
+    "text": "is",
+    "start": 15.31,
+    "end": 15.71,
+    "id": "w57"
+  },
+  {
+    "text": "gone.",
+    "start": 15.71,
+    "end": 15.98,
+    "id": "w58"
+  },
+  {
+    "text": "So",
+    "start": 15.98,
+    "end": 16.1,
+    "id": "w59"
+  },
+  {
+    "text": "the",
+    "start": 16.1,
+    "end": 16.28,
+    "id": "w60"
+  },
+  {
+    "text": "full",
+    "start": 16.28,
+    "end": 16.52,
+    "id": "w61"
+  },
+  {
+    "text": "UBlock",
+    "start": 16.52,
+    "end": 16.89,
+    "id": "w62"
+  },
+  {
+    "text": "origin",
+    "start": 16.89,
+    "end": 17.26,
+    "id": "w63"
+  },
+  {
+    "text": "no",
+    "start": 17.26,
+    "end": 17.38,
+    "id": "w64"
+  },
+  {
+    "text": "longer",
+    "start": 17.38,
+    "end": 17.68,
+    "id": "w65"
+  },
+  {
+    "text": "works",
+    "start": 17.76,
+    "end": 18.06,
+    "id": "w66"
+  },
+  {
+    "text": "in",
+    "start": 18.06,
+    "end": 18.09,
+    "id": "w67"
+  },
+  {
+    "text": "Chrome.",
+    "start": 18.51,
+    "end": 18.78,
+    "id": "w68"
+  },
+  {
+    "text": "Gone",
+    "start": 18.9,
+    "end": 19.03,
+    "id": "w69"
+  },
+  {
+    "text": "means",
+    "start": 19.03,
+    "end": 19.32,
+    "id": "w70"
+  },
+  {
+    "text": "no",
+    "start": 19.39,
+    "end": 19.46,
+    "id": "w71"
+  },
+  {
+    "text": "blocking",
+    "start": 19.46,
+    "end": 19.87,
+    "id": "w72"
+  },
+  {
+    "text": "at",
+    "start": 19.99,
+    "end": 20.08,
+    "id": "w73"
+  },
+  {
+    "text": "all?",
+    "start": 20.08,
+    "end": 20.46,
+    "id": "w74"
+  },
+  {
+    "text": "Big",
+    "start": 20.6,
+    "end": 20.7,
+    "id": "w75"
+  },
+  {
+    "text": "mistake.",
+    "start": 20.7,
+    "end": 21.4,
+    "id": "w76"
+  },
+  {
+    "text": "A",
+    "start": 21.4,
+    "end": 21.56,
+    "id": "w77"
+  },
+  {
+    "text": "lighter",
+    "start": 21.56,
+    "end": 21.92,
+    "id": "w78"
+  },
+  {
+    "text": "version",
+    "start": 21.92,
+    "end": 22.34,
+    "id": "w79"
+  },
+  {
+    "text": "still",
+    "start": 22.34,
+    "end": 22.53,
+    "id": "w80"
+  },
+  {
+    "text": "blocks",
+    "start": 22.65,
+    "end": 22.98,
+    "id": "w81"
+  },
+  {
+    "text": "a",
+    "start": 23.03,
+    "end": 23.06,
+    "id": "w82"
+  },
+  {
+    "text": "lot.",
+    "start": 23.06,
+    "end": 23.28,
+    "id": "w83"
+  },
+  {
+    "text": "Or",
+    "start": 23.28,
+    "end": 23.4,
+    "id": "w84"
+  },
+  {
+    "text": "use",
+    "start": 23.4,
+    "end": 23.53,
+    "id": "w85"
+  },
+  {
+    "text": "a",
+    "start": 23.53,
+    "end": 23.58,
+    "id": "w86"
+  },
+  {
+    "text": "browser",
+    "start": 23.58,
+    "end": 23.94,
+    "id": "w87"
+  },
+  {
+    "text": "that",
+    "start": 23.94,
+    "end": 24.11,
+    "id": "w88"
+  },
+  {
+    "text": "still",
+    "start": 24.16,
+    "end": 24.37,
+    "id": "w89"
+  },
+  {
+    "text": "allows",
+    "start": 24.49,
+    "end": 24.72,
+    "id": "w90"
+  },
+  {
+    "text": "the",
+    "start": 24.72,
+    "end": 24.81,
+    "id": "w91"
+  },
+  {
+    "text": "full",
+    "start": 24.87,
+    "end": 25.08,
+    "id": "w92"
+  },
+  {
+    "text": "one.",
+    "start": 25.08,
+    "end": 25.41,
+    "id": "w93"
+  },
+  {
+    "text": "Check",
+    "start": 25.56,
+    "end": 25.73,
+    "id": "w94"
+  },
+  {
+    "text": "what",
+    "start": 25.73,
+    "end": 25.97,
+    "id": "w95"
+  },
+  {
+    "text": "you",
+    "start": 25.97,
+    "end": 26.15,
+    "id": "w96"
+  },
+  {
+    "text": "run",
+    "start": 26.15,
+    "end": 26.33,
+    "id": "w97"
+  },
+  {
+    "text": "today.",
+    "start": 26.33,
+    "end": 26.64,
+    "id": "w98"
+  }
+]

@@ -1,0 +1,7 @@
+The rules for Chrome add-ons changed, and ad blockers changed with them.
+
+Full uBlock Origin no longer works in current Chrome. A lighter version does, and some browsers still allow the full one.
+
+#browser #privacy #technology #chrome
+
+Pinned comment: Which browser and blocker do you use?

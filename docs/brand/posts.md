@@ -57,7 +57,7 @@ Every video and video idea, one row each. Add new ones here.
 | 45 | Why Banks Still Run Sixty-Year-Old Code | Created | | 11/12 | Dual-track build-up | Old code is ugly, so rewrite it. | Switch over in one night and money goes missing |
 | 46 | How to Swap a Database While It's Running | Created | | 9/12 | Dual-track build-up | Turn it off, copy it, turn it on. | Orders placed during the copy vanish |
 | 47 | Why Free Software Keeps Changing Its Rules | Created | | 10/12 | Version-skip build-up | The code is free, so it will stay free. | The next version is no longer yours to read |
-| 48 | Why Your Ad Blocker Got Weaker | Not Started | | 10/12 | Version-skip build-up | An add-on can inspect every request. | The browser changes the rules and old blockers stop |
+| 48 | Why Your Ad Blocker Got Weaker | Created | | 10/12 | Version-skip build-up | An add-on can inspect every request. | The browser changes the rules and old blockers stop |
 | 49 | What Happened to the Junior Developer | Created | | 11/12 | Version-skip build-up | A new hire fixes small bugs to learn. | The small bugs now go to an AI |
 
 ## Idea details (#10-49)

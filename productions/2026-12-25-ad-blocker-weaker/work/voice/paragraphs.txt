@@ -1,0 +1,11 @@
+Your ad blocker used to check every request itself.
+It could block whatever it wanted, as the page loaded.
+Then Chrome changed the rules for add-ons.
+Now the add-on hands a list of rules to the browser, and the browser blocks.
+Chrome says this is safer and faster.
+But the list has limits, and some clever filtering is gone.
+So the full uBlock Origin no longer works in Chrome.
+Gone means no blocking at all? Big mistake.
+A lighter version still blocks a lot.
+Or use a browser that still allows the full one.
+Check what you run today.
