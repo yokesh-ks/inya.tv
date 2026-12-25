@@ -33,7 +33,7 @@ Every video and video idea, one row each. Add new ones here.
 | 21 | Never Let Your AI Read Email and Obey It | Created | | 12/12 | Danger build-up | If your AI reads your inbox, it can answer for you. | A stranger's email tells it to send your files, and it does |
 | 22 | What's Actually Inside an AI Coding Agent | Created | | 10/12 | Parts build-up | You have a model that can only write text. | Without a check it says done when nothing works |
 | 23 | How Your Face Replaces Your Password | Created | | 11/12 | Parts build-up | If you have a password, you already have a login. | A fake page copies it in one second |
-| 24 | How an AI Finds One Page in a Million | Not Started | | 10/12 | Parts build-up | You paste your whole library into the chat. | It doesn't fit, and you pay for every word |
+| 24 | How an AI Finds One Page in a Million | Created | | 10/12 | Parts build-up | You paste your whole library into the chat. | It doesn't fit, and you pay for every word |
 | 25 | How a Robot Learns to Pick Up a Box | Not Started | | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
 | 26 | Your App Just Got a Million Users | Created | | 11/12 | Scale build-up | One server, one database, ten friends. | It goes viral and everything falls over at once |
 | 27 | Why One Viral Link Kills a Website | Created | | 11/12 | Scale build-up | Your blog lives on one small computer. | A famous account shares it and it melts |

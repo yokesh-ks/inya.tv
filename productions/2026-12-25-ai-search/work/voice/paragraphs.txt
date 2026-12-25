@@ -1,0 +1,10 @@
+You paste your whole library into the chat.
+It doesn't fit. And you pay for every word.
+So cut the books into small pieces.
+Give each piece a list of numbers that stands for its meaning.
+Similar meanings get similar numbers, so they sit close together.
+Now your question gets numbers too. The nearest pieces are your matches.
+But close is not the same as correct. Big mistake to trust the first one.
+So a second model reads the top few, and puts the best one first.
+Only that page goes to the AI, and it answers from it.
+Cut, number, search, rank, answer. That is how AI finds one page.

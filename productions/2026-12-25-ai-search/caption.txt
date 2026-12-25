@@ -1,0 +1,7 @@
+You can't paste a whole library into a chat. So how does AI find the right page?
+
+Cut it up, turn meaning into numbers, search, rank, then answer.
+
+#ai #databases #programming #technology
+
+Pinned comment: What would you want it to search?
