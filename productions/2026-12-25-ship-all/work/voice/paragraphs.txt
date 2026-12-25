@@ -1,0 +1,13 @@
+If the fix works on your laptop, ship it everywhere.
+One click, and every server has it. Fast.
+But what if one setting is empty?
+In February 2026, this happened at Cloudflare.
+A cleanup job sent an empty value, and the system read it as: delete everything.
+About eleven hundred customer address blocks were withdrawn, and some services went dark.
+Fixing it took about six hours.
+So check the input first. Empty should never mean everything.
+Then ship to one server, and watch.
+Errors up? Roll back right away.
+Is testing on your laptop enough? Big mistake. Your laptop doesn't have real data or real traffic.
+Widen slowly, from one, to a few, to all.
+Break one server on purpose, not all of them by accident.

@@ -1,0 +1,752 @@
+[
+  {
+    "text": "If",
+    "start": 0.08,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "the",
+    "start": 0.12,
+    "end": 0.21,
+    "id": "w1"
+  },
+  {
+    "text": "fix",
+    "start": 0.31,
+    "end": 0.48,
+    "id": "w2"
+  },
+  {
+    "text": "works",
+    "start": 0.48,
+    "end": 0.79,
+    "id": "w3"
+  },
+  {
+    "text": "on",
+    "start": 0.79,
+    "end": 0.9,
+    "id": "w4"
+  },
+  {
+    "text": "your",
+    "start": 0.92,
+    "end": 1.15,
+    "id": "w5"
+  },
+  {
+    "text": "laptop,",
+    "start": 1.15,
+    "end": 1.59,
+    "id": "w6"
+  },
+  {
+    "text": "ship",
+    "start": 1.77,
+    "end": 1.94,
+    "id": "w7"
+  },
+  {
+    "text": "it",
+    "start": 1.98,
+    "end": 2.08,
+    "id": "w8"
+  },
+  {
+    "text": "everywhere.",
+    "start": 2.08,
+    "end": 2.84,
+    "id": "w9"
+  },
+  {
+    "text": "One",
+    "start": 2.92,
+    "end": 3.05,
+    "id": "w10"
+  },
+  {
+    "text": "click,",
+    "start": 3.05,
+    "end": 3.56,
+    "id": "w11"
+  },
+  {
+    "text": "and",
+    "start": 3.56,
+    "end": 3.74,
+    "id": "w12"
+  },
+  {
+    "text": "every",
+    "start": 3.75,
+    "end": 4.06,
+    "id": "w13"
+  },
+  {
+    "text": "server",
+    "start": 4.06,
+    "end": 4.43,
+    "id": "w14"
+  },
+  {
+    "text": "has",
+    "start": 4.61,
+    "end": 4.63,
+    "id": "w15"
+  },
+  {
+    "text": "it.",
+    "start": 4.63,
+    "end": 4.96,
+    "id": "w16"
+  },
+  {
+    "text": "Fast.",
+    "start": 5.04,
+    "end": 5.76,
+    "id": "w17"
+  },
+  {
+    "text": "But",
+    "start": 5.88,
+    "end": 5.97,
+    "id": "w18"
+  },
+  {
+    "text": "what",
+    "start": 5.97,
+    "end": 6.16,
+    "id": "w19"
+  },
+  {
+    "text": "if",
+    "start": 6.25,
+    "end": 6.31,
+    "id": "w20"
+  },
+  {
+    "text": "one",
+    "start": 6.31,
+    "end": 6.48,
+    "id": "w21"
+  },
+  {
+    "text": "setting",
+    "start": 6.48,
+    "end": 6.89,
+    "id": "w22"
+  },
+  {
+    "text": "is",
+    "start": 6.89,
+    "end": 7,
+    "id": "w23"
+  },
+  {
+    "text": "empty?",
+    "start": 7,
+    "end": 7.39,
+    "id": "w24"
+  },
+  {
+    "text": "In",
+    "start": 7.6,
+    "end": 7.63,
+    "id": "w25"
+  },
+  {
+    "text": "February,",
+    "start": 7.63,
+    "end": 8.14,
+    "id": "w26"
+  },
+  {
+    "text": "2026,",
+    "start": 8.19,
+    "end": 9,
+    "id": "w27"
+  },
+  {
+    "text": "this",
+    "start": 9,
+    "end": 9.12,
+    "id": "w28"
+  },
+  {
+    "text": "happened",
+    "start": 9.29,
+    "end": 9.57,
+    "id": "w29"
+  },
+  {
+    "text": "at",
+    "start": 9.58,
+    "end": 9.67,
+    "id": "w30"
+  },
+  {
+    "text": "Cloudflare.",
+    "start": 9.67,
+    "end": 10.17,
+    "id": "w31"
+  },
+  {
+    "text": "A",
+    "start": 10.17,
+    "end": 10.42,
+    "id": "w32"
+  },
+  {
+    "text": "cleanup",
+    "start": 10.42,
+    "end": 10.86,
+    "id": "w33"
+  },
+  {
+    "text": "job",
+    "start": 10.92,
+    "end": 11.09,
+    "id": "w34"
+  },
+  {
+    "text": "sent",
+    "start": 11.09,
+    "end": 11.36,
+    "id": "w35"
+  },
+  {
+    "text": "an",
+    "start": 11.36,
+    "end": 11.49,
+    "id": "w36"
+  },
+  {
+    "text": "empty",
+    "start": 11.49,
+    "end": 11.83,
+    "id": "w37"
+  },
+  {
+    "text": "value,",
+    "start": 11.83,
+    "end": 12.24,
+    "id": "w38"
+  },
+  {
+    "text": "and",
+    "start": 12.32,
+    "end": 12.43,
+    "id": "w39"
+  },
+  {
+    "text": "the",
+    "start": 12.43,
+    "end": 12.6,
+    "id": "w40"
+  },
+  {
+    "text": "system",
+    "start": 12.69,
+    "end": 13.01,
+    "id": "w41"
+  },
+  {
+    "text": "read",
+    "start": 13.01,
+    "end": 13.27,
+    "id": "w42"
+  },
+  {
+    "text": "it",
+    "start": 13.27,
+    "end": 13.4,
+    "id": "w43"
+  },
+  {
+    "text": "as,",
+    "start": 13.4,
+    "end": 13.69,
+    "id": "w44"
+  },
+  {
+    "text": "delete",
+    "start": 13.69,
+    "end": 14.09,
+    "id": "w45"
+  },
+  {
+    "text": "everything.",
+    "start": 14.09,
+    "end": 14.89,
+    "id": "w46"
+  },
+  {
+    "text": "About",
+    "start": 15.06,
+    "end": 15.19,
+    "id": "w47"
+  },
+  {
+    "text": "1,100",
+    "start": 15.29,
+    "end": 15.96,
+    "id": "w48"
+  },
+  {
+    "text": "customer",
+    "start": 15.96,
+    "end": 16.28,
+    "id": "w49"
+  },
+  {
+    "text": "address",
+    "start": 16.39,
+    "end": 16.57,
+    "id": "w50"
+  },
+  {
+    "text": "blocks",
+    "start": 16.75,
+    "end": 17.08,
+    "id": "w51"
+  },
+  {
+    "text": "were",
+    "start": 17.08,
+    "end": 17.32,
+    "id": "w52"
+  },
+  {
+    "text": "withdrawn,",
+    "start": 17.32,
+    "end": 17.88,
+    "id": "w53"
+  },
+  {
+    "text": "and",
+    "start": 17.96,
+    "end": 18.06,
+    "id": "w54"
+  },
+  {
+    "text": "some",
+    "start": 18.06,
+    "end": 18.24,
+    "id": "w55"
+  },
+  {
+    "text": "services",
+    "start": 18.33,
+    "end": 18.81,
+    "id": "w56"
+  },
+  {
+    "text": "went",
+    "start": 18.81,
+    "end": 19.06,
+    "id": "w57"
+  },
+  {
+    "text": "dark.",
+    "start": 19.06,
+    "end": 19.48,
+    "id": "w58"
+  },
+  {
+    "text": "Fixing",
+    "start": 19.6,
+    "end": 19.88,
+    "id": "w59"
+  },
+  {
+    "text": "it",
+    "start": 19.97,
+    "end": 20.04,
+    "id": "w60"
+  },
+  {
+    "text": "took",
+    "start": 20.1,
+    "end": 20.32,
+    "id": "w61"
+  },
+  {
+    "text": "about",
+    "start": 20.32,
+    "end": 20.66,
+    "id": "w62"
+  },
+  {
+    "text": "six",
+    "start": 20.66,
+    "end": 20.82,
+    "id": "w63"
+  },
+  {
+    "text": "hours.",
+    "start": 20.93,
+    "end": 21.44,
+    "id": "w64"
+  },
+  {
+    "text": "So",
+    "start": 21.52,
+    "end": 21.57,
+    "id": "w65"
+  },
+  {
+    "text": "check",
+    "start": 21.57,
+    "end": 21.9,
+    "id": "w66"
+  },
+  {
+    "text": "the",
+    "start": 21.9,
+    "end": 22.06,
+    "id": "w67"
+  },
+  {
+    "text": "input",
+    "start": 22.11,
+    "end": 22.42,
+    "id": "w68"
+  },
+  {
+    "text": "first.",
+    "start": 22.42,
+    "end": 22.96,
+    "id": "w69"
+  },
+  {
+    "text": "Empty",
+    "start": 23.04,
+    "end": 23.17,
+    "id": "w70"
+  },
+  {
+    "text": "should",
+    "start": 23.27,
+    "end": 23.47,
+    "id": "w71"
+  },
+  {
+    "text": "never",
+    "start": 23.54,
+    "end": 23.73,
+    "id": "w72"
+  },
+  {
+    "text": "mean",
+    "start": 23.73,
+    "end": 23.92,
+    "id": "w73"
+  },
+  {
+    "text": "everything.",
+    "start": 23.92,
+    "end": 24.56,
+    "id": "w74"
+  },
+  {
+    "text": "Then",
+    "start": 24.68,
+    "end": 24.81,
+    "id": "w75"
+  },
+  {
+    "text": "ship",
+    "start": 24.91,
+    "end": 25.11,
+    "id": "w76"
+  },
+  {
+    "text": "to",
+    "start": 25.18,
+    "end": 25.3,
+    "id": "w77"
+  },
+  {
+    "text": "one",
+    "start": 25.3,
+    "end": 25.5,
+    "id": "w78"
+  },
+  {
+    "text": "server",
+    "start": 25.51,
+    "end": 25.9,
+    "id": "w79"
+  },
+  {
+    "text": "and",
+    "start": 26.01,
+    "end": 26.15,
+    "id": "w80"
+  },
+  {
+    "text": "watch.",
+    "start": 26.15,
+    "end": 26.76,
+    "id": "w81"
+  },
+  {
+    "text": "Errors",
+    "start": 26.84,
+    "end": 27.11,
+    "id": "w82"
+  },
+  {
+    "text": "up,",
+    "start": 27.11,
+    "end": 27.28,
+    "id": "w83"
+  },
+  {
+    "text": "roll",
+    "start": 27.34,
+    "end": 27.56,
+    "id": "w84"
+  },
+  {
+    "text": "back",
+    "start": 27.56,
+    "end": 27.79,
+    "id": "w85"
+  },
+  {
+    "text": "right",
+    "start": 27.79,
+    "end": 28.06,
+    "id": "w86"
+  },
+  {
+    "text": "away.",
+    "start": 28.17,
+    "end": 28.35,
+    "id": "w87"
+  },
+  {
+    "text": "Is",
+    "start": 28.6,
+    "end": 28.63,
+    "id": "w88"
+  },
+  {
+    "text": "testing",
+    "start": 28.63,
+    "end": 29.03,
+    "id": "w89"
+  },
+  {
+    "text": "on",
+    "start": 29.09,
+    "end": 29.14,
+    "id": "w90"
+  },
+  {
+    "text": "your",
+    "start": 29.19,
+    "end": 29.32,
+    "id": "w91"
+  },
+  {
+    "text": "laptop",
+    "start": 29.38,
+    "end": 29.73,
+    "id": "w92"
+  },
+  {
+    "text": "enough?",
+    "start": 29.73,
+    "end": 30.11,
+    "id": "w93"
+  },
+  {
+    "text": "Big",
+    "start": 30.36,
+    "end": 30.49,
+    "id": "w94"
+  },
+  {
+    "text": "mistake.",
+    "start": 30.59,
+    "end": 31.28,
+    "id": "w95"
+  },
+  {
+    "text": "Your",
+    "start": 31.36,
+    "end": 31.49,
+    "id": "w96"
+  },
+  {
+    "text": "laptop",
+    "start": 31.59,
+    "end": 31.79,
+    "id": "w97"
+  },
+  {
+    "text": "doesn't",
+    "start": 31.86,
+    "end": 32.23,
+    "id": "w98"
+  },
+  {
+    "text": "have",
+    "start": 32.23,
+    "end": 32.45,
+    "id": "w99"
+  },
+  {
+    "text": "real",
+    "start": 32.45,
+    "end": 32.58,
+    "id": "w100"
+  },
+  {
+    "text": "data",
+    "start": 32.69,
+    "end": 32.87,
+    "id": "w101"
+  },
+  {
+    "text": "or",
+    "start": 32.87,
+    "end": 33.05,
+    "id": "w102"
+  },
+  {
+    "text": "real",
+    "start": 33.05,
+    "end": 33.21,
+    "id": "w103"
+  },
+  {
+    "text": "traffic.",
+    "start": 33.26,
+    "end": 33.85,
+    "id": "w104"
+  },
+  {
+    "text": "Widen",
+    "start": 33.94,
+    "end": 34.23,
+    "id": "w105"
+  },
+  {
+    "text": "slowly",
+    "start": 34.31,
+    "end": 34.76,
+    "id": "w106"
+  },
+  {
+    "text": "from",
+    "start": 34.76,
+    "end": 35.09,
+    "id": "w107"
+  },
+  {
+    "text": "one",
+    "start": 35.09,
+    "end": 35.36,
+    "id": "w108"
+  },
+  {
+    "text": "to",
+    "start": 35.36,
+    "end": 35.45,
+    "id": "w109"
+  },
+  {
+    "text": "a",
+    "start": 35.63,
+    "end": 35.66,
+    "id": "w110"
+  },
+  {
+    "text": "few",
+    "start": 35.66,
+    "end": 35.95,
+    "id": "w111"
+  },
+  {
+    "text": "to",
+    "start": 35.95,
+    "end": 36.15,
+    "id": "w112"
+  },
+  {
+    "text": "all.",
+    "start": 36.15,
+    "end": 36.76,
+    "id": "w113"
+  },
+  {
+    "text": "Break",
+    "start": 36.84,
+    "end": 36.97,
+    "id": "w114"
+  },
+  {
+    "text": "one",
+    "start": 37.07,
+    "end": 37.22,
+    "id": "w115"
+  },
+  {
+    "text": "server",
+    "start": 37.22,
+    "end": 37.56,
+    "id": "w116"
+  },
+  {
+    "text": "on",
+    "start": 37.62,
+    "end": 37.66,
+    "id": "w117"
+  },
+  {
+    "text": "purpose,",
+    "start": 37.67,
+    "end": 38.24,
+    "id": "w118"
+  },
+  {
+    "text": "not",
+    "start": 38.24,
+    "end": 38.36,
+    "id": "w119"
+  },
+  {
+    "text": "all",
+    "start": 38.53,
+    "end": 38.58,
+    "id": "w120"
+  },
+  {
+    "text": "of",
+    "start": 38.58,
+    "end": 38.69,
+    "id": "w121"
+  },
+  {
+    "text": "them",
+    "start": 38.74,
+    "end": 38.92,
+    "id": "w122"
+  },
+  {
+    "text": "by",
+    "start": 38.92,
+    "end": 39.03,
+    "id": "w123"
+  },
+  {
+    "text": "accident.",
+    "start": 39.03,
+    "end": 39.71,
+    "id": "w124"
+  }
+]

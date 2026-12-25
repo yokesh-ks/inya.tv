@@ -1,0 +1,7 @@
+An empty setting was read as "delete everything".
+
+That is from Cloudflare's own write-up of 20 February 2026. Validate inputs, ship to one server first, watch, roll back fast and widen slowly.
+
+#devops #webdev #programming #reliability
+
+Pinned comment: What does your rollback look like?
