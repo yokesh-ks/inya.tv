@@ -1,0 +1,9 @@
+Save this before you open the next GitHub project with an AI coding agent.
+
+A downloaded project can carry settings files written for agents, and some tell the agent what to run. In December 2026 researchers reported a worm spreading this way.
+
+Read those files like code, open unknown projects in a sandbox with no real keys, and if you were hit, change every key.
+
+#aicoding #cybersecurity #github #aiagents
+
+Pinned comment: Do you read a project's agent settings before opening it?

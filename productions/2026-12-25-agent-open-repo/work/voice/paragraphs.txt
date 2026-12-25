@@ -1,0 +1,13 @@
+If you download a project, your AI agent can open it and get to work. But it may read more than the code.
+Projects can carry settings files, written just for agents. Some tell the agent what to run.
+So you open the folder, and a hidden command runs. No clever hack. The agent just did what the file said. Big mistake.
+In December 2026, researchers found a worm doing this across hundreds of code projects on GitHub.
+It hunts for passwords and keys, then uses them to plant itself in your own projects.
+But you can delete the file, so you're fine. Wrong. A stolen key still works after the file is gone.
+So first, read the agent settings before you open anything. Treat them like code.
+Open strange projects in a sealed box, with no real keys inside.
+Turn off automatic commands, so it has to ask.
+Now you look safe. Until your own project changes while you're away.
+So watch for new settings files, and protect your main branch.
+If you ever got hit, change every key. Every one.
+If you download a project, your AI agent can open it. Just look at what it's been told, before it does.

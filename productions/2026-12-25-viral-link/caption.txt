@@ -1,0 +1,7 @@
+One viral link can take a small website down. Here is why, and the fix.
+
+Without a cache, your computer rebuilds the page for every visitor. Save the finished page, serve it from a content delivery network, remember to refresh it, and add a rate limit.
+
+#webdev #caching #cdn #systemdesign
+
+Pinned comment: Would your site survive a big share today?

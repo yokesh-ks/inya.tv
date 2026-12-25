@@ -1,0 +1,9 @@
+Send this to whoever built their app with AI last week.
+
+The key to your database often sits in the page. That is normal, but only if every table has row level security, so each person sees their own rows.
+
+Lock read, write, change and delete. Keep the secret key on your server. Then make a second account and try to read the first.
+
+#vibecoding #supabase #cybersecurity #webdevelopment
+
+Pinned comment: Have you ever tested your app with a second account?

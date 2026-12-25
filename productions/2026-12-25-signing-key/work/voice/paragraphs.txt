@@ -1,0 +1,13 @@
+If a robot builds your app, you hand it the key that signs your releases.
+That signature tells everyone, this really came from you.
+But the robot does whatever its job file says.
+So a stolen login doesn't need your laptop. It just adds a new job.
+The job reads the key, and prints it out.
+In December 2026, attackers used stolen Redis engineer accounts to do exactly this kind of thing.
+Redis replaced its signing key, and said no software was changed.
+Just hide the key in a secret setting? Big mistake. A job can still use it.
+Keep the key in a vault that signs for you, and never hands it over.
+Make a real person approve every release job.
+Protect your branches, so nobody adds a job alone.
+And if a login leaks, replace the key.
+Your robot builds the app. It should never own the key.

@@ -1,0 +1,9 @@
+Your build robot should never hold your signing key.
+
+In December 2026, stolen Redis engineer accounts were used to add jobs that went after secrets. Redis replaced its signing key and said no software was changed.
+
+Keep the key in a signing vault, require a person to approve releases, and protect your branches.
+
+#devops #cicd #cybersecurity #github
+
+Pinned comment: Who can start your release job?

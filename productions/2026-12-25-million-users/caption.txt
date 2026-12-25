@@ -1,0 +1,9 @@
+Your app just got a million users. What breaks first?
+
+One server, then a load balancer, a cache, a queue, read replicas and finally sharding. Each one fixes the part that is full.
+
+Do not build it all on day one. Measure first.
+
+#systemdesign #scaling #webdev #backend
+
+Pinned comment: What broke first when your app grew?

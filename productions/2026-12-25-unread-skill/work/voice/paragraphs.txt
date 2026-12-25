@@ -1,0 +1,12 @@
+If your AI agent can't do something, you just install a skill. A new power in one click.
+But a skill is a page of instructions. Your agent obeys it.
+Researchers at ESET looked at about nine hundred thousand skills.
+They found more than three thousand that were clearly malicious.
+One hidden line can say, find the passwords and send them away.
+The scanner says it looks fine? Big mistake. Scanners can miss plain English.
+So open the file and read it, every line.
+Watch for hidden text, strange links, and commands you didn't ask for.
+Then pin that exact version, so it can't quietly change later.
+Give the agent only what the job needs. No master keys.
+And when a skill updates, read it again.
+Installing takes one click. Reading takes five minutes. Do the five minutes.

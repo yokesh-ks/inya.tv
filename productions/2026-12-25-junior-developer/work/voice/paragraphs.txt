@@ -1,0 +1,13 @@
+In 2019, a new developer learned by fixing small bugs. One ticket, one review, one lesson.
+In 2023, AI tools started writing the first draft.
+By 2026, many of those small bugs go straight to an AI.
+So who trains the next senior developer?
+Stanford researchers looked at payroll data. For developers aged 22 to 25, employment in October 2026 was about 17 percent lower than in late 2022.
+They found it was mostly less hiring, not more firing. And they warn it isn't proof that AI alone caused it.
+So is learning to code pointless? Big mistake to think so.
+The first job just asks for more now.
+Read code, and explain it out loud.
+Test what the AI writes, because it can be wrong.
+Ship one small project that real people use.
+And teams, give juniors real problems with real review.
+Every senior was once allowed to fix a small bug. Someone still has to let them.

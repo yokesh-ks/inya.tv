@@ -1,0 +1,1082 @@
+[
+  {
+    "text": "You",
+    "start": 0.08,
+    "end": 0.18,
+    "id": "w0"
+  },
+  {
+    "text": "want",
+    "start": 0.18,
+    "end": 0.42,
+    "id": "w1"
+  },
+  {
+    "text": "a",
+    "start": 0.42,
+    "end": 0.48,
+    "id": "w2"
+  },
+  {
+    "text": "faster",
+    "start": 0.48,
+    "end": 0.83,
+    "id": "w3"
+  },
+  {
+    "text": "laptop,",
+    "start": 0.83,
+    "end": 1.2,
+    "id": "w4"
+  },
+  {
+    "text": "so",
+    "start": 1.38,
+    "end": 1.43,
+    "id": "w5"
+  },
+  {
+    "text": "you",
+    "start": 1.43,
+    "end": 1.6,
+    "id": "w6"
+  },
+  {
+    "text": "just",
+    "start": 1.6,
+    "end": 1.83,
+    "id": "w7"
+  },
+  {
+    "text": "buy",
+    "start": 1.83,
+    "end": 2,
+    "id": "w8"
+  },
+  {
+    "text": "more",
+    "start": 2,
+    "end": 2.23,
+    "id": "w9"
+  },
+  {
+    "text": "memory.",
+    "start": 2.23,
+    "end": 2.66,
+    "id": "w10"
+  },
+  {
+    "text": "But",
+    "start": 2.86,
+    "end": 2.93,
+    "id": "w11"
+  },
+  {
+    "text": "this",
+    "start": 2.93,
+    "end": 3.11,
+    "id": "w12"
+  },
+  {
+    "text": "year,",
+    "start": 3.19,
+    "end": 3.43,
+    "id": "w13"
+  },
+  {
+    "text": "the",
+    "start": 3.44,
+    "end": 3.6,
+    "id": "w14"
+  },
+  {
+    "text": "price",
+    "start": 3.6,
+    "end": 3.86,
+    "id": "w15"
+  },
+  {
+    "text": "tag",
+    "start": 3.86,
+    "end": 3.98,
+    "id": "w16"
+  },
+  {
+    "text": "jumped.",
+    "start": 4.17,
+    "end": 4.52,
+    "id": "w17"
+  },
+  {
+    "text": "Memory",
+    "start": 4.6,
+    "end": 4.85,
+    "id": "w18"
+  },
+  {
+    "text": "is",
+    "start": 4.93,
+    "end": 5.02,
+    "id": "w19"
+  },
+  {
+    "text": "made",
+    "start": 5.02,
+    "end": 5.27,
+    "id": "w20"
+  },
+  {
+    "text": "in",
+    "start": 5.27,
+    "end": 5.39,
+    "id": "w21"
+  },
+  {
+    "text": "a",
+    "start": 5.39,
+    "end": 5.4,
+    "id": "w22"
+  },
+  {
+    "text": "few",
+    "start": 5.52,
+    "end": 5.64,
+    "id": "w23"
+  },
+  {
+    "text": "giant",
+    "start": 5.64,
+    "end": 5.96,
+    "id": "w24"
+  },
+  {
+    "text": "factories.",
+    "start": 5.96,
+    "end": 6.78,
+    "id": "w25"
+  },
+  {
+    "text": "They",
+    "start": 6.86,
+    "end": 7.02,
+    "id": "w26"
+  },
+  {
+    "text": "only",
+    "start": 7.02,
+    "end": 7.26,
+    "id": "w27"
+  },
+  {
+    "text": "have",
+    "start": 7.26,
+    "end": 7.5,
+    "id": "w28"
+  },
+  {
+    "text": "so",
+    "start": 7.5,
+    "end": 7.62,
+    "id": "w29"
+  },
+  {
+    "text": "much",
+    "start": 7.62,
+    "end": 7.86,
+    "id": "w30"
+  },
+  {
+    "text": "room.",
+    "start": 7.86,
+    "end": 8.32,
+    "id": "w31"
+  },
+  {
+    "text": "Then,",
+    "start": 8.4,
+    "end": 8.74,
+    "id": "w32"
+  },
+  {
+    "text": "AI",
+    "start": 8.74,
+    "end": 8.86,
+    "id": "w33"
+  },
+  {
+    "text": "Data",
+    "start": 8.88,
+    "end": 9.16,
+    "id": "w34"
+  },
+  {
+    "text": "Center",
+    "start": 9.16,
+    "end": 9.51,
+    "id": "w35"
+  },
+  {
+    "text": "showed",
+    "start": 9.71,
+    "end": 10,
+    "id": "w36"
+  },
+  {
+    "text": "up",
+    "start": 10,
+    "end": 10.14,
+    "id": "w37"
+  },
+  {
+    "text": "buying",
+    "start": 10.14,
+    "end": 10.56,
+    "id": "w38"
+  },
+  {
+    "text": "huge",
+    "start": 10.56,
+    "end": 10.82,
+    "id": "w39"
+  },
+  {
+    "text": "amounts.",
+    "start": 10.84,
+    "end": 11.58,
+    "id": "w40"
+  },
+  {
+    "text": "AI",
+    "start": 11.66,
+    "end": 11.7,
+    "id": "w41"
+  },
+  {
+    "text": "chips",
+    "start": 11.7,
+    "end": 12.01,
+    "id": "w42"
+  },
+  {
+    "text": "need",
+    "start": 12.01,
+    "end": 12.26,
+    "id": "w43"
+  },
+  {
+    "text": "a",
+    "start": 12.26,
+    "end": 12.32,
+    "id": "w44"
+  },
+  {
+    "text": "special",
+    "start": 12.32,
+    "end": 12.76,
+    "id": "w45"
+  },
+  {
+    "text": "stacked",
+    "start": 12.76,
+    "end": 13.2,
+    "id": "w46"
+  },
+  {
+    "text": "memory.",
+    "start": 13.2,
+    "end": 13.6,
+    "id": "w47"
+  },
+  {
+    "text": "That's",
+    "start": 13.68,
+    "end": 13.91,
+    "id": "w48"
+  },
+  {
+    "text": "called",
+    "start": 13.91,
+    "end": 14.19,
+    "id": "w49"
+  },
+  {
+    "text": "high",
+    "start": 14.23,
+    "end": 14.44,
+    "id": "w50"
+  },
+  {
+    "text": "bandwidth",
+    "start": 14.44,
+    "end": 14.79,
+    "id": "w51"
+  },
+  {
+    "text": "memory.",
+    "start": 14.99,
+    "end": 15.44,
+    "id": "w52"
+  },
+  {
+    "text": "It",
+    "start": 15.52,
+    "end": 15.54,
+    "id": "w53"
+  },
+  {
+    "text": "takes",
+    "start": 15.54,
+    "end": 15.77,
+    "id": "w54"
+  },
+  {
+    "text": "more",
+    "start": 15.85,
+    "end": 15.98,
+    "id": "w55"
+  },
+  {
+    "text": "than",
+    "start": 16,
+    "end": 16.19,
+    "id": "w56"
+  },
+  {
+    "text": "twice",
+    "start": 16.19,
+    "end": 16.48,
+    "id": "w57"
+  },
+  {
+    "text": "the",
+    "start": 16.48,
+    "end": 16.62,
+    "id": "w58"
+  },
+  {
+    "text": "factory",
+    "start": 16.62,
+    "end": 16.95,
+    "id": "w59"
+  },
+  {
+    "text": "space",
+    "start": 16.95,
+    "end": 17.2,
+    "id": "w60"
+  },
+  {
+    "text": "by",
+    "start": 17.28,
+    "end": 17.3,
+    "id": "w61"
+  },
+  {
+    "text": "the",
+    "start": 17.3,
+    "end": 17.45,
+    "id": "w62"
+  },
+  {
+    "text": "same",
+    "start": 17.45,
+    "end": 17.65,
+    "id": "w63"
+  },
+  {
+    "text": "amount.",
+    "start": 17.65,
+    "end": 18.08,
+    "id": "w64"
+  },
+  {
+    "text": "So",
+    "start": 18.2,
+    "end": 18.26,
+    "id": "w65"
+  },
+  {
+    "text": "every",
+    "start": 18.26,
+    "end": 18.63,
+    "id": "w66"
+  },
+  {
+    "text": "stack",
+    "start": 18.63,
+    "end": 19,
+    "id": "w67"
+  },
+  {
+    "text": "for",
+    "start": 19,
+    "end": 19.22,
+    "id": "w68"
+  },
+  {
+    "text": "AI",
+    "start": 19.22,
+    "end": 19.32,
+    "id": "w69"
+  },
+  {
+    "text": "means",
+    "start": 19.51,
+    "end": 19.73,
+    "id": "w70"
+  },
+  {
+    "text": "less",
+    "start": 19.73,
+    "end": 19.99,
+    "id": "w71"
+  },
+  {
+    "text": "for",
+    "start": 20.08,
+    "end": 20.24,
+    "id": "w72"
+  },
+  {
+    "text": "your",
+    "start": 20.24,
+    "end": 20.53,
+    "id": "w73"
+  },
+  {
+    "text": "laptop.",
+    "start": 20.53,
+    "end": 21.24,
+    "id": "w74"
+  },
+  {
+    "text": "Why",
+    "start": 21.32,
+    "end": 21.39,
+    "id": "w75"
+  },
+  {
+    "text": "not",
+    "start": 21.39,
+    "end": 21.54,
+    "id": "w76"
+  },
+  {
+    "text": "build",
+    "start": 21.54,
+    "end": 21.78,
+    "id": "w77"
+  },
+  {
+    "text": "another",
+    "start": 21.8,
+    "end": 22.12,
+    "id": "w78"
+  },
+  {
+    "text": "factory?",
+    "start": 22.13,
+    "end": 22.64,
+    "id": "w79"
+  },
+  {
+    "text": "You",
+    "start": 22.72,
+    "end": 22.83,
+    "id": "w80"
+  },
+  {
+    "text": "can,",
+    "start": 22.83,
+    "end": 23.14,
+    "id": "w81"
+  },
+  {
+    "text": "it",
+    "start": 23.14,
+    "end": 23.23,
+    "id": "w82"
+  },
+  {
+    "text": "just",
+    "start": 23.27,
+    "end": 23.51,
+    "id": "w83"
+  },
+  {
+    "text": "takes",
+    "start": 23.51,
+    "end": 23.82,
+    "id": "w84"
+  },
+  {
+    "text": "years.",
+    "start": 23.82,
+    "end": 24.36,
+    "id": "w85"
+  },
+  {
+    "text": "So",
+    "start": 24.44,
+    "end": 24.52,
+    "id": "w86"
+  },
+  {
+    "text": "prices",
+    "start": 24.52,
+    "end": 24.95,
+    "id": "w87"
+  },
+  {
+    "text": "climb.",
+    "start": 24.99,
+    "end": 25.56,
+    "id": "w88"
+  },
+  {
+    "text": "In",
+    "start": 25.72,
+    "end": 25.78,
+    "id": "w89"
+  },
+  {
+    "text": "February,",
+    "start": 25.78,
+    "end": 26.48,
+    "id": "w90"
+  },
+  {
+    "text": "the",
+    "start": 26.48,
+    "end": 26.52,
+    "id": "w91"
+  },
+  {
+    "text": "research",
+    "start": 26.64,
+    "end": 26.84,
+    "id": "w92"
+  },
+  {
+    "text": "firm",
+    "start": 27.03,
+    "end": 27.2,
+    "id": "w93"
+  },
+  {
+    "text": "Gartner",
+    "start": 27.2,
+    "end": 27.51,
+    "id": "w94"
+  },
+  {
+    "text": "expected",
+    "start": 27.6,
+    "end": 27.98,
+    "id": "w95"
+  },
+  {
+    "text": "memory",
+    "start": 27.98,
+    "end": 28.29,
+    "id": "w96"
+  },
+  {
+    "text": "and",
+    "start": 28.44,
+    "end": 28.61,
+    "id": "w97"
+  },
+  {
+    "text": "storage",
+    "start": 28.61,
+    "end": 29.21,
+    "id": "w98"
+  },
+  {
+    "text": "to",
+    "start": 29.21,
+    "end": 29.36,
+    "id": "w99"
+  },
+  {
+    "text": "jump",
+    "start": 29.39,
+    "end": 29.56,
+    "id": "w100"
+  },
+  {
+    "text": "about",
+    "start": 29.75,
+    "end": 30.15,
+    "id": "w101"
+  },
+  {
+    "text": "130%",
+    "start": 30.15,
+    "end": 31,
+    "id": "w102"
+  },
+  {
+    "text": "in",
+    "start": 31,
+    "end": 31.02,
+    "id": "w103"
+  },
+  {
+    "text": "2026.",
+    "start": 31.21,
+    "end": 32.24,
+    "id": "w104"
+  },
+  {
+    "text": "And",
+    "start": 32.32,
+    "end": 32.45,
+    "id": "w105"
+  },
+  {
+    "text": "it",
+    "start": 32.45,
+    "end": 32.56,
+    "id": "w106"
+  },
+  {
+    "text": "expected",
+    "start": 32.65,
+    "end": 33.12,
+    "id": "w107"
+  },
+  {
+    "text": "computers",
+    "start": 33.24,
+    "end": 33.76,
+    "id": "w108"
+  },
+  {
+    "text": "to",
+    "start": 33.76,
+    "end": 33.9,
+    "id": "w109"
+  },
+  {
+    "text": "cost",
+    "start": 33.9,
+    "end": 34.11,
+    "id": "w110"
+  },
+  {
+    "text": "around",
+    "start": 34.2,
+    "end": 34.59,
+    "id": "w111"
+  },
+  {
+    "text": "17%",
+    "start": 34.59,
+    "end": 35.06,
+    "id": "w112"
+  },
+  {
+    "text": "more.",
+    "start": 35.09,
+    "end": 35.6,
+    "id": "w113"
+  },
+  {
+    "text": "Think",
+    "start": 35.68,
+    "end": 35.85,
+    "id": "w114"
+  },
+  {
+    "text": "waiting",
+    "start": 35.85,
+    "end": 36.19,
+    "id": "w115"
+  },
+  {
+    "text": "a",
+    "start": 36.23,
+    "end": 36.25,
+    "id": "w116"
+  },
+  {
+    "text": "month",
+    "start": 36.26,
+    "end": 36.48,
+    "id": "w117"
+  },
+  {
+    "text": "will",
+    "start": 36.6,
+    "end": 36.71,
+    "id": "w118"
+  },
+  {
+    "text": "fix",
+    "start": 36.71,
+    "end": 36.8,
+    "id": "w119"
+  },
+  {
+    "text": "it?",
+    "start": 36.96,
+    "end": 37.16,
+    "id": "w120"
+  },
+  {
+    "text": "Probably",
+    "start": 37.24,
+    "end": 37.75,
+    "id": "w121"
+  },
+  {
+    "text": "not.",
+    "start": 37.75,
+    "end": 38.2,
+    "id": "w122"
+  },
+  {
+    "text": "Analysts",
+    "start": 38.28,
+    "end": 38.69,
+    "id": "w123"
+  },
+  {
+    "text": "expect",
+    "start": 38.69,
+    "end": 39.06,
+    "id": "w124"
+  },
+  {
+    "text": "tight",
+    "start": 39.06,
+    "end": 39.37,
+    "id": "w125"
+  },
+  {
+    "text": "supply",
+    "start": 39.37,
+    "end": 39.74,
+    "id": "w126"
+  },
+  {
+    "text": "into",
+    "start": 39.74,
+    "end": 39.99,
+    "id": "w127"
+  },
+  {
+    "text": "next",
+    "start": 39.99,
+    "end": 40.24,
+    "id": "w128"
+  },
+  {
+    "text": "year.",
+    "start": 40.24,
+    "end": 40.7,
+    "id": "w129"
+  },
+  {
+    "text": "So",
+    "start": 40.8,
+    "end": 40.82,
+    "id": "w130"
+  },
+  {
+    "text": "check",
+    "start": 40.82,
+    "end": 41.05,
+    "id": "w131"
+  },
+  {
+    "text": "what",
+    "start": 41.13,
+    "end": 41.29,
+    "id": "w132"
+  },
+  {
+    "text": "you",
+    "start": 41.29,
+    "end": 41.44,
+    "id": "w133"
+  },
+  {
+    "text": "really",
+    "start": 41.44,
+    "end": 41.76,
+    "id": "w134"
+  },
+  {
+    "text": "need.",
+    "start": 41.76,
+    "end": 42.16,
+    "id": "w135"
+  },
+  {
+    "text": "Close",
+    "start": 42.24,
+    "end": 42.45,
+    "id": "w136"
+  },
+  {
+    "text": "the",
+    "start": 42.45,
+    "end": 42.62,
+    "id": "w137"
+  },
+  {
+    "text": "apps",
+    "start": 42.62,
+    "end": 42.85,
+    "id": "w138"
+  },
+  {
+    "text": "you",
+    "start": 42.85,
+    "end": 43.02,
+    "id": "w139"
+  },
+  {
+    "text": "don't",
+    "start": 43.02,
+    "end": 43.3,
+    "id": "w140"
+  },
+  {
+    "text": "use.",
+    "start": 43.3,
+    "end": 43.68,
+    "id": "w141"
+  },
+  {
+    "text": "If",
+    "start": 43.76,
+    "end": 43.79,
+    "id": "w142"
+  },
+  {
+    "text": "your",
+    "start": 43.79,
+    "end": 44.01,
+    "id": "w143"
+  },
+  {
+    "text": "machine",
+    "start": 44.01,
+    "end": 44.39,
+    "id": "w144"
+  },
+  {
+    "text": "can",
+    "start": 44.39,
+    "end": 44.55,
+    "id": "w145"
+  },
+  {
+    "text": "be",
+    "start": 44.55,
+    "end": 44.56,
+    "id": "w146"
+  },
+  {
+    "text": "upgraded,",
+    "start": 44.68,
+    "end": 45.24,
+    "id": "w147"
+  },
+  {
+    "text": "compare",
+    "start": 45.32,
+    "end": 45.57,
+    "id": "w148"
+  },
+  {
+    "text": "that",
+    "start": 45.65,
+    "end": 45.83,
+    "id": "w149"
+  },
+  {
+    "text": "with",
+    "start": 45.87,
+    "end": 46.06,
+    "id": "w150"
+  },
+  {
+    "text": "buying",
+    "start": 46.06,
+    "end": 46.39,
+    "id": "w151"
+  },
+  {
+    "text": "new.",
+    "start": 46.39,
+    "end": 46.74,
+    "id": "w152"
+  },
+  {
+    "text": "Buy",
+    "start": 46.82,
+    "end": 46.98,
+    "id": "w153"
+  },
+  {
+    "text": "what",
+    "start": 46.98,
+    "end": 47.28,
+    "id": "w154"
+  },
+  {
+    "text": "lasts,",
+    "start": 47.3,
+    "end": 47.72,
+    "id": "w155"
+  },
+  {
+    "text": "because",
+    "start": 47.8,
+    "end": 48.05,
+    "id": "w156"
+  },
+  {
+    "text": "soldered",
+    "start": 48.13,
+    "end": 48.48,
+    "id": "w157"
+  },
+  {
+    "text": "memory",
+    "start": 48.48,
+    "end": 48.79,
+    "id": "w158"
+  },
+  {
+    "text": "can't",
+    "start": 48.79,
+    "end": 49.04,
+    "id": "w159"
+  },
+  {
+    "text": "be",
+    "start": 49.1,
+    "end": 49.14,
+    "id": "w160"
+  },
+  {
+    "text": "added",
+    "start": 49.14,
+    "end": 49.39,
+    "id": "w161"
+  },
+  {
+    "text": "later.",
+    "start": 49.39,
+    "end": 49.84,
+    "id": "w162"
+  },
+  {
+    "text": "You",
+    "start": 49.92,
+    "end": 49.99,
+    "id": "w163"
+  },
+  {
+    "text": "want",
+    "start": 49.99,
+    "end": 50.17,
+    "id": "w164"
+  },
+  {
+    "text": "a",
+    "start": 50.17,
+    "end": 50.25,
+    "id": "w165"
+  },
+  {
+    "text": "faster",
+    "start": 50.25,
+    "end": 50.54,
+    "id": "w166"
+  },
+  {
+    "text": "laptop,",
+    "start": 50.54,
+    "end": 50.96,
+    "id": "w167"
+  },
+  {
+    "text": "so",
+    "start": 50.96,
+    "end": 51.03,
+    "id": "w168"
+  },
+  {
+    "text": "you",
+    "start": 51.03,
+    "end": 51.22,
+    "id": "w169"
+  },
+  {
+    "text": "buy",
+    "start": 51.22,
+    "end": 51.31,
+    "id": "w170"
+  },
+  {
+    "text": "more",
+    "start": 51.33,
+    "end": 51.52,
+    "id": "w171"
+  },
+  {
+    "text": "memory.",
+    "start": 51.52,
+    "end": 51.96,
+    "id": "w172"
+  },
+  {
+    "text": "Just",
+    "start": 52.04,
+    "end": 52.15,
+    "id": "w173"
+  },
+  {
+    "text": "know",
+    "start": 52.15,
+    "end": 52.28,
+    "id": "w174"
+  },
+  {
+    "text": "who",
+    "start": 52.37,
+    "end": 52.48,
+    "id": "w175"
+  },
+  {
+    "text": "else",
+    "start": 52.48,
+    "end": 52.67,
+    "id": "w176"
+  },
+  {
+    "text": "is",
+    "start": 52.67,
+    "end": 52.76,
+    "id": "w177"
+  },
+  {
+    "text": "buying",
+    "start": 52.76,
+    "end": 53.04,
+    "id": "w178"
+  },
+  {
+    "text": "it.",
+    "start": 53.04,
+    "end": 53.15,
+    "id": "w179"
+  }
+]

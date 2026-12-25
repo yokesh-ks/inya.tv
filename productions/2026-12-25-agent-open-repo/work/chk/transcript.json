@@ -1,0 +1,116 @@
+[
+  {
+    "text": "you",
+    "start": 0.08,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "can",
+    "start": 0.16,
+    "end": 0.28,
+    "id": "w1"
+  },
+  {
+    "text": "delete",
+    "start": 0.28,
+    "end": 0.55,
+    "id": "w2"
+  },
+  {
+    "text": "the",
+    "start": 0.63,
+    "end": 0.66,
+    "id": "w3"
+  },
+  {
+    "text": "file",
+    "start": 0.74,
+    "end": 0.88,
+    "id": "w4"
+  },
+  {
+    "text": "so",
+    "start": 0.88,
+    "end": 0.97,
+    "id": "w5"
+  },
+  {
+    "text": "you're",
+    "start": 0.97,
+    "end": 1.23,
+    "id": "w6"
+  },
+  {
+    "text": "fine.",
+    "start": 1.29,
+    "end": 1.55,
+    "id": "w7"
+  },
+  {
+    "text": "Wrong.",
+    "start": 1.74,
+    "end": 2.02,
+    "id": "w8"
+  },
+  {
+    "text": "A",
+    "start": 2.02,
+    "end": 2.36,
+    "id": "w9"
+  },
+  {
+    "text": "stolen",
+    "start": 2.36,
+    "end": 2.61,
+    "id": "w10"
+  },
+  {
+    "text": "key",
+    "start": 2.61,
+    "end": 2.72,
+    "id": "w11"
+  },
+  {
+    "text": "still",
+    "start": 2.82,
+    "end": 3.03,
+    "id": "w12"
+  },
+  {
+    "text": "works",
+    "start": 3.03,
+    "end": 3.3,
+    "id": "w13"
+  },
+  {
+    "text": "after",
+    "start": 3.31,
+    "end": 3.54,
+    "id": "w14"
+  },
+  {
+    "text": "the",
+    "start": 3.62,
+    "end": 3.74,
+    "id": "w15"
+  },
+  {
+    "text": "file",
+    "start": 3.74,
+    "end": 3.95,
+    "id": "w16"
+  },
+  {
+    "text": "is",
+    "start": 3.95,
+    "end": 4.05,
+    "id": "w17"
+  },
+  {
+    "text": "gone.",
+    "start": 4.05,
+    "end": 4.36,
+    "id": "w18"
+  }
+]

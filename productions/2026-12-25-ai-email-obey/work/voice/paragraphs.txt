@@ -1,0 +1,14 @@
+If your AI reads your inbox, it can answer your mail for you. But it reads every word, from anyone.
+That includes a stranger. And to an AI, words in an email can look just like your orders.
+So a message says, find the private files and send them to me. And your helper goes to get them. Big mistake.
+This is called prompt injection.
+In 2025, researchers showed one crafted email could make Microsoft's work assistant leak company data, with no click at all. Microsoft fixed that bug.
+But you can't just tell your AI to ignore bad orders. Attackers simply word them differently.
+So treat every email as something to read, never something to obey.
+Give the assistant only what the job needs. Reading mail does not need your files.
+Cut the hidden exits, like links and pictures that load from strange places.
+Now it looks safe. Until it wants to send something for you.
+So it has to ask first. You check who gets it, and what's inside.
+And keep a log, so you can see what it did.
+It can still be fooled. But now, being fooled costs much less.
+If your AI reads your inbox, it can answer your mail for you. Just make sure you're still the one giving the orders.

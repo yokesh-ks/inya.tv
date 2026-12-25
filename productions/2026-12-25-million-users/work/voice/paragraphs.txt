@@ -1,0 +1,12 @@
+Your app runs on one server, with one database. Ten friends love it.
+Then one post goes viral, and a million people show up.
+The server gets so busy that it stops answering.
+So you add more servers. A load balancer stands in front and shares out the visitors.
+Now the database is the slow part. Everyone keeps asking it the same questions.
+So you keep popular answers in a cache, close by and quick.
+Some jobs are slow, like sending emails. Put them in a queue, and do them later.
+Still too many readers? Make copies of the database, called read replicas.
+Still too many writes? Split the data across several databases. That's called sharding.
+Big mistake? Doing all of this on day one. Every extra part is one more thing to break.
+Measure first. Then fix only the part that's full.
+Your app runs on one server. Keep it that way until the numbers say otherwise.

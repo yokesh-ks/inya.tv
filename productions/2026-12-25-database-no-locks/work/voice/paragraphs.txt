@@ -1,0 +1,14 @@
+If your AI built your app, it probably built a database too. But did it put locks on the doors?
+Your app talks to that database with a key. That key sits right inside the page, where anyone can read it.
+That is normal. The key is only meant to open the front gate.
+Each room inside needs its own lock. Without them, a stranger can ask for every user's row. Big mistake.
+The fix is called row level security. It's a rule that says, you only see your own things.
+In 2026, researchers found an app for AI bots with those locks missing. They reached more than a million login tokens.
+But you hid the delete button, so you're safe. Wrong. A stranger doesn't need your buttons.
+So the lock lives in the database, not on the screen.
+Lock reading. Then lock writing, changing and deleting.
+Keep the master key on your server, never in the page.
+Now it all looks locked. Until you add a new table and forget it.
+So test like a stranger. Make a second account and try to read the first one.
+Run that test every time the database changes.
+If your AI built your app, it probably built a database too. Go and check the doors.

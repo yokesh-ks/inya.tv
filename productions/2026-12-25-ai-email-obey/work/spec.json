@@ -1,0 +1,10 @@
+{
+ "anchors": [["inbox","your inbox"],["answer","answer your"],["reads","it reads"],["anyone","from anyone"],["stranger","a stranger"],["orders","your orders"],
+  ["message","so a"],["send","send them"],["helper","your helper"],["mistake","big mistake"],["injection","prompt injection"],["y2025","in 2025"],["one","one crafted"],
+  ["leak","leak company"],["click","no click"],["fixed","fixed that"],["ignore","ignore bad"],["words","word them"],["treat","treat every"],["obey","to obey"],
+  ["only","give the"],["files","your files"],["exits","cut the"],["links","like links"],["safe","looks safe"],["until","until it"],["ask","ask first"],["check","check who"],
+  ["log","keep a"],["fooled","be fooled"],["cost","costs much"],["again","if your"],["you","just make"],["giving","giving the"]],
+ "sfx": [["inbox","pop"],["answer","good"],["anyone","tick"],["stranger","bad"],["orders","pop"],["message","paper"],["send","alert"],["helper","whoosh"],["mistake","bad"],
+  ["injection","sting"],["y2025","tick"],["one","pop"],["leak","glitch"],["fixed","good"],["ignore","pop"],["words","zap"],["treat","good"],["only","lock"],["files","tick"],
+  ["exits","lock"],["links","pop"],["safe","good"],["until","sting"],["ask","alert"],["check","tick"],["log","paper"],["cost","good"],["again","whoosh"],["giving","shimmer"]]
+}

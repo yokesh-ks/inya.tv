@@ -1,0 +1,9 @@
+Read an AI skill before you install it: your agent does what it says.
+
+ESET analysed about 900,000 skills and found more than 3,000 that were clearly malicious. Scanners can miss instructions written in plain English.
+
+Read every line, pin the version, give the agent only what the job needs, and read updates again.
+
+#aiagents #cybersecurity #devtools #tech
+
+Pinned comment: Have you ever read a skill before installing it?

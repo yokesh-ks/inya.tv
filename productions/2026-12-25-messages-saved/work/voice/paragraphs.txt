@@ -1,0 +1,12 @@
+You send a locked message. Nobody in the middle can read it. So it's safe, right?
+Not quite. Someone can copy it today, lock and all, and just keep it.
+They can't open it yet. So they wait.
+What are they waiting for? A big enough quantum computer. It could break the math behind many of today's locks.
+Nobody knows when that machine arrives. That's not a reason to relax.
+If your secret must stay secret for ten years, the clock is already running.
+The fix exists. In 2024, the United States standards agency published new quantum resistant locks.
+Start with a list of where your app uses encryption, including certificates and backups.
+Then use a hybrid key, the old lock and the new one together. If either one holds, you're still safe.
+Plan to change keys often, and make each lock easy to swap.
+Google is aiming to finish by 2029. A United States draft plan bans the old locks after 2035.
+Your message is locked today. Make sure it's still locked tomorrow.

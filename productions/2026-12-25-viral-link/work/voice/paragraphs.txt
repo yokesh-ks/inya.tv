@@ -1,0 +1,12 @@
+Your blog lives on one small computer. It's happy with a few readers.
+Then a big account shares your link.
+Thousands of people knock on the door at once.
+For every visitor, the computer builds the page again, and asks the database again.
+The line grows, and the site stops loading.
+Buy a bigger computer? That helps, until the next wave.
+Better idea: build the page once, and save the finished copy.
+Then put copies all around the world. That's a content delivery network.
+Now readers get the page from a copy nearby, and your computer can rest.
+Big mistake? Forgetting the old copy. When you edit, tell the network to refresh.
+Add a limit, so one noisy visitor can't hog everything.
+One link can bring a crowd. Make sure the crowd never has to reach your computer.

@@ -1,0 +1,11 @@
+{
+ "anchors": [["download","download a"],["agent","ai agent"],["work","to work"],["more","more than"],["settings","settings files"],["run","to run"],["open","you open"],["hidden","hidden command"],
+  ["nohack","clever hack"],["mistake","big mistake"],["dec","in december"],["worm","a worm"],["hundreds","hundreds of"],["hunts","it hunts"],["plant","to plant"],
+  ["delete","delete the"],["wrong","wrong"],["stolen","a stolen"],["gone","is gone"],["read","read the"],["code","like code"],["box","sealed box"],["keys","real keys"],
+  ["auto","automatic"],["ask","to ask"],["safe","look safe"],["until","until your"],["away","you're away"],["watch","so watch"],["branch","main branch"],
+  ["hit","got hit"],["change","change every"],["again","if you"],["look","just look"],["before","before it"]],
+ "sfx": [["download","box"],["agent","good"],["more","tick"],["settings","paper"],["run","pop"],["open","box"],["hidden","glitch"],["nohack","tick"],["mistake","bad"],
+  ["dec","tick"],["worm","error"],["hundreds","zap"],["hunts","alert"],["plant","glitch"],["delete","paper"],["wrong","bad"],["stolen","lock"],
+  ["read","paper"],["code","good"],["box","lock"],["keys","pop"],["auto","lock"],["ask","alert"],["safe","good"],["until","sting"],["watch","pop"],["branch","lock"],
+  ["hit","bad"],["change","lock"],["again","whoosh"],["before","shimmer"]]
+}

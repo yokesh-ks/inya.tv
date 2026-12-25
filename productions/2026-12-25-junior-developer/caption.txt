@@ -1,0 +1,9 @@
+The junior developer's first lesson used to be a small bug. Now AI often gets it.
+
+Stanford payroll data shows employment for developers aged 22 to 25 about 17 percent lower in October 2026 than in late 2022. The researchers say that is not proof AI alone caused it.
+
+Read code, test what AI writes, ship something real, and teams: keep training people.
+
+#developers #careers #ai #tech
+
+Pinned comment: How did you learn your first real lesson at work?

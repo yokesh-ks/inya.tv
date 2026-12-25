@@ -1,0 +1,12 @@
+{
+ "anchors": [["app","your app"],["database","a database"],["locks","locks on"],["key","a key"],["page","the page"],["anyone","where anyone"],["normal","normal"],["gate","front gate"],
+  ["room","each room"],["stranger","a stranger"],["row","users row"],["mistake","big mistake"],["fix","the fix"],["rule","a rule"],["own","own things"],
+  ["y2026","in 2026"],["missing","locks missing"],["million","a million"],["button","delete button"],["wrong","wrong"],["buttons","your buttons"],
+  ["lives","lock lives"],["read","lock reading"],["writing","lock writing"],["master","master key"],["server","your server"],["looks","looks locked"],["until","until you"],["table","new table"],["forget","forget it"],
+  ["test","so test"],["second","second account"],["first","the first"],["run","run that"],["again","if your"],["check","go and"]],
+ "fix": {"had": "hid"},
+ "sfx": [["app","pop"],["database","good"],["locks","lock"],["key","pop"],["page","paper"],["anyone","bad"],["gate","box"],["room","pop"],["stranger","bad"],["row","glitch"],["mistake","bad"],
+  ["fix","good"],["rule","paper"],["own","lock"],["y2026","tick"],["missing","alert"],["million","glitch"],["button","pop"],["wrong","bad"],
+  ["lives","lock"],["read","lock"],["writing","lock"],["master","pop"],["server","good"],["looks","good"],["until","sting"],["table","box"],["forget","error"],
+  ["test","pop"],["second","pop"],["first","zap"],["run","tick"],["again","whoosh"],["check","shimmer"]]
+}

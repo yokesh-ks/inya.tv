@@ -21,7 +21,7 @@ Every video and video idea, one row each. Add new ones here.
 | 9 | Why a software factory isn't an assembly line | Not Started | | 8/12 | Parts build-up | One engineer, one deploy button. | Weak - a definition fight, not a danger beat |
 | 10 | Never Open a Stranger's Code With Your AI Agent | Created | | 12/12 | Danger build-up | "If you download a project, your AI agent can just open it." | A hidden settings file runs a password stealer as the folder opens |
 | 11 | Never Install an AI Skill You Haven't Read | Created | | 11/12 | Danger build-up | If your agent can't do something, you install a skill. | It passes the scanners and still carries instructions to steal |
-| 12 | Never Leave Your Signing Key in the Build Robot | Not Started | | 11/12 | Danger build-up | If a robot builds your app, you give it the key. | A stolen login adds a robot job that can read the key |
+| 12 | Never Leave Your Signing Key in the Build Robot | Created | | 11/12 | Danger build-up | If a robot builds your app, you give it the key. | A stolen login adds a robot job that can read the key |
 | 13 | Why try/catch Couldn't Save Your Server | Not Started | | 10/12 | Danger build-up | If a message might be broken, you wrap it in try/catch. | The memory is already damaged when the error arrives |
 | 14 | Never Launch a Database With No Door Locks | Created | | 12/12 | Danger build-up | If your AI built the app, it already has a database. | Anyone can read every user's row with a key that is in the page |
 | 15 | Never Trust a Package Just Because It Installed | Not Started | | 11/12 | Danger build-up | If you need a feature, you install a package. | Its install script runs before you read a line, then spreads to your packages |
@@ -36,7 +36,7 @@ Every video and video idea, one row each. Add new ones here.
 | 24 | How an AI Finds One Page in a Million | Not Started | | 10/12 | Parts build-up | You paste your whole library into the chat. | It doesn't fit, and you pay for every word |
 | 25 | How a Robot Learns to Pick Up a Box | Not Started | | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
 | 26 | Your App Just Got a Million Users | Created | | 11/12 | Scale build-up | One server, one database, ten friends. | It goes viral and everything falls over at once |
-| 27 | Why One Viral Link Kills a Website | Not Started | | 11/12 | Scale build-up | Your blog lives on one small computer. | A famous account shares it and it melts |
+| 27 | Why One Viral Link Kills a Website | Created | | 11/12 | Scale build-up | Your blog lives on one small computer. | A famous account shares it and it melts |
 | 28 | How One Chatbot Talks to Millions at Once | Not Started | | 10/12 | Scale build-up | One chip answers one person. | The line grows faster than the answers |
 | 29 | Why Your Database Says Too Many Connections | Not Started | | 9/12 | Scale build-up | Every visitor gets their own line to the database. | The launch-day crowd uses up every line |
 | 30 | What's Really Under Serverless | Not Started | | 9/12 | Layer build-up | You upload one function and there's no server. | There is one, and it takes a moment to wake up |
@@ -58,7 +58,7 @@ Every video and video idea, one row each. Add new ones here.
 | 46 | How to Swap a Database While It's Running | Not Started | | 9/12 | Dual-track build-up | Turn it off, copy it, turn it on. | Orders placed during the copy vanish |
 | 47 | Why Free Software Keeps Changing Its Rules | Not Started | | 10/12 | Version-skip build-up | The code is free, so it will stay free. | The next version is no longer yours to read |
 | 48 | Why Your Ad Blocker Got Weaker | Not Started | | 10/12 | Version-skip build-up | An add-on can inspect every request. | The browser changes the rules and old blockers stop |
-| 49 | What Happened to the Junior Developer | Not Started | | 11/12 | Version-skip build-up | A new hire fixes small bugs to learn. | The small bugs now go to an AI |
+| 49 | What Happened to the Junior Developer | Created | | 11/12 | Version-skip build-up | A new hire fixes small bugs to learn. | The small bugs now go to an AI |
 
 ## Idea details (#10-49)
 
