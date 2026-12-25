@@ -1,0 +1,10 @@
+A coupon add-on asks to read all your sites. You click yes.
+Now it can see your bank page.
+It can read your email, and whatever you type into a form.
+Does a coupon tool need all that? No.
+So take it back, one permission at a time.
+Let it run only when you click it.
+Or only on the shopping sites you choose.
+It updated, and you stopped looking? Big mistake. Add-ons can change owners.
+Remove the ones you no longer use.
+Give an add-on the least it needs, and nothing more.
