@@ -1,0 +1,14 @@
+If a message might be broken, you wrap it in try catch.
+Bad message comes in, you catch the error, and life goes on.
+But on Node 26, one kind of broken message was different.
+It's nested very deep, and it's broken on purpose.
+The reader rejects it, and throws a normal looking error.
+You catch it. Everything looks fine.
+But inside, the memory is already damaged.
+The server can crash. In some setups, an attacker could even run their own code.
+Is try catch a fix? Big mistake. It catches the error, not the damage.
+The real fix: upgrade to version twenty six, point fifteen, point one, or later.
+Then restart every process, including old containers.
+Also limit how big a request can be.
+Node 24 and 22 are not affected.
+Catching an error is not the same as being safe.

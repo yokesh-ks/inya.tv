@@ -1,0 +1,7 @@
+Your try/catch caught the error. It did not undo the damage.
+
+A flaw in Node.js 26 (CVE-2026-143945) corrupts memory when JSON.parse rejects certain deeply nested input. Upgrade to 26.15.1 or later and restart every process. Upgrading is the only fix. Node 24 and 22 are not affected.
+
+#nodejs #javascript #security #webdev
+
+Pinned comment: Check yours now: node --version

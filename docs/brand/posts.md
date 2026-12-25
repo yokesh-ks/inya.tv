@@ -22,7 +22,7 @@ Every video and video idea, one row each. Add new ones here.
 | 10 | Never Open a Stranger's Code With Your AI Agent | Created | | 12/12 | Danger build-up | "If you download a project, your AI agent can just open it." | A hidden settings file runs a password stealer as the folder opens |
 | 11 | Never Install an AI Skill You Haven't Read | Created | | 11/12 | Danger build-up | If your agent can't do something, you install a skill. | It passes the scanners and still carries instructions to steal |
 | 12 | Never Leave Your Signing Key in the Build Robot | Created | | 11/12 | Danger build-up | If a robot builds your app, you give it the key. | A stolen login adds a robot job that can read the key |
-| 13 | Why try/catch Couldn't Save Your Server | Not Started | | 10/12 | Danger build-up | If a message might be broken, you wrap it in try/catch. | The memory is already damaged when the error arrives |
+| 13 | Why try/catch Couldn't Save Your Server | Created | | 10/12 | Danger build-up | If a message might be broken, you wrap it in try/catch. | The memory is already damaged when the error arrives |
 | 14 | Never Launch a Database With No Door Locks | Created | | 12/12 | Danger build-up | If your AI built the app, it already has a database. | Anyone can read every user's row with a key that is in the page |
 | 15 | Never Trust a Package Just Because It Installed | Not Started | | 11/12 | Danger build-up | If you need a feature, you install a package. | Its install script runs before you read a line, then spreads to your packages |
 | 16 | Never Trust a Backup You Haven't Restored | Not Started | | 11/12 | Danger build-up | If you copy your data every night, you have a backup. | The one night you need it, the file is empty |
