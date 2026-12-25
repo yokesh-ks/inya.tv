@@ -1,0 +1,11 @@
+If your app is in the cloud, it's safe.
+But the cloud is real buildings, full of real computers.
+In May 2026, one Amazon data center got too hot.
+The cooling failed, and servers switched themselves off to protect the hardware.
+Apps that lived only there went down with it.
+The fix: run your app in two zones, not one. A zone is a separate part of the region.
+Keep a copy of the database in the second zone too.
+Add a traffic director that sends people to the healthy side.
+Two copies on the same machine? Big mistake. One failure takes both.
+Then run a drill. Switch one zone off on purpose, and see what breaks.
+Cloud means someone else's building. Plan for that building to fail.

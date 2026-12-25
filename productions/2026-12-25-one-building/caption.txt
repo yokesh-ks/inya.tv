@@ -1,0 +1,7 @@
+"It's in the cloud" still means it is in a building.
+
+In May 2026 one AWS data center overheated and servers shut themselves down. Run in two zones, copy the database, send traffic to the healthy side, and practise the failure.
+
+#cloud #aws #devops #webdev
+
+Pinned comment: Is your app in one zone or two?
