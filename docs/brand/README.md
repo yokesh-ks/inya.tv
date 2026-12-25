@@ -5,8 +5,8 @@ a person checks before planning or research, not research scratch output.
 
 - `domains.md` - the 20 software-industry domain areas scoped for content.
 - `formats.md` - the 10 build-up sub-formats for the software-industry track.
-- `ideas.md` - scored episode ideas for the software-industry track, against
-  the adapted rubric (see that file for the rubric itself).
+- `posts.md` - every video and video idea in one table, scored against the
+  adapted rubric (see `scoring.md`).
 
 Research notes, reel breakdowns and format reverse-engineering stay under
 `docs/research/build-up-shorts/`. This folder is the settled reference those

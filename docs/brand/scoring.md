@@ -29,4 +29,4 @@ not subject matter, so they transfer directly. Only the two subject-specific
 tests are swapped.
 
 Score new software-industry ideas against this rubric before adding them to
-`ideas.md`.
+`posts.md`.

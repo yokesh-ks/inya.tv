@@ -4,7 +4,7 @@ How we make our own reels with this format. Copy the **structure and visual syst
 
 This track covers software-industry subjects. Its lookup — domain list, sub-format list,
 scoring rubric and scored ideas — lives entirely in `docs/brand/` (`domains.md`, `formats.md`,
-`scoring.md`, `ideas.md`). Read `docs/brand/README.md` first for what that folder is. This file
+`scoring.md`, `posts.md`). Read `docs/brand/README.md` first for what that folder is. This file
 stays the source of truth for the shared format rules below; it does not duplicate the
 `docs/brand/` lookup — consult that folder directly instead of copying from it here.
 
@@ -34,7 +34,7 @@ are a live contender, not filler. Detail:
 
 ## Idea list
 
-Use `docs/brand/domains.md` for the domain list and `docs/brand/ideas.md` for scored ideas.
+Use `docs/brand/domains.md` for the domain list and `docs/brand/posts.md` for scored ideas.
 Score a new idea against `docs/brand/scoring.md` before adding it there.
 
 ## Titles and captions
