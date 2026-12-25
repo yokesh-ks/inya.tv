@@ -52,7 +52,9 @@ state files into the repo:
   the Instagram caption (the visible-before-"...more" line, the one ask,
   search terms, up to five hashtags) with `scripts/caption.py`; vendored from
   `Jakeschincariol/instagram-agent-skill`. **`build-up-shorts`** invokes it
-  at the delivery step instead of writing `caption.txt` freehand.
+  at the delivery step instead of writing `caption.txt` freehand. Changed
+  here: the comment-keyword ask is removed and the linter fails engagement
+  bait (see `docs/policies/`).
 - **ig-plan** (`.agents/skills/ig-plan/SKILL.md`) — the Instagram-side
   weekly control room `inya-cycle` calls: what to post, which format, when,
   who to engage with. Vendored from `Jakeschincariol/instagram-agent-skill`;

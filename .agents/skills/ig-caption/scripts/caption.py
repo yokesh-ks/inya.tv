@@ -7,7 +7,7 @@ Instagram gives a caption about 125 characters in the feed and hides the rest
 behind a tap. Almost every caption that fails, fails there: the hook is in
 sentence three, or the first line is a greeting, or the whole thing opens on a
 hashtag. This prints the visible window as a box so you can read it the way a
-scrolling stranger does, then checks the eight things that are worth checking.
+scrolling stranger does, then checks the nine things that are worth checking.
 
 The 125-character cut is an approximation. The real number moves with the
 device, the font size and where your line breaks fall, which is exactly why
@@ -51,6 +51,16 @@ ASKS = [
     (re.compile(r"(?i)\blink in (?:my )?bio\b"), "link in bio"),
     (re.compile(r"(?i)\b(?:swipe|tap) (?:through|left|right|for|to)\b"), "swipe or tap"),
     (re.compile(r"(?i)\btell me\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
+]
+
+# Asks that buy engagement: not monetisable, and gating is spam (docs/policies/).
+BAIT = [
+    (re.compile(r"(?i:\bcomment)\s+(?:(?i:the word)\s+)?[\"“']?[A-Z0-9]{2,}\b"), "comment a keyword"),
+    (re.compile(r"(?i)\bcomment\s+(?:below\b|yes\b|[\"“])"), "comment for its own sake"),
+    (re.compile(r"(?i)\bcomment\b[^.\n]{0,60}\bI(?:['’]?ll| will) (?:send|dm|message)\b"), "gated behind a comment"),
+    (re.compile(r"(?i)\b(?:like|follow|share|comment) (?:(?:this|us|me) )?to (?:get|unlock|receive|win)\b"), "gated behind engagement"),
+    (re.compile(r"(?i)\b(?:like|share) (?:this )?if\b"), "like or share if"),
+    (re.compile(r"(?i)\btag (?:a|your|someone)\b"), "tag someone"),
 ]
 
 FILLER_TAGS = {"#viral", "#fyp", "#explore", "#explorepage", "#foryou", "#foryoupage",
@@ -148,6 +158,11 @@ def analyse(text, cut=TRUNCATE, keywords=None):
     else:
         add("ONE ASK", "WARN", f"{len(asks)} asks ({', '.join(asks)}). "
                                "Two asks is the same as none")
+
+    bait = [name for pattern, name in BAIT if pattern.search(stripped)]
+    add("ENGAGEMENT BAIT", "FAIL" if bait else "PASS",
+        f"{', '.join(bait)}. Ask for a save, a send or a real opinion instead"
+        if bait else "none of the common forms found")
 
     density = len(emoji) * 100 / max(chars, 1)
     add("EMOJI", "WARN" if density > 4 else "PASS",

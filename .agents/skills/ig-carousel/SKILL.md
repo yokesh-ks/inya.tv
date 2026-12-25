@@ -98,8 +98,8 @@ point or the most surprising line there, never "let's dive in".
   - Saves: "Save this for the next time you [situation]."
   - Comments: a question people want to answer.
   - Link: "The link is in the bio" only if it is.
-  - Comment keyword ("Comment GUIDE and I'll send it") only if the user will answer every DM
-    by hand; nothing in this skill sends DMs.
+  - Never a comment-keyword or other engagement-bait ask ("Comment GUIDE and I'll send it"):
+    it cannot be monetised and can count as spam (`docs/policies/`).
 - Caption: the main search phrase in the first words (Instagram captions are indexed by Google),
   one or two lines of context, the ask again, and at most 5 specific hashtags.
 - Alt text for every slide: one sentence that says what the slide shows and says.

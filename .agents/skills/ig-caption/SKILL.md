@@ -46,7 +46,7 @@ Line 1      125 characters of visible space. Job A: the ask, plainly.
             character.
 Body        short paragraphs, one line of white space between each. Two to six
             of them. This is where the search terms live.
-The ask     one. Comment a keyword, save it, or DM. One.
+The ask     one. Save it, send it, DM, or a real question. One.
 Hashtags    up to five, on their own line at the bottom, or none.
 ```
 
@@ -86,9 +86,12 @@ python3 scripts/caption.py draft.txt --keywords "client proposals,agency pricing
 - **No link in the caption.** Captions are not clickable. A URL in the body is
   dead text that says "I do not use this platform". Bio or DM.
 - **One ask.** Two asks is the same as none. `scripts/caption.py` counts them.
-- **The keyword ask needs a keyword people can type.** One word, no spaces, no
-  emoji, and say it out loud in the video too. `Comment CONTRACT` works.
-  `Comment "the contract guide"` does not.
+- **No engagement bait.** No "comment GUIDE and I'll send it", "comment below",
+  "tag a friend" or "like if", and nothing promised only in return for a like,
+  follow, share or comment, in the caption or in the video. Instagram will not
+  monetise engagement bait, and Meta's spam rules ban gating content behind
+  engagement (`docs/policies/`). A real question that invites an opinion is
+  fine. `scripts/caption.py` fails the common forms.
 - **Write the first comment separately** if there is a link. Say so in the
   receipt.
 - **Emoji as punctuation, not decoration.** The linter flags anything over
@@ -110,7 +113,7 @@ python3 scripts/caption.py draft.txt --keywords "client proposals,agency pricing
 CAPTION READY
 job:        A - the reel carries the hook
 visible:    118 of 125 characters used before the cut
-ask:        one, comment CONTRACT
+ask:        one, save this
 hashtags:   3
 search:     "client proposals" in line 3, "agency pricing" in line 5
 linter:     READY
