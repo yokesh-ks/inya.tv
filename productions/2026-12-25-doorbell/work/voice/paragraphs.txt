@@ -1,0 +1,10 @@
+Your camera sends every frame to the cloud.
+It works, until the internet drops. Now it's blind.
+And all day, your front door is streaming somewhere else.
+So put a small chip inside the doorbell.
+The sensor sees. A tiny model on the chip asks, is that a person?
+A leaf? Ignore it. A visitor? Ring.
+The doorbell keeps working, even when the internet is down.
+Is the small model always right? Big mistake. It can be fooled.
+So only the hard cases go to the cloud.
+Sensor, chip, small model, and cloud only when needed. That is edge computing.
