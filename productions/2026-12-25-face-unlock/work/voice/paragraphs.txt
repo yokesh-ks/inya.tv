@@ -1,0 +1,10 @@
+If you have a password, you already have a login.
+But a fake page can copy it in one second.
+A passkey works differently. Your phone makes two matching keys.
+The public key goes to the website. Steal it, and you still can't log in.
+The private key stays locked in your phone.
+To log in, the site sends a puzzle, and only the private key can answer.
+Your face just unlocks that key. The picture is not sent to the website.
+And a fake website? Your phone sees the wrong address, and offers nothing.
+Is your phone the only copy? Big mistake. Set up a backup before you lose it.
+Two keys, one puzzle, your face. That is a passkey.
