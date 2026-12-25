@@ -6,6 +6,6 @@ Least privilege isn't paranoia, it's the actual fix: a sandboxed folder instead 
 
 Start every new agent there. Earn access slowly instead of granting it all on day one.
 
-Comment SETUP and I'll walk you through how to scope one down.
+Save this for the next time you set up an AI agent.
 
 #AIagents #AIsecurity #leastprivilege #promptinjection #cybersecurity
