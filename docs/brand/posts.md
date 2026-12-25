@@ -37,7 +37,7 @@ Every video and video idea, one row each. Add new ones here.
 | 25 | How a Robot Learns to Pick Up a Box | Created | | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
 | 26 | Your App Just Got a Million Users | Created | | 11/12 | Scale build-up | One server, one database, ten friends. | It goes viral and everything falls over at once |
 | 27 | Why One Viral Link Kills a Website | Created | | 11/12 | Scale build-up | Your blog lives on one small computer. | A famous account shares it and it melts |
-| 28 | How One Chatbot Talks to Millions at Once | Not Started | | 10/12 | Scale build-up | One chip answers one person. | The line grows faster than the answers |
+| 28 | How One Chatbot Talks to Millions at Once | Created | | 10/12 | Scale build-up | One chip answers one person. | The line grows faster than the answers |
 | 29 | Why Your Database Says Too Many Connections | Not Started | | 9/12 | Scale build-up | Every visitor gets their own line to the database. | The launch-day crowd uses up every line |
 | 30 | What's Really Under Serverless | Not Started | | 9/12 | Layer build-up | You upload one function and there's no server. | There is one, and it takes a moment to wake up |
 | 31 | How Sand Becomes an AI Chip | Not Started | | 10/12 | Layer build-up | You start with a bucket of sand. | One speck of dust ruins the chip |

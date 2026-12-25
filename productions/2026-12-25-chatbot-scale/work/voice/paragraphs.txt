@@ -1,0 +1,11 @@
+One chip answers one person.
+Easy. Now a million people ask at once.
+The line grows faster than the answers.
+Buy a million chips? Far too expensive.
+So batch them. One chip works on many questions together.
+Same beginning as before? Cache it, and skip the repeat work.
+Now a router sends each question to the least busy machine.
+Easy questions can even go to a smaller model.
+Is that fast enough? Big mistake. People hate staring at a blank box.
+So stream it. Send the words as they are written.
+Batch, cache, route, and stream. That is one chatbot talking to millions.
