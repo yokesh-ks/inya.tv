@@ -1,0 +1,7 @@
+In January 2038, some old clocks jump back to 1901.
+
+Find where time is stored, widen it, and test with a future date.
+
+#programming #developers #computerscience #technology
+
+Pinned comment: Where does your code store time?

@@ -53,7 +53,7 @@ Every video and video idea, one row each. Add new ones here.
 | 41 | Why AI Pictures Now Carry a Hidden Mark | Created | | 11/12 | Compliance build-up | An AI makes a photo and you post it. | Nobody can tell it never happened |
 | 42 | Can AI Train on Your Photos? | Created | | 10/12 | Compliance build-up | You post a picture, so it's public. | Public is not the same as free to take |
 | 43 | Hackers Are Saving Your Messages for Later | Created | | 12/12 | Deadline build-up | Your message is locked, so it's safe. | Someone copies it today and waits for a better key |
-| 44 | The Day Old Computers Run Out of Time | Not Started | | 11/12 | Deadline build-up | A computer counts seconds in a small box. | In January 2038 the box overflows and time jumps to 1901 |
+| 44 | The Day Old Computers Run Out of Time | Created | | 11/12 | Deadline build-up | A computer counts seconds in a small box. | In January 2038 the box overflows and time jumps to 1901 |
 | 45 | Why Banks Still Run Sixty-Year-Old Code | Not Started | | 11/12 | Dual-track build-up | Old code is ugly, so rewrite it. | Switch over in one night and money goes missing |
 | 46 | How to Swap a Database While It's Running | Not Started | | 9/12 | Dual-track build-up | Turn it off, copy it, turn it on. | Orders placed during the copy vanish |
 | 47 | Why Free Software Keeps Changing Its Rules | Not Started | | 10/12 | Version-skip build-up | The code is free, so it will stay free. | The next version is no longer yours to read |

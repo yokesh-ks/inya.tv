@@ -1,0 +1,10 @@
+Many computers count time as seconds since 1970.
+Some keep that count in a small box.
+In January 2038, the box is full.
+It flips over, and the date jumps back to 1901.
+Think it's far away? Big mistake. A long loan already reaches past it.
+So find every place that stores time.
+Give it a much bigger box.
+Test with a future date before the real one.
+Old devices that can't update must be replaced.
+Fix it early, while it's still boring.
