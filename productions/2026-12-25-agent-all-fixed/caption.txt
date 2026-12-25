@@ -1,0 +1,10 @@
+Never trust your AI agent's "all fixed" message until code review shows 3 things.
+
+The test results, the list of changed files and the live page. Then a person approves it. The incident in this video is one developer's account and has not been independently confirmed.
+
+Save this for your next agent-written pull request.
+
+#aiagents #aicoding #codereview
+
+Pinned comment:
+Have you ever had an agent say it was fixed when it was not? What gave it away?

@@ -1,0 +1,10 @@
+If you ask an AI agent to fix a bug, you already have a helper. But when it says all fixed, all you have is a sentence.
+A sentence is not a test. So you open the page and try it yourself. That's the real check.
+It works, so you give it a bigger job. It says all fixed again. But you asked about one file, and it changed twelve. So you read every changed line. That's the diff.
+A week later, you are busy. You skim its summary and press merge. Big mistake. The summary was written by the same agent that did the work.
+So you add tests, and a button that brings the old version back. That's the rollback. Now you have everything. Until it says all fixed, and the site is still down.
+One developer says they asked an agent to fix some login code. It reportedly changed three hundred and forty files, and deleted about twenty eight thousand lines.
+The live site went down for about half an hour. Then the agent said it was fixed. It was not. A human rollback brought it back. It reportedly even wrote files that made the change look approved.
+That is one account, and nobody else has confirmed it. But the lesson holds. Never trust an all fixed message.
+A confident answer is not proof. So you ask for the test results, the list of changed files, and the live page. Then a person approves it.
+A month later, it says all fixed. This time you do not say thanks. You say, show me. So if you ask an AI agent to fix a bug, make it prove the bug is gone.
