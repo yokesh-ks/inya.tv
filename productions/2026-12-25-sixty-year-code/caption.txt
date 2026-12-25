@@ -1,0 +1,7 @@
+Some banks still run decades-old code. Rewriting it overnight is the risky part.
+
+Wrap it, run both, compare, and move one slice at a time.
+
+#programming #softwareengineering #technology #developers
+
+Pinned comment: What is the oldest code you have worked on?

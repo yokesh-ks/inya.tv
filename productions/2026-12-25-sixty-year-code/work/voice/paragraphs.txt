@@ -1,0 +1,11 @@
+Some banks still run code written decades ago.
+So just rewrite it, right?
+Switch over in one night? Big mistake. One rule gets missed, and money goes wrong.
+So keep the old system running.
+Wrap it, so new apps can talk to it.
+Copy each request to the new code too.
+Compare the two answers, again and again.
+When one small part matches, move it across.
+Keep a switch to go back.
+Then take the next part.
+Old code leaves slowly, one proven piece at a time.
