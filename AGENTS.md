@@ -48,6 +48,10 @@ from upstream. Some are adapted from the original — each one below says exactl
 always in the same direction: strip the posting step, strip any paid/third-party API, redirect
 state files into the repo:
 
+- **find-skills** (`.agents/skills/find-skills/SKILL.md`) — searches the open
+  skills ecosystem (skills.sh) and installs a skill with the `npx skills` CLI,
+  only after the user confirms. Vendored from `vercel-labs/skills` (MIT), used
+  unmodified.
 - **last30days** (`.agents/skills/last30days/SKILL.md`) — researches a topic
   over the last 30 days across many source types (Reddit, X, job boards,
   patents, podcasts, news, etc.) and writes a briefing; forked from
