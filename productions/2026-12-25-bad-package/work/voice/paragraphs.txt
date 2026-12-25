@@ -1,0 +1,13 @@
+If you need a feature, you install a package.
+It installs without errors, so it must be fine.
+But a package can carry a script that runs while it installs, before you read a single line.
+It can grab the secrets on your computer.
+If you publish packages, it can even copy itself into yours.
+Then everyone who installs yours gets it too. That's a worm.
+The scary part: real, popular packages get hijacked.
+So turn off install scripts by default.
+Is that enough? Big mistake. Some bad code waits until your app imports it.
+So lock your versions, and wait a few days before taking a new one.
+Keep secrets out of places a script can read.
+And give publishing keys only the access they need.
+Installed is not the same as safe.

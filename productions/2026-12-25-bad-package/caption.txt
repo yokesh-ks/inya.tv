@@ -1,0 +1,7 @@
+"It installed fine" does not mean it is safe.
+
+Some malicious npm packages run code while they install, and others wait until your app imports them. Turn install scripts off by default, lock versions, wait before upgrading, and limit your publishing keys.
+
+#npm #javascript #security #supplychain
+
+Pinned comment: Do you know which of your packages run install scripts?

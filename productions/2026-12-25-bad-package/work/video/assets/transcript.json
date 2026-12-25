@@ -1,0 +1,806 @@
+[
+  {
+    "text": "If",
+    "start": 0.1,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "you",
+    "start": 0.14,
+    "end": 0.23,
+    "id": "w1"
+  },
+  {
+    "text": "need",
+    "start": 0.3,
+    "end": 0.47,
+    "id": "w2"
+  },
+  {
+    "text": "a",
+    "start": 0.47,
+    "end": 0.52,
+    "id": "w3"
+  },
+  {
+    "text": "feature,",
+    "start": 0.52,
+    "end": 0.99,
+    "id": "w4"
+  },
+  {
+    "text": "you",
+    "start": 0.99,
+    "end": 1.03,
+    "id": "w5"
+  },
+  {
+    "text": "install",
+    "start": 1.16,
+    "end": 1.52,
+    "id": "w6"
+  },
+  {
+    "text": "a",
+    "start": 1.52,
+    "end": 1.57,
+    "id": "w7"
+  },
+  {
+    "text": "package.",
+    "start": 1.57,
+    "end": 2.16,
+    "id": "w8"
+  },
+  {
+    "text": "It",
+    "start": 2.16,
+    "end": 2.36,
+    "id": "w9"
+  },
+  {
+    "text": "installs",
+    "start": 2.36,
+    "end": 2.59,
+    "id": "w10"
+  },
+  {
+    "text": "without",
+    "start": 2.66,
+    "end": 3.01,
+    "id": "w11"
+  },
+  {
+    "text": "errors,",
+    "start": 3.01,
+    "end": 3.43,
+    "id": "w12"
+  },
+  {
+    "text": "so",
+    "start": 3.43,
+    "end": 3.5,
+    "id": "w13"
+  },
+  {
+    "text": "it",
+    "start": 3.61,
+    "end": 3.68,
+    "id": "w14"
+  },
+  {
+    "text": "must",
+    "start": 3.68,
+    "end": 3.93,
+    "id": "w15"
+  },
+  {
+    "text": "be",
+    "start": 3.93,
+    "end": 4.04,
+    "id": "w16"
+  },
+  {
+    "text": "fine.",
+    "start": 4.11,
+    "end": 4.58,
+    "id": "w17"
+  },
+  {
+    "text": "But",
+    "start": 4.86,
+    "end": 4.88,
+    "id": "w18"
+  },
+  {
+    "text": "a",
+    "start": 4.88,
+    "end": 4.93,
+    "id": "w19"
+  },
+  {
+    "text": "package",
+    "start": 4.93,
+    "end": 5.29,
+    "id": "w20"
+  },
+  {
+    "text": "can",
+    "start": 5.37,
+    "end": 5.45,
+    "id": "w21"
+  },
+  {
+    "text": "carry",
+    "start": 5.5,
+    "end": 5.74,
+    "id": "w22"
+  },
+  {
+    "text": "a",
+    "start": 5.74,
+    "end": 5.75,
+    "id": "w23"
+  },
+  {
+    "text": "script",
+    "start": 5.88,
+    "end": 6.11,
+    "id": "w24"
+  },
+  {
+    "text": "that",
+    "start": 6.11,
+    "end": 6.32,
+    "id": "w25"
+  },
+  {
+    "text": "runs",
+    "start": 6.32,
+    "end": 6.53,
+    "id": "w26"
+  },
+  {
+    "text": "while",
+    "start": 6.53,
+    "end": 6.76,
+    "id": "w27"
+  },
+  {
+    "text": "it",
+    "start": 6.79,
+    "end": 6.88,
+    "id": "w28"
+  },
+  {
+    "text": "installs,",
+    "start": 7.08,
+    "end": 7.52,
+    "id": "w29"
+  },
+  {
+    "text": "before",
+    "start": 7.52,
+    "end": 7.77,
+    "id": "w30"
+  },
+  {
+    "text": "you",
+    "start": 7.77,
+    "end": 7.89,
+    "id": "w31"
+  },
+  {
+    "text": "read",
+    "start": 7.89,
+    "end": 8.08,
+    "id": "w32"
+  },
+  {
+    "text": "a",
+    "start": 8.08,
+    "end": 8.12,
+    "id": "w33"
+  },
+  {
+    "text": "single",
+    "start": 8.12,
+    "end": 8.4,
+    "id": "w34"
+  },
+  {
+    "text": "line.",
+    "start": 8.4,
+    "end": 8.88,
+    "id": "w35"
+  },
+  {
+    "text": "It",
+    "start": 8.88,
+    "end": 9.02,
+    "id": "w36"
+  },
+  {
+    "text": "can",
+    "start": 9.02,
+    "end": 9.11,
+    "id": "w37"
+  },
+  {
+    "text": "grab",
+    "start": 9.18,
+    "end": 9.35,
+    "id": "w38"
+  },
+  {
+    "text": "the",
+    "start": 9.35,
+    "end": 9.45,
+    "id": "w39"
+  },
+  {
+    "text": "secrets",
+    "start": 9.53,
+    "end": 9.88,
+    "id": "w40"
+  },
+  {
+    "text": "on",
+    "start": 9.88,
+    "end": 9.91,
+    "id": "w41"
+  },
+  {
+    "text": "your",
+    "start": 10.04,
+    "end": 10.19,
+    "id": "w42"
+  },
+  {
+    "text": "computer.",
+    "start": 10.19,
+    "end": 10.8,
+    "id": "w43"
+  },
+  {
+    "text": "If",
+    "start": 10.8,
+    "end": 10.9,
+    "id": "w44"
+  },
+  {
+    "text": "you",
+    "start": 10.9,
+    "end": 11.04,
+    "id": "w45"
+  },
+  {
+    "text": "publish",
+    "start": 11.24,
+    "end": 11.47,
+    "id": "w46"
+  },
+  {
+    "text": "packages,",
+    "start": 11.55,
+    "end": 12.08,
+    "id": "w47"
+  },
+  {
+    "text": "it",
+    "start": 12.08,
+    "end": 12.18,
+    "id": "w48"
+  },
+  {
+    "text": "can",
+    "start": 12.18,
+    "end": 12.33,
+    "id": "w49"
+  },
+  {
+    "text": "even",
+    "start": 12.33,
+    "end": 12.56,
+    "id": "w50"
+  },
+  {
+    "text": "copy",
+    "start": 12.56,
+    "end": 12.92,
+    "id": "w51"
+  },
+  {
+    "text": "itself",
+    "start": 13.11,
+    "end": 13.35,
+    "id": "w52"
+  },
+  {
+    "text": "into",
+    "start": 13.35,
+    "end": 13.53,
+    "id": "w53"
+  },
+  {
+    "text": "yours.",
+    "start": 13.61,
+    "end": 13.99,
+    "id": "w54"
+  },
+  {
+    "text": "Then,",
+    "start": 14.12,
+    "end": 14.51,
+    "id": "w55"
+  },
+  {
+    "text": "everyone",
+    "start": 14.51,
+    "end": 14.99,
+    "id": "w56"
+  },
+  {
+    "text": "who",
+    "start": 15.03,
+    "end": 15.12,
+    "id": "w57"
+  },
+  {
+    "text": "installs",
+    "start": 15.32,
+    "end": 15.74,
+    "id": "w58"
+  },
+  {
+    "text": "yours",
+    "start": 15.74,
+    "end": 16.01,
+    "id": "w59"
+  },
+  {
+    "text": "gets",
+    "start": 16.09,
+    "end": 16.32,
+    "id": "w60"
+  },
+  {
+    "text": "it",
+    "start": 16.32,
+    "end": 16.45,
+    "id": "w61"
+  },
+  {
+    "text": "too.",
+    "start": 16.45,
+    "end": 16.88,
+    "id": "w62"
+  },
+  {
+    "text": "That's",
+    "start": 16.88,
+    "end": 17.21,
+    "id": "w63"
+  },
+  {
+    "text": "a",
+    "start": 17.21,
+    "end": 17.28,
+    "id": "w64"
+  },
+  {
+    "text": "worm.",
+    "start": 17.28,
+    "end": 17.92,
+    "id": "w65"
+  },
+  {
+    "text": "The",
+    "start": 18.06,
+    "end": 18.12,
+    "id": "w66"
+  },
+  {
+    "text": "scary",
+    "start": 18.12,
+    "end": 18.45,
+    "id": "w67"
+  },
+  {
+    "text": "part?",
+    "start": 18.45,
+    "end": 18.91,
+    "id": "w68"
+  },
+  {
+    "text": "Real,",
+    "start": 18.91,
+    "end": 19.29,
+    "id": "w69"
+  },
+  {
+    "text": "popular",
+    "start": 19.29,
+    "end": 19.73,
+    "id": "w70"
+  },
+  {
+    "text": "packages",
+    "start": 19.8,
+    "end": 20.3,
+    "id": "w71"
+  },
+  {
+    "text": "get",
+    "start": 20.3,
+    "end": 20.5,
+    "id": "w72"
+  },
+  {
+    "text": "hijacked.",
+    "start": 20.5,
+    "end": 21.28,
+    "id": "w73"
+  },
+  {
+    "text": "So",
+    "start": 21.28,
+    "end": 21.39,
+    "id": "w74"
+  },
+  {
+    "text": "turn",
+    "start": 21.39,
+    "end": 21.6,
+    "id": "w75"
+  },
+  {
+    "text": "off",
+    "start": 21.62,
+    "end": 21.78,
+    "id": "w76"
+  },
+  {
+    "text": "install",
+    "start": 21.83,
+    "end": 22.2,
+    "id": "w77"
+  },
+  {
+    "text": "scripts",
+    "start": 22.2,
+    "end": 22.49,
+    "id": "w78"
+  },
+  {
+    "text": "by",
+    "start": 22.49,
+    "end": 22.75,
+    "id": "w79"
+  },
+  {
+    "text": "default.",
+    "start": 22.75,
+    "end": 23.29,
+    "id": "w80"
+  },
+  {
+    "text": "Is",
+    "start": 23.5,
+    "end": 23.52,
+    "id": "w81"
+  },
+  {
+    "text": "that",
+    "start": 23.52,
+    "end": 23.84,
+    "id": "w82"
+  },
+  {
+    "text": "enough?",
+    "start": 23.84,
+    "end": 24.56,
+    "id": "w83"
+  },
+  {
+    "text": "Big",
+    "start": 24.56,
+    "end": 24.76,
+    "id": "w84"
+  },
+  {
+    "text": "mistake.",
+    "start": 24.8,
+    "end": 25.52,
+    "id": "w85"
+  },
+  {
+    "text": "Some",
+    "start": 25.72,
+    "end": 25.78,
+    "id": "w86"
+  },
+  {
+    "text": "bad",
+    "start": 25.78,
+    "end": 25.95,
+    "id": "w87"
+  },
+  {
+    "text": "code",
+    "start": 26.03,
+    "end": 26.23,
+    "id": "w88"
+  },
+  {
+    "text": "waits",
+    "start": 26.23,
+    "end": 26.56,
+    "id": "w89"
+  },
+  {
+    "text": "until",
+    "start": 26.56,
+    "end": 26.85,
+    "id": "w90"
+  },
+  {
+    "text": "your",
+    "start": 26.85,
+    "end": 27.09,
+    "id": "w91"
+  },
+  {
+    "text": "app",
+    "start": 27.09,
+    "end": 27.22,
+    "id": "w92"
+  },
+  {
+    "text": "imports",
+    "start": 27.27,
+    "end": 27.68,
+    "id": "w93"
+  },
+  {
+    "text": "it.",
+    "start": 27.68,
+    "end": 27.94,
+    "id": "w94"
+  },
+  {
+    "text": "So",
+    "start": 27.94,
+    "end": 28.15,
+    "id": "w95"
+  },
+  {
+    "text": "lock",
+    "start": 28.15,
+    "end": 28.34,
+    "id": "w96"
+  },
+  {
+    "text": "your",
+    "start": 28.34,
+    "end": 28.57,
+    "id": "w97"
+  },
+  {
+    "text": "versions,",
+    "start": 28.57,
+    "end": 29.15,
+    "id": "w98"
+  },
+  {
+    "text": "and",
+    "start": 29.16,
+    "end": 29.32,
+    "id": "w99"
+  },
+  {
+    "text": "wait",
+    "start": 29.32,
+    "end": 29.55,
+    "id": "w100"
+  },
+  {
+    "text": "a",
+    "start": 29.55,
+    "end": 29.6,
+    "id": "w101"
+  },
+  {
+    "text": "few",
+    "start": 29.6,
+    "end": 29.77,
+    "id": "w102"
+  },
+  {
+    "text": "days",
+    "start": 29.77,
+    "end": 29.98,
+    "id": "w103"
+  },
+  {
+    "text": "before",
+    "start": 30,
+    "end": 30.15,
+    "id": "w104"
+  },
+  {
+    "text": "taking",
+    "start": 30.36,
+    "end": 30.7,
+    "id": "w105"
+  },
+  {
+    "text": "a",
+    "start": 30.7,
+    "end": 30.75,
+    "id": "w106"
+  },
+  {
+    "text": "new",
+    "start": 30.75,
+    "end": 30.92,
+    "id": "w107"
+  },
+  {
+    "text": "one.",
+    "start": 30.92,
+    "end": 31.36,
+    "id": "w108"
+  },
+  {
+    "text": "Keep",
+    "start": 31.5,
+    "end": 31.59,
+    "id": "w109"
+  },
+  {
+    "text": "secrets",
+    "start": 31.66,
+    "end": 32.03,
+    "id": "w110"
+  },
+  {
+    "text": "out",
+    "start": 32.03,
+    "end": 32.21,
+    "id": "w111"
+  },
+  {
+    "text": "of",
+    "start": 32.21,
+    "end": 32.33,
+    "id": "w112"
+  },
+  {
+    "text": "places",
+    "start": 32.33,
+    "end": 32.69,
+    "id": "w113"
+  },
+  {
+    "text": "a",
+    "start": 32.69,
+    "end": 32.75,
+    "id": "w114"
+  },
+  {
+    "text": "script",
+    "start": 32.75,
+    "end": 33.11,
+    "id": "w115"
+  },
+  {
+    "text": "can",
+    "start": 33.11,
+    "end": 33.29,
+    "id": "w116"
+  },
+  {
+    "text": "read.",
+    "start": 33.29,
+    "end": 33.76,
+    "id": "w117"
+  },
+  {
+    "text": "And",
+    "start": 33.76,
+    "end": 33.95,
+    "id": "w118"
+  },
+  {
+    "text": "give",
+    "start": 34.03,
+    "end": 34.17,
+    "id": "w119"
+  },
+  {
+    "text": "publishing",
+    "start": 34.21,
+    "end": 34.64,
+    "id": "w120"
+  },
+  {
+    "text": "keys",
+    "start": 34.64,
+    "end": 35.04,
+    "id": "w121"
+  },
+  {
+    "text": "only",
+    "start": 35.04,
+    "end": 35.28,
+    "id": "w122"
+  },
+  {
+    "text": "the",
+    "start": 35.28,
+    "end": 35.4,
+    "id": "w123"
+  },
+  {
+    "text": "access",
+    "start": 35.46,
+    "end": 35.83,
+    "id": "w124"
+  },
+  {
+    "text": "they",
+    "start": 35.84,
+    "end": 35.94,
+    "id": "w125"
+  },
+  {
+    "text": "need.",
+    "start": 36.19,
+    "end": 36.54,
+    "id": "w126"
+  },
+  {
+    "text": "Installed",
+    "start": 36.7,
+    "end": 37.13,
+    "id": "w127"
+  },
+  {
+    "text": "is",
+    "start": 37.21,
+    "end": 37.27,
+    "id": "w128"
+  },
+  {
+    "text": "not",
+    "start": 37.27,
+    "end": 37.46,
+    "id": "w129"
+  },
+  {
+    "text": "the",
+    "start": 37.46,
+    "end": 37.59,
+    "id": "w130"
+  },
+  {
+    "text": "same",
+    "start": 37.72,
+    "end": 37.91,
+    "id": "w131"
+  },
+  {
+    "text": "as",
+    "start": 37.91,
+    "end": 38.04,
+    "id": "w132"
+  },
+  {
+    "text": "safe.",
+    "start": 38.04,
+    "end": 38.32,
+    "id": "w133"
+  }
+]
