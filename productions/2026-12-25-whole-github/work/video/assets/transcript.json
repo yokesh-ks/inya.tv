@@ -1,0 +1,512 @@
+[
+  {
+    "text": "You",
+    "start": 0.19,
+    "end": 0.27,
+    "id": "w0"
+  },
+  {
+    "text": "give",
+    "start": 0.27,
+    "end": 0.45,
+    "id": "w1"
+  },
+  {
+    "text": "your",
+    "start": 0.45,
+    "end": 0.71,
+    "id": "w2"
+  },
+  {
+    "text": "AI",
+    "start": 0.71,
+    "end": 0.84,
+    "id": "w3"
+  },
+  {
+    "text": "assistant",
+    "start": 0.84,
+    "end": 1.42,
+    "id": "w4"
+  },
+  {
+    "text": "one",
+    "start": 1.42,
+    "end": 1.61,
+    "id": "w5"
+  },
+  {
+    "text": "token",
+    "start": 1.61,
+    "end": 1.91,
+    "id": "w6"
+  },
+  {
+    "text": "for",
+    "start": 1.98,
+    "end": 2.09,
+    "id": "w7"
+  },
+  {
+    "text": "everything.",
+    "start": 2.16,
+    "end": 2.8,
+    "id": "w8"
+  },
+  {
+    "text": "It",
+    "start": 2.82,
+    "end": 2.91,
+    "id": "w9"
+  },
+  {
+    "text": "reads",
+    "start": 3.07,
+    "end": 3.3,
+    "id": "w10"
+  },
+  {
+    "text": "a",
+    "start": 3.3,
+    "end": 3.37,
+    "id": "w11"
+  },
+  {
+    "text": "public",
+    "start": 3.37,
+    "end": 3.8,
+    "id": "w12"
+  },
+  {
+    "text": "issue",
+    "start": 3.8,
+    "end": 4.08,
+    "id": "w13"
+  },
+  {
+    "text": "with",
+    "start": 4.18,
+    "end": 4.44,
+    "id": "w14"
+  },
+  {
+    "text": "hidden",
+    "start": 4.44,
+    "end": 4.87,
+    "id": "w15"
+  },
+  {
+    "text": "orders",
+    "start": 4.87,
+    "end": 5.29,
+    "id": "w16"
+  },
+  {
+    "text": "inside.",
+    "start": 5.29,
+    "end": 5.76,
+    "id": "w17"
+  },
+  {
+    "text": "Now",
+    "start": 5.76,
+    "end": 6.03,
+    "id": "w18"
+  },
+  {
+    "text": "it",
+    "start": 6.03,
+    "end": 6.08,
+    "id": "w19"
+  },
+  {
+    "text": "can",
+    "start": 6.08,
+    "end": 6.27,
+    "id": "w20"
+  },
+  {
+    "text": "open",
+    "start": 6.27,
+    "end": 6.48,
+    "id": "w21"
+  },
+  {
+    "text": "your",
+    "start": 6.54,
+    "end": 6.79,
+    "id": "w22"
+  },
+  {
+    "text": "private",
+    "start": 6.79,
+    "end": 7.24,
+    "id": "w23"
+  },
+  {
+    "text": "code",
+    "start": 7.24,
+    "end": 7.5,
+    "id": "w24"
+  },
+  {
+    "text": "and",
+    "start": 7.52,
+    "end": 7.66,
+    "id": "w25"
+  },
+  {
+    "text": "share",
+    "start": 7.74,
+    "end": 7.95,
+    "id": "w26"
+  },
+  {
+    "text": "it.",
+    "start": 7.95,
+    "end": 8.16,
+    "id": "w27"
+  },
+  {
+    "text": "Trusting",
+    "start": 8.49,
+    "end": 8.64,
+    "id": "w28"
+  },
+  {
+    "text": "it",
+    "start": 8.64,
+    "end": 8.74,
+    "id": "w29"
+  },
+  {
+    "text": "to",
+    "start": 8.74,
+    "end": 8.84,
+    "id": "w30"
+  },
+  {
+    "text": "spot",
+    "start": 8.84,
+    "end": 9.04,
+    "id": "w31"
+  },
+  {
+    "text": "the",
+    "start": 9.04,
+    "end": 9.15,
+    "id": "w32"
+  },
+  {
+    "text": "trick?",
+    "start": 9.19,
+    "end": 9.53,
+    "id": "w33"
+  },
+  {
+    "text": "Big",
+    "start": 9.62,
+    "end": 9.8,
+    "id": "w34"
+  },
+  {
+    "text": "mistake.",
+    "start": 9.8,
+    "end": 10.48,
+    "id": "w35"
+  },
+  {
+    "text": "It",
+    "start": 10.5,
+    "end": 10.59,
+    "id": "w36"
+  },
+  {
+    "text": "often",
+    "start": 10.75,
+    "end": 10.99,
+    "id": "w37"
+  },
+  {
+    "text": "can't.",
+    "start": 10.99,
+    "end": 11.6,
+    "id": "w38"
+  },
+  {
+    "text": "So",
+    "start": 11.62,
+    "end": 11.71,
+    "id": "w39"
+  },
+  {
+    "text": "shrink",
+    "start": 11.87,
+    "end": 12.13,
+    "id": "w40"
+  },
+  {
+    "text": "the",
+    "start": 12.13,
+    "end": 12.32,
+    "id": "w41"
+  },
+  {
+    "text": "token",
+    "start": 12.33,
+    "end": 12.66,
+    "id": "w42"
+  },
+  {
+    "text": "instead.",
+    "start": 12.66,
+    "end": 13.34,
+    "id": "w43"
+  },
+  {
+    "text": "Give",
+    "start": 13.34,
+    "end": 13.63,
+    "id": "w44"
+  },
+  {
+    "text": "it",
+    "start": 13.63,
+    "end": 13.69,
+    "id": "w45"
+  },
+  {
+    "text": "one",
+    "start": 13.69,
+    "end": 13.86,
+    "id": "w46"
+  },
+  {
+    "text": "repository,",
+    "start": 13.86,
+    "end": 14.49,
+    "id": "w47"
+  },
+  {
+    "text": "not",
+    "start": 14.55,
+    "end": 14.65,
+    "id": "w48"
+  },
+  {
+    "text": "all",
+    "start": 14.74,
+    "end": 14.89,
+    "id": "w49"
+  },
+  {
+    "text": "of",
+    "start": 14.9,
+    "end": 15.01,
+    "id": "w50"
+  },
+  {
+    "text": "them.",
+    "start": 15.01,
+    "end": 15.44,
+    "id": "w51"
+  },
+  {
+    "text": "Let",
+    "start": 15.44,
+    "end": 15.71,
+    "id": "w52"
+  },
+  {
+    "text": "it",
+    "start": 15.71,
+    "end": 15.81,
+    "id": "w53"
+  },
+  {
+    "text": "read",
+    "start": 15.81,
+    "end": 16.11,
+    "id": "w54"
+  },
+  {
+    "text": "only.",
+    "start": 16.11,
+    "end": 16.57,
+    "id": "w55"
+  },
+  {
+    "text": "Make",
+    "start": 16.91,
+    "end": 17.01,
+    "id": "w56"
+  },
+  {
+    "text": "it",
+    "start": 17.01,
+    "end": 17.19,
+    "id": "w57"
+  },
+  {
+    "text": "expire.",
+    "start": 17.19,
+    "end": 17.76,
+    "id": "w58"
+  },
+  {
+    "text": "And",
+    "start": 17.76,
+    "end": 18.03,
+    "id": "w59"
+  },
+  {
+    "text": "ask",
+    "start": 18.03,
+    "end": 18.14,
+    "id": "w60"
+  },
+  {
+    "text": "you",
+    "start": 18.14,
+    "end": 18.33,
+    "id": "w61"
+  },
+  {
+    "text": "before",
+    "start": 18.33,
+    "end": 18.67,
+    "id": "w62"
+  },
+  {
+    "text": "it",
+    "start": 18.71,
+    "end": 18.83,
+    "id": "w63"
+  },
+  {
+    "text": "writes",
+    "start": 18.83,
+    "end": 19.21,
+    "id": "w64"
+  },
+  {
+    "text": "anything.",
+    "start": 19.21,
+    "end": 19.85,
+    "id": "w65"
+  },
+  {
+    "text": "Now",
+    "start": 19.85,
+    "end": 20.02,
+    "id": "w66"
+  },
+  {
+    "text": "a",
+    "start": 20.02,
+    "end": 20.19,
+    "id": "w67"
+  },
+  {
+    "text": "poisoned",
+    "start": 20.19,
+    "end": 20.74,
+    "id": "w68"
+  },
+  {
+    "text": "issue",
+    "start": 20.74,
+    "end": 21.05,
+    "id": "w69"
+  },
+  {
+    "text": "can",
+    "start": 21.12,
+    "end": 21.21,
+    "id": "w70"
+  },
+  {
+    "text": "reach",
+    "start": 21.3,
+    "end": 21.62,
+    "id": "w71"
+  },
+  {
+    "text": "very",
+    "start": 21.62,
+    "end": 21.82,
+    "id": "w72"
+  },
+  {
+    "text": "little.",
+    "start": 21.9,
+    "end": 22.56,
+    "id": "w73"
+  },
+  {
+    "text": "Small",
+    "start": 22.83,
+    "end": 22.89,
+    "id": "w74"
+  },
+  {
+    "text": "key,",
+    "start": 22.89,
+    "end": 23.22,
+    "id": "w75"
+  },
+  {
+    "text": "small",
+    "start": 23.22,
+    "end": 23.55,
+    "id": "w76"
+  },
+  {
+    "text": "damage.",
+    "start": 23.55,
+    "end": 24.16,
+    "id": "w77"
+  },
+  {
+    "text": "That",
+    "start": 24.16,
+    "end": 24.295,
+    "id": "w78"
+  },
+  {
+    "text": "is",
+    "start": 24.295,
+    "end": 24.43,
+    "id": "w79"
+  },
+  {
+    "text": "how",
+    "start": 24.43,
+    "end": 24.57,
+    "id": "w80"
+  },
+  {
+    "text": "you",
+    "start": 24.57,
+    "end": 24.71,
+    "id": "w81"
+  },
+  {
+    "text": "hand",
+    "start": 24.71,
+    "end": 24.88,
+    "id": "w82"
+  },
+  {
+    "text": "over",
+    "start": 24.94,
+    "end": 25.07,
+    "id": "w83"
+  },
+  {
+    "text": "GitHub.",
+    "start": 25.07,
+    "end": 25.45,
+    "id": "w84"
+  }
+]

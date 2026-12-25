@@ -1,0 +1,11 @@
+You give your AI assistant one token for everything.
+It reads a public issue with hidden orders inside.
+Now it can open your private code, and share it.
+Trusting it to spot the trick? Big mistake. It often can't.
+So shrink the token instead.
+Give it one repository, not all of them.
+Let it read only.
+Make it expire.
+And ask you before it writes anything.
+Now a poisoned issue can reach very little.
+Small key, small damage. That is how you hand over GitHub.

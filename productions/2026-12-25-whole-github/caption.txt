@@ -1,0 +1,7 @@
+One poisoned issue can make an assistant read your private code.
+
+One repository, read only, an expiry date, and approval before it writes.
+
+#ai #github #security #developers
+
+Pinned comment: What can your assistant's token reach today?
