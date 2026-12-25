@@ -1,0 +1,7 @@
+A model only writes text. Here is what turns it into a coding agent.
+
+Tools, a loop, memory, tests, and limits on what it may do.
+
+#ai #coding #programming #developers
+
+Pinned comment: Which part would you not skip?

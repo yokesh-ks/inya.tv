@@ -1,0 +1,10 @@
+A model can only write text. So how does an agent fix your code?
+Start with the model. It reads words and writes words.
+Give it tools. Read a file, edit a file, run a command.
+Now put it in a loop. It asks for a tool, sees the result, and decides the next step.
+It needs memory too. Notes about your project, so it doesn't start from zero.
+But here's the trap. It can say done while nothing works.
+So add a check. Run the tests, and feed the failures back.
+Is that all? Big mistake. A tool that runs commands can also delete things.
+So give it limits, and ask before anything risky.
+Model, tools, loop, memory, tests, and limits. That is your coding agent.

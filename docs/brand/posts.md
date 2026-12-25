@@ -31,7 +31,7 @@ Every video and video idea, one row each. Add new ones here.
 | 19 | Never Let Your App Retry Forever | Created | | 10/12 | Danger build-up | If a request fails, you try again. | A million retries keep the server down after the bug is gone |
 | 20 | Never Put a Secret Key in Your Website | Created | | 11/12 | Danger build-up | If your app calls an AI, you paste in the key. | A bot finds it and you wake up to the bill |
 | 21 | Never Let Your AI Read Email and Obey It | Created | | 12/12 | Danger build-up | If your AI reads your inbox, it can answer for you. | A stranger's email tells it to send your files, and it does |
-| 22 | What's Actually Inside an AI Coding Agent | Not Started | | 10/12 | Parts build-up | You have a model that can only write text. | Without a check it says done when nothing works |
+| 22 | What's Actually Inside an AI Coding Agent | Created | | 10/12 | Parts build-up | You have a model that can only write text. | Without a check it says done when nothing works |
 | 23 | How Your Face Replaces Your Password | Not Started | | 11/12 | Parts build-up | If you have a password, you already have a login. | A fake page copies it in one second |
 | 24 | How an AI Finds One Page in a Million | Not Started | | 10/12 | Parts build-up | You paste your whole library into the chat. | It doesn't fit, and you pay for every word |
 | 25 | How a Robot Learns to Pick Up a Box | Not Started | | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
