@@ -10,6 +10,16 @@ on a paid or third-party API. Every pipeline ends at a finished, reviewable pack
 `productions/<date>-<slug>/`; the user always posts it themselves, then feeds the results back
 by hand for the next cycle.
 
+## How to work
+
+- Work from the goal, its reasons and the completion criteria. Follow fixed steps only where the order matters.
+- Check finished work once against the completion criteria. Don't review every tool call or re-check what is already verified.
+- Don't write out your reasoning.
+- Use general tools such as the shell or SQL. Keep a narrow tool only if it enforces a boundary.
+- Delegate to a sub-agent only when it's worthwhile.
+- Plan around the real token and time limits. Don't stop while work is unfinished.
+- Words such as IMPORTANT, MUST or "be extra careful" don't call for extra checks.
+
 ## Skills
 
 - **build-up-shorts** (`.agents/skills/build-up-shorts/SKILL.md`, symlinked
