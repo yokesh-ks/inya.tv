@@ -1,0 +1,11 @@
+That picture looks real. A machine made it.
+So in Europe, AI makers must now mark what their tools create.
+A visible label is the simplest mark.
+But anyone can crop it off.
+So a hidden watermark sits inside the pixels.
+And a note in the file says how it was made.
+Screenshots can drop that note.
+Then a detector looks for the hidden mark.
+No mark means it's real? Big mistake. Not every tool adds one, and marks can be broken.
+So check who posted it, and where it came from.
+A mark is a clue, not a proof.
