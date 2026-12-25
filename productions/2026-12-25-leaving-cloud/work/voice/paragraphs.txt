@@ -1,0 +1,11 @@
+You move everything to the cloud to save money.
+At first it's great. Then the bill keeps growing.
+So some companies buy their own servers again.
+Move back in one weekend? Big mistake. Something breaks, and you're down.
+So run both, side by side.
+Steady work, the same every day, moves to your own machines.
+Sudden spikes stay in the cloud, where you can rent more.
+Compare the two, and move one piece at a time.
+But count everything. Your own servers need power, space, and people.
+For many small teams, the cloud is still the better deal.
+Measure first, move slowly, and keep a way back.

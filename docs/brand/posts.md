@@ -45,7 +45,7 @@ Every video and video idea, one row each. Add new ones here.
 | 33 | Why Your Free App Sends a Scary Bill | Created | | 11/12 | Cost build-up | The free tier runs your app for nothing. | People download your files and you pay for every one |
 | 34 | Why Your Next Laptop Costs More | Created | | 12/12 | Cost build-up | You just buy more memory. | AI data centres bought it first |
 | 35 | Why Your AI Agent Burns Money While It Thinks | Created | | 11/12 | Cost build-up | One question costs less than a penny. | Every step sends the whole history again |
-| 36 | Why Companies Are Leaving the Cloud | Not Started | | 10/12 | Dual-track build-up | You move everything to the cloud to save money. | Move back in one weekend and you go down |
+| 36 | Why Companies Are Leaving the Cloud | Created | | 10/12 | Dual-track build-up | You move everything to the cloud to save money. | Move back in one weekend and you go down |
 | 37 | Never Let an Extension Read Every Website | Not Started | | 11/12 | Privilege build-up (reverse) | A coupon add-on asks to read all your sites. You click yes. | It can see your bank page |
 | 38 | Never Give Your Build Robot a Forever Key | Not Started | | 9/12 | Privilege build-up (reverse) | You paste an admin cloud key into the pipeline. | It leaks and still works a year later |
 | 39 | Never Hand Your AI Your Whole GitHub | Not Started | | 11/12 | Privilege build-up (reverse) | You give your assistant one token for everything. | One poisoned issue makes it read your private code |
