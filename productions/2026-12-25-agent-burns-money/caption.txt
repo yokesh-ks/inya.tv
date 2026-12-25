@@ -1,0 +1,7 @@
+One question is cheap. An agent is not, and here is why.
+
+It re-reads its whole history at every step. Cache, trim, reset and set limits.
+
+#ai #coding #developers #programming
+
+Pinned comment: What is your agent's step limit?

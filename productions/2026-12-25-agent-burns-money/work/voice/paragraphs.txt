@@ -1,0 +1,11 @@
+One question to an AI costs very little.
+An agent is different. It thinks in steps.
+And every step sends the whole history again.
+Step twenty carries all nineteen steps before it.
+A tool returns a huge file? You pay to read it again and again.
+So cache the part that stays the same, and it gets much cheaper.
+Cut long tool results down to what matters.
+Start a fresh chat for a new job.
+Let it run all night? Big mistake. A stuck agent keeps spending.
+Set a step limit, and a money limit.
+Cache, trim, reset, and limit. Then your agent thinks cheaply.
