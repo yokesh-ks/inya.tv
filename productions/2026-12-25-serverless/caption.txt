@@ -1,0 +1,7 @@
+"Serverless" still runs on servers. Here is the whole stack under your function.
+
+Hardware, system, sealed box, runtime, router.
+
+#cloud #programming #devops #webdev
+
+Pinned comment: How slow is your slowest cold start?

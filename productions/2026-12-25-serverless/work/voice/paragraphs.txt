@@ -1,0 +1,11 @@
+You upload one function, and there's no server.
+Look underneath. There is one.
+At the bottom is real hardware, in a real building.
+On top runs an operating system, shared by many customers.
+Each function gets its own small sealed box, so neighbours can't peek.
+Inside is the runtime, the part that understands your code.
+And at the door, a router catches each request and finds a box.
+No box ready? Then one must start, and it takes a moment to wake up.
+Keep it awake forever? Big mistake. You pay for a box that sits idle.
+Make it small instead, so it wakes quickly.
+Hardware, system, box, runtime, router. Serverless has plenty of server.
