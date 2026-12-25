@@ -21,13 +21,13 @@ Score 0–2 each and make ≥ 9/12: **living subject with a face · care instinc
 
 Pre-scored original ideas: `docs/research/build-up-shorts/strategy/playbook.md`. **Never reuse his episodes** (puppy rail, human-pet terrarium, alien cat food, newborn human, etc.).
 
-## 2. The engine (repeat 6–12 times)
+## 2. The engine (repeat 4–5 times)
 ```
 NAIVE START  If you [simplest thing], [it] already has a [home / grill / ATM].
 BREAK        But [specific, visual failure].
 WHY          [One plain fact a 10-year-old can repeat.]
 FIX          So you [concrete action]. (it appears in the world)
-NAME         That's the [part].            ← only 3–5 times per reel
+NAME         That's the [part].            ← only 2–3 times per reel
 NEXT BREAK   But …   (caused or revealed by the last fix whenever possible)
 ```
 Openers that work: naive setup (most reels) · wrong move ("the worst thing you can do is…") · correction ("This is not a ___.") · cute reveal ("…tiny pink blobs… congrats! Your hamster just had babies.").
@@ -65,7 +65,7 @@ Openers that work: naive setup (most reels) · wrong move ("the worst thing you 
 60–88%   GROWTH     [time skip] → [creature changes] → new needs → [myth flip]
 88–100%  ENDING     reversal / circular / closed system / recap + "And that's how—"
 ```
-**Targets:** 100–150 s · ~200 wpm after the 1.2× speed-up (≈ 340–500 words before speed-up, since the speed-up shortens time, not words) · 6–10 problems · 3–5 named parts · 1 false finish · 1 myth flip · 2–4 time skips · first "But" by ~4 s.
+**Targets:** **under 80 s, hard limit** (aim 60–75 s) · ~200 wpm after the 1.2× speed-up (200–250 words in the script; the speed-up shortens time, not words) · 4–5 problems · 2–3 named parts · 1 false finish · 1 myth flip · 1–2 time skips · first "But" by ~4 s.
 
 ## 7. Worked example (original, opening only)
 *Never give your dragon a wooden house*

@@ -39,7 +39,7 @@ existing set pieces, not just "pops in on its word".
   - **home angle**: a high 3/4 dollhouse view, 35–50° down, showing the floor and two walls;
   - **push in** on each problem (fov 30–35 or a closer pos);
   - **pull back** after each fix so the new prop sits in context;
-  - **final 8–12 s**: a long pull-out / crane-up that reveals the finished world (and the twist, if any).
+  - **final 6–8 s**: a long pull-out / crane-up that reveals the finished world (and the twist, if any).
 - Time skip: hold the camera and change the light (day ↔ night via the hemisphere color plus the window emissive) under a "⏩ week 3" tag.
 
 ## 4. The set that grows
@@ -74,4 +74,4 @@ existing set pieces, not just "pops in on its word".
 - Outline hulls double the draw calls. Merge static set geometry before adding hulls, and turn off shadows to keep render time sane.
 - Projected labels jitter if computed from a moving mesh's bounding box. Use a fixed anchor `Object3D` parented to the prop.
 - MeshToonMaterial ignores roughness and metalness, so fake shine with a white decal shape instead.
-- A 120 s reel at 30 fps is 3,600 frames. Render at 810×1440 internal (75%), no anti-aliasing, GPU auto, `--workers 2`.
+- A 75 s reel at 30 fps is 2,250 frames. Render at 810×1440 internal (75%), no anti-aliasing, GPU auto, `--workers 2`.

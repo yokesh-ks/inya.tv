@@ -27,7 +27,7 @@ const KF = [
 | Reveal / false finish ("Until…") | **follow the character**, then **tilt up** to the reveal | walk back → look up → parents screaming |
 | Reaction | **close-up on the face** (rel to the head: 0.85–1.0 m in front, slightly to the side) | "You kidnapped it." |
 | Two-place beat (inside ↔ outside) | glide **through a window/opening**, never through a wall | watching mom feed through the kitchen window |
-| Ending | **long pull-out / crane-up** over the last 8–12 s showing the whole finished world | the final street pull-out |
+| Ending | **long pull-out / crane-up** over the last 6–8 s showing the whole finished world | the final street pull-out |
 
 Aim for a **new framing every 2–4 s**. Never hold the same framing over two beats. Alternate tight ↔ wide so the rhythm breathes (tight problem → wide fix → tight reaction).
 

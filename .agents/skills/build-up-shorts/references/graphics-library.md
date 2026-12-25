@@ -15,7 +15,7 @@ O(html, startT, endT, posFn, {slam, rot, wob, upd})
 |---|---|---|
 | **Label** `.lab` (white / `.red` / `.blue` / `.green` / `.yel`) | short facts on objects | `lab("BRRR…","blue")` |
 | **✕ / ✓ marker row** | wrong vs right | `mx("WON'T EAT","red")`, `mk("AIR HOLES")` |
-| **Big name** `.lab.big` + `<small>` | the 3–5 "That's the ___" moments | `<div class="lab big"><small>THAT'S THE</small>WARM BOX</div>` |
+| **Big name** `.lab.big` + `<small>` | the 2–3 "That's the ___" moments | `<div class="lab big"><small>THAT'S THE</small>WARM BOX</div>` |
 | **Stamp** `.stamp` (+ slam, rot, white flash) | mistake calls, myth flip, the twist word | BIG MISTAKE / WRONG AGAIN / KIDNAPPED / MYTH |
 | **Pill** `.pill` | stacked attributes | ☀️ WARM, 🌙 DARK, 🤫 QUIET, popping one per word |
 | **Time-skip tag** `.pill.tag` | every time jump | ⏩ EVERY 10 MIN, ⏱️ UP TO 2 HOURS, 🌸 NEXT SPRING |
