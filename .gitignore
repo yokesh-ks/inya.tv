@@ -17,3 +17,7 @@ productions/**/*.png
 productions/**/*.jpg
 productions/**/*.jpeg
 productions/**/.hyperframes/
+
+# Logs
+*.log
+productions/**/log.txt
