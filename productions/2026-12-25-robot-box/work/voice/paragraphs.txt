@@ -1,0 +1,10 @@
+You bolt two arms to a robot.
+It grabs a box, and crushes it. It can't feel anything.
+First, give it eyes. A camera finds the box and its edges.
+Then give it touch. Sensors in the fingers feel the pressure.
+Now a model decides where to grip, and how hard.
+But real boxes slip, bend, and arrive sideways.
+So it practises thousands of times, mostly in a simulation.
+Is practice enough? Big mistake. A person can walk right into the arm.
+So it slows down near people, and a stop button cuts the power.
+Eyes, touch, a model, practice, and safety. That is how a robot picks up a box.

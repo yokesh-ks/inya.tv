@@ -34,7 +34,7 @@ Every video and video idea, one row each. Add new ones here.
 | 22 | What's Actually Inside an AI Coding Agent | Created | | 10/12 | Parts build-up | You have a model that can only write text. | Without a check it says done when nothing works |
 | 23 | How Your Face Replaces Your Password | Created | | 11/12 | Parts build-up | If you have a password, you already have a login. | A fake page copies it in one second |
 | 24 | How an AI Finds One Page in a Million | Created | | 10/12 | Parts build-up | You paste your whole library into the chat. | It doesn't fit, and you pay for every word |
-| 25 | How a Robot Learns to Pick Up a Box | Not Started | | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
+| 25 | How a Robot Learns to Pick Up a Box | Created | | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
 | 26 | Your App Just Got a Million Users | Created | | 11/12 | Scale build-up | One server, one database, ten friends. | It goes viral and everything falls over at once |
 | 27 | Why One Viral Link Kills a Website | Created | | 11/12 | Scale build-up | Your blog lives on one small computer. | A famous account shares it and it melts |
 | 28 | How One Chatbot Talks to Millions at Once | Not Started | | 10/12 | Scale build-up | One chip answers one person. | The line grows faster than the answers |
