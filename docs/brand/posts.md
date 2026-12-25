@@ -25,7 +25,7 @@ Every video and video idea, one row each. Add new ones here.
 | 13 | Why try/catch Couldn't Save Your Server | Created | | 10/12 | Danger build-up | If a message might be broken, you wrap it in try/catch. | The memory is already damaged when the error arrives |
 | 14 | Never Launch a Database With No Door Locks | Created | | 12/12 | Danger build-up | If your AI built the app, it already has a database. | Anyone can read every user's row with a key that is in the page |
 | 15 | Never Trust a Package Just Because It Installed | Created | | 11/12 | Danger build-up | If you need a feature, you install a package. | Its install script runs before you read a line, then spreads to your packages |
-| 16 | Never Trust a Backup You Haven't Restored | Not Started | | 11/12 | Danger build-up | If you copy your data every night, you have a backup. | The one night you need it, the file is empty |
+| 16 | Never Trust a Backup You Haven't Restored | Created | | 11/12 | Danger build-up | If you copy your data every night, you have a backup. | The one night you need it, the file is empty |
 | 17 | Never Ship a Change to Every Server at Once | Not Started | | 11/12 | Danger build-up | If the fix works on your laptop, ship it everywhere. | One empty setting deletes customers' routes |
 | 18 | Never Put Your Whole App in One Building | Not Started | | 10/12 | Danger build-up | If your app is in the cloud, it's safe. | A building overheats and your app goes dark with it |
 | 19 | Never Let Your App Retry Forever | Not Started | | 10/12 | Danger build-up | If a request fails, you try again. | A million retries keep the server down after the bug is gone |

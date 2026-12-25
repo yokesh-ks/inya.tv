@@ -1,0 +1,7 @@
+The job said "done" every night. The file was empty.
+
+Check each backup, keep copies elsewhere including one that cannot be changed, and practise restoring before you need to.
+
+#devops #database #backup #webdev
+
+Pinned comment: When did you last restore one?

@@ -1,0 +1,13 @@
+If you copy your data every night, you have a backup.
+Every morning, the job says done. Lovely.
+Then one day, the database is gone.
+You open the backup, and the file is empty.
+The job had been failing quietly, and nobody looked.
+So check that each backup exists and has a real size.
+Keep copies somewhere else, too.
+And keep one offline, or locked so nothing can change it. Then a thief can't wipe it along with the rest.
+Is a copy on the same server enough? Big mistake. If the server goes, both go.
+Now the most important part. Practise restoring.
+Load it into a fresh machine, and count the rows.
+Time it, so you know how long you'd be down.
+A backup you haven't restored is only a hope.
