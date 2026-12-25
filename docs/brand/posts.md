@@ -55,7 +55,7 @@ Every video and video idea, one row each. Add new ones here.
 | 43 | Hackers Are Saving Your Messages for Later | Created | | 12/12 | Deadline build-up | Your message is locked, so it's safe. | Someone copies it today and waits for a better key |
 | 44 | The Day Old Computers Run Out of Time | Created | | 11/12 | Deadline build-up | A computer counts seconds in a small box. | In January 2038 the box overflows and time jumps to 1901 |
 | 45 | Why Banks Still Run Sixty-Year-Old Code | Created | | 11/12 | Dual-track build-up | Old code is ugly, so rewrite it. | Switch over in one night and money goes missing |
-| 46 | How to Swap a Database While It's Running | Not Started | | 9/12 | Dual-track build-up | Turn it off, copy it, turn it on. | Orders placed during the copy vanish |
+| 46 | How to Swap a Database While It's Running | Created | | 9/12 | Dual-track build-up | Turn it off, copy it, turn it on. | Orders placed during the copy vanish |
 | 47 | Why Free Software Keeps Changing Its Rules | Not Started | | 10/12 | Version-skip build-up | The code is free, so it will stay free. | The next version is no longer yours to read |
 | 48 | Why Your Ad Blocker Got Weaker | Not Started | | 10/12 | Version-skip build-up | An add-on can inspect every request. | The browser changes the rules and old blockers stop |
 | 49 | What Happened to the Junior Developer | Created | | 11/12 | Version-skip build-up | A new hire fixes small bugs to learn. | The small bugs now go to an AI |

@@ -1,0 +1,11 @@
+To change a database, turn it off, copy it, turn it on.
+But orders placed during the copy vanish.
+Big mistake, unless your shop can close.
+So keep the old one running.
+Send every new order to both.
+Then fill in the old history, bit by bit.
+Compare the two until they match.
+Now point the reading at the new one.
+Watch it closely.
+Keep the old one fed, so you can go back.
+Only then, switch it off.

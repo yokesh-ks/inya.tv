@@ -1,0 +1,7 @@
+You can change a database without closing the shop.
+
+Write to both, backfill, compare, move reads, and keep a way back.
+
+#database #programming #softwareengineering #devops
+
+Pinned comment: Have you ever migrated a live database?
