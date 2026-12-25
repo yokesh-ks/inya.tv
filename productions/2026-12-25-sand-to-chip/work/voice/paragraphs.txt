@@ -1,0 +1,10 @@
+You start with a bucket of sand.
+Sand is full of silicon. First, clean it until it's almost perfectly pure.
+Melt it, and pull out one giant crystal.
+Slice the crystal into thin, shiny discs called wafers.
+Now print circuits on them with light, layer after layer.
+One speck of dust? Big mistake. It can ruin a chip.
+So the whole factory is a clean room, and people wear full suits.
+Test every chip on the disc, and cut out the good ones.
+Then stack fast memory beside it, and seal it in a package.
+Sand, crystal, wafer, light, and package. That is an AI chip.
