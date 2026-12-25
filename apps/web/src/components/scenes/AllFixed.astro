@@ -1,0 +1,38 @@
+---
+import Robot from "./Robot.astro";
+import SceneFrame, { type SceneProps } from "./SceneFrame.astro";
+
+type Props = SceneProps;
+---
+
+<SceneFrame
+  mode={Astro.props.mode}
+  label="A cartoon robot says all fixed, but the web page beside it is still down. A sheet of changed code is laid out to read, and a sign answers: show me."
+>
+  <path d="M20 410h600v90q0 20 -20 20h-560q-20 0 -20 -20z" fill="#d9b48f" />
+  <path d="M20 410h600v28h-600z" fill="#8fc27a" />
+  <Robot x={104} y={410} />
+  <path d="M36 74h214q16 0 16 16v54q0 16 -16 16h-108l-30 34l-2 -34h-74q-16 0 -16 -16v-54q0 -16 16 -16z" fill="#ffffff" />
+  <text class="label" x="143" y="128" font-size="34">All fixed!</text>
+  <g data-part="1">
+    <rect x="200" y="214" width="224" height="196" rx="16" fill="#ffffff" />
+    <path d="M200 252h224" fill="none" />
+    <g class="ink"><circle cx="222" cy="233" r="6" /><circle cx="244" cy="233" r="6" /><circle cx="266" cy="233" r="6" /></g>
+    <circle cx="312" cy="308" r="36" fill="#d63a1e" />
+    <path d="M298 294l28 28M326 294l-28 28" fill="none" stroke="#ffffff" stroke-width="10" />
+    <text class="label" x="312" y="388" font-size="30">Still down</text>
+  </g>
+  <g data-part="2">
+    <rect x="456" y="196" width="148" height="214" rx="12" fill="#eef1f4" />
+    <path d="M498 232h80M498 334h62M498 368h80" fill="none" stroke-width="10" />
+    <path d="M498 266h74M498 300h52" fill="none" stroke="#d63a1e" stroke-width="10" />
+    <path d="M472 266h12M472 300h12" fill="none" stroke="#d63a1e" />
+    <path d="M472 232h12M478 226v12" fill="none" stroke="#3f8a3a" />
+  </g>
+  <g data-part="3">
+    <g transform="rotate(4 468 112)">
+      <rect x="360" y="70" width="216" height="84" rx="18" fill="#ffb52e" />
+      <text class="label" x="468" y="124" font-size="34">Show me.</text>
+    </g>
+  </g>
+</SceneFrame>

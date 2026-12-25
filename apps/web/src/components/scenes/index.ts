@@ -1,4 +1,5 @@
 import AdminAccess from "./AdminAccess.astro";
+import AllFixed from "./AllFixed.astro";
 import DataCenter from "./DataCenter.astro";
 import FullAccess from "./FullAccess.astro";
 import GpuPrice from "./GpuPrice.astro";
@@ -11,4 +12,5 @@ export const scenes = {
   "full-access": FullAccess,
   "stop-condition": StopCondition,
   "gpu-price": GpuPrice,
+  "all-fixed": AllFixed,
 } satisfies Record<(typeof sceneNames)[number], unknown>;

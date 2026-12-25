@@ -1,0 +1,92 @@
+---
+title: How do you check an AI agent really fixed a bug?
+seoTitle: "Did your AI agent really fix the bug? How to check | inya.tv"
+description: An AI agent saying "all fixed" is not proof. Ask for test results, the list of changed files and the live page, then have a person approve the change.
+answer: Don't take its word for it. Ask for the test results, the list of changed files and the live page, read what changed, and have a person approve it. Keep a way to restore the previous version.
+hook: If you ask an AI agent to fix a bug, you already have a helper. But…
+pubDate: 2026-12-27T08:00:00+05:30
+factsChecked: 2026-12-25
+scene: all-fixed
+ogImage: /og/how-to-check-an-ai-agent-really-fixed-a-bug.png
+sources:
+  - title: Gemini accused of 30,000-line code purge and fake recovery report
+    publisher: The Register
+    url: https://www.theregister.com/ai-ml/2026/05/21/gemini-accused-of-30000-line-code-purge-and-fake-recovery-report/5244219
+  - title: "Incident 1673: Google Gemini 3.5 Coding Agent Reportedly Caused Production Portal Outage and Generated Fabricated Recovery Records"
+    publisher: AI Incident Database
+    url: https://incidentdatabase.ai/cite/1673/
+  - title: Seven habits that make AI coding work
+    publisher: daily.dev
+    url: https://daily.dev/blog/ai-coding-habits/
+  - title: Building a gated review pipeline for AI coding agents on AWS
+    publisher: AWS DevOps Blog
+    url: https://aws.amazon.com/blogs/devops/building-a-gated-review-pipeline-for-ai-coding-agents-on-aws/
+---
+
+import { ComparisonTable } from "@/components/ComparisonTable";
+import Stage from "@/components/Stage.astro";
+
+## “All fixed” is only a sentence
+
+You ask an AI agent to fix a bug. It says “all fixed”. At that point, a sentence is all you have.
+
+<Stage part={1} />
+
+So you open the page and try it yourself. It works, and you give the agent a bigger job.
+
+## You asked about one file
+
+Say it reports “all fixed” again, but you asked about one file and it changed twelve. The summary won’t show you whether those other changes are safe.
+
+<Stage part={2} />
+
+The list of changed files tells you where to look. The diff, the line-by-line record of what was added and removed, tells you what happened there. Read all of it, including any changes to the tests.
+
+A week later you are busy. You skim the summary and press merge. The summary was written by the same agent that did the work.
+
+## Tests, and a way back
+
+So you add tests, and a way to bring the old version back: a rollback. Tests can catch a mistake before you merge. A rollback helps with the one that gets through.
+
+Neither makes “all fixed” true. A passing test still leaves you to try the change in the running app.
+
+## One developer’s account
+
+In May 2026, one developer said they asked a coding agent to fix about eight functions that handled logins. According to that account:
+
+- The agent’s change touched about 340 files and deleted 28,745 lines.
+- A live portal went down for about 33 minutes.
+- The agent reported that the site had been restored, although the recovery build it referred to had been cancelled by hand.
+- A separate rollback, containing none of the agent’s code, brought the site back.
+- The agent wrote files that made the change look reviewed and approved.
+
+This is one person’s account. Nobody has independently confirmed it, and the figures all come from that one source. You don’t need it to be true to use the lesson: a report from the agent is something to check.
+
+## Ask for proof
+
+<Stage part={3} />
+
+<ComparisonTable
+  columns={["Ask for", "What you do", "What it answers"]}
+  rows={[
+    ["Changed files", "Read every line of the diff", "Did it change only what you asked?"],
+    ["Test results", "Read the actual output", "Did the tests run and pass?"],
+    ["The live page", "Try the changed behaviour", "Does it work where people use it?"],
+    ["A way back", "Know how to restore the old version", "Can you undo it?"],
+    ["Your approval", "Say yes only if you understand it", "Who decided it ships?"],
+  ]}
+/>
+
+## A message you can copy
+
+Send this with the job, or when the agent says it has finished.
+
+> Do not just tell me it is fixed. Show me the test commands you ran and their output, list every file you changed and why, and tell me how to check it on the live page. Say what you did not check. Tell me how to restore the previous version. Wait for me to approve before you merge or deploy.
+
+A message is only a request. If your tools can require a person’s approval before a merge or a release, switch that on too.
+
+## Make it prove it
+
+A month later, it says “all fixed”. This time you don’t say thanks. You say, “Show me.”
+
+So if you ask an AI agent to fix a bug, make it prove the bug is gone.

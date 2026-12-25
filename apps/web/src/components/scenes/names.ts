@@ -4,4 +4,5 @@ export const sceneNames = [
   "full-access",
   "stop-condition",
   "gpu-price",
+  "all-fixed",
 ] as const;
