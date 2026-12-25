@@ -1,0 +1,11 @@
+A free database. Anyone can read it, use it, and change it.
+Then big clouds sell it, and the maker earns little.
+So the next version gets a stricter licence.
+You can still read it, but some uses now cost money.
+Later, some go further, and build in private.
+In 2026, CockroachDB did that with its new versions.
+Old public code stays, so others can copy it and carry on. That's a fork.
+Think free today means free forever? Big mistake.
+So check the licence before you upgrade.
+Know who can fork it.
+And keep a way to leave.

@@ -1,0 +1,590 @@
+[
+  {
+    "text": "a",
+    "start": 0.08,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "free",
+    "start": 0.14,
+    "end": 0.39,
+    "id": "w1"
+  },
+  {
+    "text": "database.",
+    "start": 0.41,
+    "end": 1.12,
+    "id": "w2"
+  },
+  {
+    "text": "Anyone",
+    "start": 1.19,
+    "end": 1.45,
+    "id": "w3"
+  },
+  {
+    "text": "can",
+    "start": 1.45,
+    "end": 1.61,
+    "id": "w4"
+  },
+  {
+    "text": "read",
+    "start": 1.61,
+    "end": 1.83,
+    "id": "w5"
+  },
+  {
+    "text": "it,",
+    "start": 1.83,
+    "end": 2.03,
+    "id": "w6"
+  },
+  {
+    "text": "use",
+    "start": 2.14,
+    "end": 2.28,
+    "id": "w7"
+  },
+  {
+    "text": "it,",
+    "start": 2.28,
+    "end": 2.54,
+    "id": "w8"
+  },
+  {
+    "text": "and",
+    "start": 2.54,
+    "end": 2.74,
+    "id": "w9"
+  },
+  {
+    "text": "change",
+    "start": 2.74,
+    "end": 3.15,
+    "id": "w10"
+  },
+  {
+    "text": "it.",
+    "start": 3.15,
+    "end": 3.36,
+    "id": "w11"
+  },
+  {
+    "text": "Then,",
+    "start": 3.63,
+    "end": 3.92,
+    "id": "w12"
+  },
+  {
+    "text": "BigCloud",
+    "start": 3.92,
+    "end": 4.39,
+    "id": "w13"
+  },
+  {
+    "text": "sell",
+    "start": 4.39,
+    "end": 4.63,
+    "id": "w14"
+  },
+  {
+    "text": "it,",
+    "start": 4.63,
+    "end": 4.85,
+    "id": "w15"
+  },
+  {
+    "text": "and",
+    "start": 5.01,
+    "end": 5.03,
+    "id": "w16"
+  },
+  {
+    "text": "the",
+    "start": 5.03,
+    "end": 5.18,
+    "id": "w17"
+  },
+  {
+    "text": "maker",
+    "start": 5.18,
+    "end": 5.43,
+    "id": "w18"
+  },
+  {
+    "text": "earns",
+    "start": 5.43,
+    "end": 5.62,
+    "id": "w19"
+  },
+  {
+    "text": "little.",
+    "start": 5.67,
+    "end": 6.16,
+    "id": "w20"
+  },
+  {
+    "text": "So,",
+    "start": 6.16,
+    "end": 6.38,
+    "id": "w21"
+  },
+  {
+    "text": "the",
+    "start": 6.38,
+    "end": 6.55,
+    "id": "w22"
+  },
+  {
+    "text": "next",
+    "start": 6.55,
+    "end": 6.78,
+    "id": "w23"
+  },
+  {
+    "text": "version",
+    "start": 6.78,
+    "end": 7.18,
+    "id": "w24"
+  },
+  {
+    "text": "gets",
+    "start": 7.18,
+    "end": 7.41,
+    "id": "w25"
+  },
+  {
+    "text": "a",
+    "start": 7.41,
+    "end": 7.42,
+    "id": "w26"
+  },
+  {
+    "text": "stricter",
+    "start": 7.55,
+    "end": 7.92,
+    "id": "w27"
+  },
+  {
+    "text": "license.",
+    "start": 7.92,
+    "end": 8.56,
+    "id": "w28"
+  },
+  {
+    "text": "You",
+    "start": 8.56,
+    "end": 8.72,
+    "id": "w29"
+  },
+  {
+    "text": "can",
+    "start": 8.72,
+    "end": 8.88,
+    "id": "w30"
+  },
+  {
+    "text": "still",
+    "start": 8.88,
+    "end": 9.07,
+    "id": "w31"
+  },
+  {
+    "text": "read",
+    "start": 9.18,
+    "end": 9.42,
+    "id": "w32"
+  },
+  {
+    "text": "it,",
+    "start": 9.42,
+    "end": 9.68,
+    "id": "w33"
+  },
+  {
+    "text": "but",
+    "start": 9.81,
+    "end": 9.87,
+    "id": "w34"
+  },
+  {
+    "text": "some",
+    "start": 9.87,
+    "end": 10.12,
+    "id": "w35"
+  },
+  {
+    "text": "uses",
+    "start": 10.12,
+    "end": 10.36,
+    "id": "w36"
+  },
+  {
+    "text": "now",
+    "start": 10.36,
+    "end": 10.56,
+    "id": "w37"
+  },
+  {
+    "text": "cost",
+    "start": 10.56,
+    "end": 10.67,
+    "id": "w38"
+  },
+  {
+    "text": "money.",
+    "start": 10.87,
+    "end": 11.31,
+    "id": "w39"
+  },
+  {
+    "text": "Later,",
+    "start": 11.31,
+    "end": 11.72,
+    "id": "w40"
+  },
+  {
+    "text": "some",
+    "start": 11.83,
+    "end": 12.01,
+    "id": "w41"
+  },
+  {
+    "text": "go",
+    "start": 12.01,
+    "end": 12.13,
+    "id": "w42"
+  },
+  {
+    "text": "further",
+    "start": 12.13,
+    "end": 12.56,
+    "id": "w43"
+  },
+  {
+    "text": "and",
+    "start": 12.6,
+    "end": 12.76,
+    "id": "w44"
+  },
+  {
+    "text": "build",
+    "start": 12.76,
+    "end": 13.03,
+    "id": "w45"
+  },
+  {
+    "text": "in",
+    "start": 13.06,
+    "end": 13.08,
+    "id": "w46"
+  },
+  {
+    "text": "private.",
+    "start": 13.3,
+    "end": 13.87,
+    "id": "w47"
+  },
+  {
+    "text": "In",
+    "start": 13.93,
+    "end": 14.07,
+    "id": "w48"
+  },
+  {
+    "text": "2026,",
+    "start": 14.07,
+    "end": 15.08,
+    "id": "w49"
+  },
+  {
+    "text": "CockroachDB",
+    "start": 15.25,
+    "end": 15.8,
+    "id": "w50"
+  },
+  {
+    "text": "did",
+    "start": 15.8,
+    "end": 15.98,
+    "id": "w51"
+  },
+  {
+    "text": "that",
+    "start": 15.98,
+    "end": 16.11,
+    "id": "w52"
+  },
+  {
+    "text": "with",
+    "start": 16.31,
+    "end": 16.48,
+    "id": "w53"
+  },
+  {
+    "text": "its",
+    "start": 16.48,
+    "end": 16.64,
+    "id": "w54"
+  },
+  {
+    "text": "new",
+    "start": 16.7,
+    "end": 16.84,
+    "id": "w55"
+  },
+  {
+    "text": "versions.",
+    "start": 16.84,
+    "end": 17.52,
+    "id": "w56"
+  },
+  {
+    "text": "Old",
+    "start": 17.52,
+    "end": 17.66,
+    "id": "w57"
+  },
+  {
+    "text": "public",
+    "start": 17.79,
+    "end": 18.07,
+    "id": "w58"
+  },
+  {
+    "text": "code",
+    "start": 18.07,
+    "end": 18.32,
+    "id": "w59"
+  },
+  {
+    "text": "stays",
+    "start": 18.32,
+    "end": 18.48,
+    "id": "w60"
+  },
+  {
+    "text": "so",
+    "start": 18.75,
+    "end": 18.88,
+    "id": "w61"
+  },
+  {
+    "text": "others",
+    "start": 18.88,
+    "end": 19.24,
+    "id": "w62"
+  },
+  {
+    "text": "can",
+    "start": 19.24,
+    "end": 19.37,
+    "id": "w63"
+  },
+  {
+    "text": "copy",
+    "start": 19.42,
+    "end": 19.67,
+    "id": "w64"
+  },
+  {
+    "text": "it",
+    "start": 19.69,
+    "end": 19.84,
+    "id": "w65"
+  },
+  {
+    "text": "and",
+    "start": 19.84,
+    "end": 19.92,
+    "id": "w66"
+  },
+  {
+    "text": "carry",
+    "start": 20.05,
+    "end": 20.26,
+    "id": "w67"
+  },
+  {
+    "text": "on.",
+    "start": 20.26,
+    "end": 20.59,
+    "id": "w68"
+  },
+  {
+    "text": "That's",
+    "start": 20.59,
+    "end": 20.91,
+    "id": "w69"
+  },
+  {
+    "text": "a",
+    "start": 20.91,
+    "end": 21.11,
+    "id": "w70"
+  },
+  {
+    "text": "fork.",
+    "start": 21.11,
+    "end": 21.53,
+    "id": "w71"
+  },
+  {
+    "text": "Think",
+    "start": 21.53,
+    "end": 21.87,
+    "id": "w72"
+  },
+  {
+    "text": "free",
+    "start": 21.87,
+    "end": 22.14,
+    "id": "w73"
+  },
+  {
+    "text": "today",
+    "start": 22.14,
+    "end": 22.46,
+    "id": "w74"
+  },
+  {
+    "text": "means",
+    "start": 22.59,
+    "end": 22.8,
+    "id": "w75"
+  },
+  {
+    "text": "free",
+    "start": 22.84,
+    "end": 23.09,
+    "id": "w76"
+  },
+  {
+    "text": "forever?",
+    "start": 23.09,
+    "end": 23.77,
+    "id": "w77"
+  },
+  {
+    "text": "Big",
+    "start": 23.77,
+    "end": 23.94,
+    "id": "w78"
+  },
+  {
+    "text": "mistake.",
+    "start": 23.99,
+    "end": 24.77,
+    "id": "w79"
+  },
+  {
+    "text": "So,",
+    "start": 24.83,
+    "end": 25.12,
+    "id": "w80"
+  },
+  {
+    "text": "check",
+    "start": 25.12,
+    "end": 25.32,
+    "id": "w81"
+  },
+  {
+    "text": "the",
+    "start": 25.4,
+    "end": 25.55,
+    "id": "w82"
+  },
+  {
+    "text": "license",
+    "start": 25.55,
+    "end": 25.98,
+    "id": "w83"
+  },
+  {
+    "text": "before",
+    "start": 26.14,
+    "end": 26.41,
+    "id": "w84"
+  },
+  {
+    "text": "you",
+    "start": 26.42,
+    "end": 26.59,
+    "id": "w85"
+  },
+  {
+    "text": "upgrade,",
+    "start": 26.64,
+    "end": 27.26,
+    "id": "w86"
+  },
+  {
+    "text": "know",
+    "start": 27.26,
+    "end": 27.52,
+    "id": "w87"
+  },
+  {
+    "text": "who",
+    "start": 27.58,
+    "end": 27.75,
+    "id": "w88"
+  },
+  {
+    "text": "can",
+    "start": 27.75,
+    "end": 27.95,
+    "id": "w89"
+  },
+  {
+    "text": "fork",
+    "start": 27.95,
+    "end": 28.24,
+    "id": "w90"
+  },
+  {
+    "text": "it,",
+    "start": 28.24,
+    "end": 28.46,
+    "id": "w91"
+  },
+  {
+    "text": "and",
+    "start": 28.52,
+    "end": 28.73,
+    "id": "w92"
+  },
+  {
+    "text": "keep",
+    "start": 28.73,
+    "end": 29.01,
+    "id": "w93"
+  },
+  {
+    "text": "a",
+    "start": 29.01,
+    "end": 29.08,
+    "id": "w94"
+  },
+  {
+    "text": "way",
+    "start": 29.08,
+    "end": 29.27,
+    "id": "w95"
+  },
+  {
+    "text": "to",
+    "start": 29.34,
+    "end": 29.36,
+    "id": "w96"
+  },
+  {
+    "text": "leave.",
+    "start": 29.62,
+    "end": 30.01,
+    "id": "w97"
+  }
+]

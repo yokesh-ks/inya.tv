@@ -1,0 +1,7 @@
+Free today is not a promise about tomorrow.
+
+Check the licence before you upgrade, and keep a way to leave. CockroachDB moved new versions to private development in September 2026, citing AI security risks.
+
+#opensource #programming #developers #technology
+
+Pinned comment: Which tool do you rely on that changed its rules?
