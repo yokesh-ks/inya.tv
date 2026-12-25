@@ -1,0 +1,44 @@
+---
+import SceneFrame, { type SceneProps } from "./SceneFrame.astro";
+
+type Props = SceneProps;
+---
+
+<SceneFrame
+  mode={Astro.props.mode}
+  label="A tall app tower rests on one tiny block, held by one worried unpaid person. A red backdoor is hidden in the block, and then a second person arrives to help hold it."
+>
+  <path d="M20 410h600v90q0 20 -20 20h-560q-20 0 -20 -20z" fill="#d9b48f" />
+  <path d="M20 410h600v28h-600z" fill="#8fc27a" />
+  <rect x="280" y="340" width="80" height="70" rx="8" fill="#ffb52e" />
+  <rect x="216" y="264" width="208" height="76" rx="12" fill="#a9d8f5" />
+  <rect x="236" y="188" width="168" height="76" rx="12" fill="#f9d49b" />
+  <rect x="220" y="96" width="200" height="92" rx="14" fill="#ffffff" />
+  <text class="label" x="320" y="154" font-size="36">Your app</text>
+  <path d="M254 288h32v28h-32zM354 288h32v28h-32zM270 212h32v28h-32zM338 212h32v28h-32z" fill="#ffffff" />
+  <path d="M134 385l-12 25M162 385l12 25M166 358l114 18" fill="none" stroke-width="11" />
+  <rect x="118" y="336" width="60" height="54" rx="18" fill="#ff7a59" />
+  <circle cx="148" cy="298" r="38" fill="#ffffff" />
+  <g class="ink"><circle cx="138" cy="292" r="6" /><circle cx="166" cy="292" r="6" /></g>
+  <path d="M138 318q14 -12 28 0" fill="none" />
+  <g data-part="1">
+    <g transform="rotate(-5 112 210)">
+      <rect x="34" y="180" width="156" height="60" rx="14" fill="#ffffff" />
+      <text class="label" x="112" y="221" font-size="32">Unpaid</text>
+    </g>
+  </g>
+  <g data-part="2">
+    <path d="M304 410v-42q16 -18 32 0v42z" fill="#d63a1e" />
+    <circle class="ink" cx="328" cy="388" r="4" />
+    <path d="M320 410v48" fill="none" />
+    <rect x="228" y="450" width="184" height="56" rx="14" fill="#d63a1e" />
+    <text class="label light" x="320" y="489" font-size="31">Backdoor</text>
+  </g>
+  <g data-part="3">
+    <path d="M478 385l-12 25M506 385l12 25M474 358l-114 18" fill="none" stroke-width="11" />
+    <rect x="462" y="336" width="60" height="54" rx="18" fill="#8fc27a" />
+    <circle cx="492" cy="298" r="38" fill="#ffffff" />
+    <g class="ink"><circle cx="474" cy="292" r="6" /><circle cx="502" cy="292" r="6" /></g>
+    <path d="M474 312q14 14 28 0" fill="none" />
+  </g>
+</SceneFrame>

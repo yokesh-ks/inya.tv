@@ -1,0 +1,10 @@
+Never assume someone is checking the open source code your app uses.
+
+The 2024 XZ backdoor was aimed at Linux servers. List what you use, do not rush new versions onto live servers, and give back money or time.
+
+Save this for your next server update.
+
+#opensource #cybersecurity #softwaresupplychain
+
+Pinned comment:
+Which free tool would hurt most if it broke tomorrow, and do you know who looks after it?

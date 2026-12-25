@@ -1,0 +1,80 @@
+---
+title: What was the XZ Utils backdoor?
+seoTitle: "What was the XZ Utils backdoor? CVE-2024-3094 | inya.tv"
+description: In 2024, two releases of the free tool XZ Utils carried a backdoor into some Linux servers. How it happened, how it was caught and what you can do.
+answer: A backdoor in versions 5.6.0 and 5.6.1 of XZ Utils, released in 2024, that gave whoever held a private key remote access to some Linux servers. An engineer noticed slow logins and reported it before it was widely deployed.
+hook: If you copy free code from the internet, you already have an app. But…
+pubDate: 2026-12-28T08:00:00+05:30
+factsChecked: 2026-12-25
+scene: tiny-block
+ogImage: /og/what-was-the-xz-utils-backdoor.png
+sources:
+  - title: "Re: [xz-devel] XZ for Java"
+    publisher: xz-devel mailing list
+    url: https://www.mail-archive.com/xz-devel@tukaani.org/msg00567.html
+  - title: XZ Utils backdoor
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/XZ_Utils_backdoor
+  - title: Backdoor in upstream xz/liblzma leading to ssh server compromise
+    publisher: oss-security mailing list
+    url: https://www.openwall.com/lists/oss-security/2024/03/29/4
+  - title: "Lessons from XZ Utils: Achieving a More Sustainable Open Source Ecosystem"
+    publisher: CISA
+    url: https://www.cisa.gov/news-events/news/lessons-xz-utils-achieving-more-sustainable-open-source-ecosystem
+---
+
+import { ComparisonTable } from "@/components/ComparisonTable";
+import Stage from "@/components/Stage.astro";
+
+## Your app, on someone else’s work
+
+You copy free code from the internet and you have an app. Some of what it stands on is a dependency: code that someone else looks after.
+
+In June 2022, the maintainer of a tool called XZ Utils wrote that it was an unpaid hobby project, and that they had been struggling.
+
+<Stage part={1} />
+
+## A helper arrives
+
+In the same mailing list thread, others pressed for faster progress and new maintainers. Those accounts are suspected to have been sock puppets, meaning false identities.
+
+A helper started working on the project in 2021. They worked on it for more than two years and were given a maintainer’s permissions.
+
+## The backdoor
+
+In 2024, versions 5.6.0 and 5.6.1 carried a backdoor. It gave remote access to whoever held a particular private key. Only certain Linux builds were affected, so this meant some Linux servers, not all of them.
+
+<Stage part={2} />
+
+## Couldn’t anyone have read the code?
+
+Anyone can read free code, so it is easy to think someone must be checking. But part of this backdoor was only in the release downloads, not in the source code in the repository.
+
+## Slow logins gave it away
+
+An engineer noticed that SSH logins, used to sign in to a server from elsewhere, had become slow and were using a lot of processor time. In their test, a login went from 0.3 seconds to 0.8 seconds. They reported the backdoor on 29 March 2024.
+
+It was caught before it was widely deployed, having reached mainly development versions. That was lucky.
+
+## Three things you can do
+
+Never assume someone is checking.
+
+<ComparisonTable
+  columns={["Do this", "How to start", "Why"]}
+  rows={[
+    ["List what you use", "Write down the free code in your app", "You know what you depend on"],
+    ["Don’t rush updates", "Keep the newest version off live servers at first", "Stable versions were not hit here"],
+    ["Give back", "If you profit from it, give money or developer time", "Nobody has to hold it alone"],
+  ]}
+/>
+
+For the list, CISA, the US government’s cybersecurity agency, points to its guidance on a software bill of materials, which is a record of the parts inside a piece of software. It also says companies that use open source should give back money or developer time.
+
+Waiting before an update is our own advice, not a guarantee. A backdoor could still reach a stable version.
+
+<Stage part={3} />
+
+## Who is holding it up?
+
+If you copy free code, you already have an app. And somewhere, one tiny block is holding it up.

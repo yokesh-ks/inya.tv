@@ -1,0 +1,13 @@
+If you copy free code from the internet, you already have an app. But your whole tower sits on one tiny block.
+That's the dependency. And one person is holding it up, for free.
+In 2022, the person looking after a tool called XZ said it was an unpaid hobby, and they were struggling.
+Strangers kept complaining. Hurry up. Get help. Then a friendly helper showed up.
+For about two years, the helper did good work. So the helper got the keys. Big mistake.
+In 2024, new releases carried a backdoor. A secret way into some Linux servers.
+But anyone can read free code, so someone must be checking. Wrong. Part of the trap was only in the download, not in the code people read.
+Tests passed. Releases shipped. Everything looked fine. Until one engineer noticed logins taking half a second longer.
+They dug in, found the door, and raised the alarm, before it reached most computers. Lucky.
+Never assume someone is checking. Make a list of the free code you use.
+Don't rush the newest version onto live servers.
+And if you profit from it, give back, money or time, so nobody holds it alone.
+Because if you copy free code, you already have an app. And somewhere, one tiny block is holding it up.

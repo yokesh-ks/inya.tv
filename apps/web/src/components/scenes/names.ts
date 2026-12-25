@@ -5,4 +5,5 @@ export const sceneNames = [
   "stop-condition",
   "gpu-price",
   "all-fixed",
+  "tiny-block",
 ] as const;
