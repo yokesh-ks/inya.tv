@@ -42,7 +42,7 @@ Every video and video idea, one row each. Add new ones here.
 | 30 | What's Really Under Serverless | Created | | 9/12 | Layer build-up | You upload one function and there's no server. | There is one, and it takes a moment to wake up |
 | 31 | How Sand Becomes an AI Chip | Created | | 10/12 | Layer build-up | You start with a bucket of sand. | One speck of dust ruins the chip |
 | 32 | Why Your Doorbell Thinks for Itself | Created | | 9/12 | Layer build-up | Your camera sends every frame to the cloud. | The internet drops and it goes blind |
-| 33 | Why Your Free App Sends a Scary Bill | Not Started | | 11/12 | Cost build-up | The free tier runs your app for nothing. | People download your files and you pay for every one |
+| 33 | Why Your Free App Sends a Scary Bill | Created | | 11/12 | Cost build-up | The free tier runs your app for nothing. | People download your files and you pay for every one |
 | 34 | Why Your Next Laptop Costs More | Created | | 12/12 | Cost build-up | You just buy more memory. | AI data centres bought it first |
 | 35 | Why Your AI Agent Burns Money While It Thinks | Not Started | | 11/12 | Cost build-up | One question costs less than a penny. | Every step sends the whole history again |
 | 36 | Why Companies Are Leaving the Cloud | Not Started | | 10/12 | Dual-track build-up | You move everything to the cloud to save money. | Move back in one weekend and you go down |

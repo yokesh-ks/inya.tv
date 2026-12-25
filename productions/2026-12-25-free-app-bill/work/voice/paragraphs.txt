@@ -1,0 +1,10 @@
+The free tier runs your app for nothing.
+Then people start downloading your files, and you pay for every one.
+This is called data leaving, and it adds up fast.
+Next, your logs record everything, and they are stored every day.
+You copy the database for safety. Now you pay for two.
+So shrink the files, and keep a copy close to your users.
+Delete old logs after a few days.
+Set a budget alert? Big mistake to stop there. An alert only warns you.
+Add a hard limit, so the bill cannot run away.
+Downloads, logs, copies, and limits. Check them before the bill does.
