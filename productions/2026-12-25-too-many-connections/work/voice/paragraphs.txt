@@ -1,0 +1,11 @@
+Every visitor gets their own line to the database.
+With ten visitors, it works nicely.
+Then launch day comes, and the crowd uses up every line.
+Too many connections. New visitors get an error.
+Raise the limit? Each line costs memory, so the database slows down.
+So put a pooler in the middle. It keeps a few lines open and shares them.
+Visitors wait a moment, instead of failing.
+Still slow? Big mistake to blame the pooler. A slow query holds its line.
+Fix the query, and the line frees up fast.
+Too many readers? Add a copy that only answers questions.
+Share the lines, keep queries short, and copy for reading.

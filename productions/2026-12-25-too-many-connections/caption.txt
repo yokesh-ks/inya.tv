@@ -1,0 +1,7 @@
+Launch day, and your app says "too many connections". Here is why.
+
+Pool the lines, keep queries short, and copy for reading.
+
+#databases #backend #programming #systemdesign
+
+Pinned comment: Has launch day ever caught you out?
