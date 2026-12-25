@@ -1,0 +1,11 @@
+If a request fails, you try again.
+One app, one retry, no problem.
+Now the server has a small hiccup, and a million apps fail together.
+They all retry at once. Then again. And again.
+The bug is fixed, but the server still can't get up. The retries are knocking it down.
+So wait longer after every failure. One second, then two, then four.
+Is that enough? Big mistake. Everyone still waits the same time, and returns together.
+Add a random delay, so they spread out.
+Set a limit. After a few tries, stop.
+And if the server keeps failing, pause all calls for a moment. That's a circuit breaker.
+Retry like a polite guest, not a crowd at the door.

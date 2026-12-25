@@ -1,0 +1,7 @@
+The bug was fixed. The retries kept the server down anyway.
+
+Back off, add a random delay, cap the number of tries, and use a circuit breaker.
+
+#devops #backend #programming #systemdesign
+
+Pinned comment: Does your app ever stop retrying?

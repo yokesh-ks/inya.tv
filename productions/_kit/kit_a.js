@@ -48,4 +48,4 @@ const name = (top, txt) => `<div class="lab big"><small>${top}</small>${txt}</di
 const stamp = txt => `<div class="stamp" style="color:#c92a2a;border-color:#c92a2a">${txt}</div>`;
 const badge = (b, s) => `<div class="badge"><b>${b}</b><span>${s}</span></div>`;
 const TOP = FX(540, 340);
-document.head.insertAdjacentHTML("beforeend", "<style>.ov .lab:not(.big){background:#2b2733;padding:14px 30px;border-radius:30px;border:6px solid #1d1a1f;box-shadow:0 7px 0 #1d1a1f}.ov{max-width:1040px !important}.ov .r2{width:max-content;max-width:1040px;flex-wrap:nowrap}.ov .r2 .lab{white-space:nowrap;font-size:46px !important}.ov .lab.big{background:#2b2733;padding:14px 40px;border-radius:30px}</style>");
+document.head.insertAdjacentHTML("beforeend", "<style>.ov .lab:not(.big){background:#2b2733;padding:14px 30px;border-radius:30px;border:6px solid #1d1a1f;box-shadow:0 7px 0 #1d1a1f}.ov{max-width:1040px !important}.ov .r2{width:max-content;max-width:1040px;flex-wrap:nowrap}.ov .r2 .lab{white-space:nowrap;font-size:46px !important;width:max-content;max-width:none;flex:none}.ov .lab.big{background:#2b2733;padding:14px 40px;border-radius:30px}</style>");
