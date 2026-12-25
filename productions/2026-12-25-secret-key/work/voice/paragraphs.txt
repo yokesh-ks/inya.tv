@@ -1,0 +1,11 @@
+If your app calls an AI, you paste in the key.
+It works on the first try. Nice.
+But your website is sent to every visitor, and the key goes with it.
+Anyone can open the browser tools and read it.
+Bots do this all day. One finds yours, and starts spending.
+You wake up to the bill.
+So keep the key on your server. The website asks your server, and your server asks the AI.
+Is hiding it in a variable enough? Big mistake. If the browser needs it, the browser can show it.
+Set a spending cap, and a limit for each user.
+And if a key ever leaked, replace it now. Deleting the line is not enough.
+A secret in your website is not a secret.

@@ -1,0 +1,7 @@
+Paste a secret key into your website and every visitor gets a copy.
+
+Keep it on your server, set a spending cap and per-user limits, and replace any key that leaked.
+
+#webdev #security #ai #programming
+
+Pinned comment: Have you checked your site's code for keys?
