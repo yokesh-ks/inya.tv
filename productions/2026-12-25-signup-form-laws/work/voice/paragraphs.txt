@@ -1,0 +1,12 @@
+You add a box that collects email addresses.
+Now you are holding personal data, and many places have laws about it.
+So say why you want it, before they type.
+Ask, and don't tick the box for them.
+Keep only what you need.
+Write down every place a copy lands.
+One day a user asks you to delete them.
+Can't find every copy? Big mistake. That can break the law.
+So build the delete button early.
+And keep a record of what they agreed to.
+The rules change by country, so check yours.
+A small form, handled with care.
