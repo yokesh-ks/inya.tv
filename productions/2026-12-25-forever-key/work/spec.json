@@ -1,0 +1,2 @@
+{"anchors": [["paste", "you paste"], ["works", "it works"], ["leaks", "leaks"], ["later", "later"], ["delete", "delete"], ["stop", "so stop"], ["short", "short pass"], ["job", "one job"], ["place", "one place"], ["minutes", "minutes"], ["useless", "useless"], ["safe", "safe build"]],
+ "sfx": [["paste", "type"], ["works", "good"], ["leaks", "alert"], ["later", "bad"], ["delete", "bad"], ["stop", "lock"], ["short", "shimmer"], ["job", "tick"], ["place", "tick"], ["minutes", "tick"], ["useless", "good"], ["safe", "shimmer"]]}

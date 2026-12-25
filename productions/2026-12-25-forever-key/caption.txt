@@ -1,0 +1,7 @@
+An admin key pasted into a pipeline can still work a year after it leaks.
+
+Use short-lived credentials, one job, one target.
+
+#devops #security #cloud #programming
+
+Pinned comment: How old is your oldest key?

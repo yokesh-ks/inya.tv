@@ -1,0 +1,11 @@
+You paste an admin cloud key into the pipeline.
+It works. Every build can do anything.
+One day the key leaks, and it still works a year later.
+Delete the key from the log? Big mistake. A copy still opens the door.
+So stop using keys that live forever.
+Let the pipeline ask for a short pass each time.
+Give it one job, not admin.
+Point it at one place, not the whole cloud.
+And let it expire in minutes.
+If a short pass leaks, it is soon useless.
+Short life, one job, one place. That is a safe build robot.
