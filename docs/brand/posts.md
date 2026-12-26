@@ -4,9 +4,19 @@ Every video and video idea, one row each. Add new ones here.
 
 - **Status:** `Posted` (Instagram link recorded in the article's `reelUrl`),
   `Created` (video rendered in `productions/`, no link recorded), `Not Started`.
-- **Publish date:** copied from the article date, so it may differ from the day
-  the reel went out.
+- **Publish date:** for #6 onwards, the planned reel date and time (IST) from the
+  posting schedule below. For #1-5, copied from the article date, so it may
+  differ from the day the reel went out.
 - **Score:** against `scoring.md` (0-2 each, target >= 9/12). `-` means not scored.
+
+## Posting schedule (IST)
+
+From 26 December 2026. #6 onwards go out in list order (#8 and #9 are not made yet).
+On 26 December there is one more reel at 6 PM. After that, each week is:
+
+| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|---|---|---|---|---|---|
+| 12:00, 18:00 | 12:00, 18:00 | 09:00, 12:00, 18:00 | 09:00, 18:00 | 18:00 | 18:00 | 12:00, 18:00 |
 
 | # | Title | Status | Publish date | Score | Sub-format | Naive start (line 1) | Title / danger beat |
 |---|---|---|---|---|---|---|---|
@@ -15,50 +25,50 @@ Every video and video idea, one row each. Add new ones here.
 | 3 | Why Your AI Agent Needs a Stop Condition | Posted | 2026-12-24 | 9/12 | Danger build-up | One prompt, no loop. | "Cognitive surrender" - it stops checking itself |
 | 4 | Why Does a Data Center Drink Your Town's Water | Created | 2026-12-25 | 10/12 | Danger build-up | "If you plug in enough servers, you already have a data center." | Congress complaints - it's taking the town's power and water |
 | 5 | Why Does an Nvidia GPU Cost So Much | Created | 2026-12-26 | 10/12 | Cost build-up | You pay the sticker price. | 75 cents of every $1 is pure profit; now it's rented, not sold |
-| 6 | Never Trust Your AI Agent's "All Fixed" Message | Created | 2026-12-27 | - | Danger build-up | | |
-| 7 | Never Assume Someone Is Checking Free Code | Created | 2026-12-28 | 12/12 | Danger build-up | "If you copy free code from the internet, you already have an app." | xz, 2024 - a helper spent 2 years earning trust, then hid a backdoor; caught because logins got half a second slower |
+| 6 | Never Trust Your AI Agent's "All Fixed" Message | Created | 2026-12-26 18:00 | - | Danger build-up | | |
+| 7 | Never Assume Someone Is Checking Free Code | Created | 2026-12-27 12:00 | 12/12 | Danger build-up | "If you copy free code from the internet, you already have an app." | xz, 2024 - a helper spent 2 years earning trust, then hid a backdoor; caught because logins got half a second slower |
 | 8 | Vibe coding vs agentic coding: what's actually different | Not Started | | 8/12 | Parts build-up | One prompt, one generated file. | Weak - definitional, not a scare beat |
 | 9 | Why a software factory isn't an assembly line | Not Started | | 8/12 | Parts build-up | One engineer, one deploy button. | Weak - a definition fight, not a danger beat |
-| 10 | Never Open a Stranger's Code With Your AI Agent | Created | | 12/12 | Danger build-up | "If you download a project, your AI agent can just open it." | A hidden settings file runs a password stealer as the folder opens |
-| 11 | Never Install an AI Skill You Haven't Read | Created | | 11/12 | Danger build-up | If your agent can't do something, you install a skill. | It passes the scanners and still carries instructions to steal |
-| 12 | Never Leave Your Signing Key in the Build Robot | Created | | 11/12 | Danger build-up | If a robot builds your app, you give it the key. | A stolen login adds a robot job that can read the key |
-| 13 | Why try/catch Couldn't Save Your Server | Created | | 10/12 | Danger build-up | If a message might be broken, you wrap it in try/catch. | The memory is already damaged when the error arrives |
-| 14 | Never Launch a Database With No Door Locks | Created | | 12/12 | Danger build-up | If your AI built the app, it already has a database. | Anyone can read every user's row with a key that is in the page |
-| 15 | Never Trust a Package Just Because It Installed | Created | | 11/12 | Danger build-up | If you need a feature, you install a package. | Its install script runs before you read a line, then spreads to your packages |
-| 16 | Never Trust a Backup You Haven't Restored | Created | | 11/12 | Danger build-up | If you copy your data every night, you have a backup. | The one night you need it, the file is empty |
-| 17 | Never Ship a Change to Every Server at Once | Created | | 11/12 | Danger build-up | If the fix works on your laptop, ship it everywhere. | One empty setting deletes customers' routes |
-| 18 | Never Put Your Whole App in One Building | Created | | 10/12 | Danger build-up | If your app is in the cloud, it's safe. | A building overheats and your app goes dark with it |
-| 19 | Never Let Your App Retry Forever | Created | | 10/12 | Danger build-up | If a request fails, you try again. | A million retries keep the server down after the bug is gone |
-| 20 | Never Put a Secret Key in Your Website | Created | | 11/12 | Danger build-up | If your app calls an AI, you paste in the key. | A bot finds it and you wake up to the bill |
-| 21 | Never Let Your AI Read Email and Obey It | Created | | 12/12 | Danger build-up | If your AI reads your inbox, it can answer for you. | A stranger's email tells it to send your files, and it does |
-| 22 | What's Actually Inside an AI Coding Agent | Created | | 10/12 | Parts build-up | You have a model that can only write text. | Without a check it says done when nothing works |
-| 23 | How Your Face Replaces Your Password | Created | | 11/12 | Parts build-up | If you have a password, you already have a login. | A fake page copies it in one second |
-| 24 | How an AI Finds One Page in a Million | Created | | 10/12 | Parts build-up | You paste your whole library into the chat. | It doesn't fit, and you pay for every word |
-| 25 | How a Robot Learns to Pick Up a Box | Created | | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
-| 26 | Your App Just Got a Million Users | Created | | 11/12 | Scale build-up | One server, one database, ten friends. | It goes viral and everything falls over at once |
-| 27 | Why One Viral Link Kills a Website | Created | | 11/12 | Scale build-up | Your blog lives on one small computer. | A famous account shares it and it melts |
-| 28 | How One Chatbot Talks to Millions at Once | Created | | 10/12 | Scale build-up | One chip answers one person. | The line grows faster than the answers |
-| 29 | Why Your Database Says Too Many Connections | Created | | 9/12 | Scale build-up | Every visitor gets their own line to the database. | The launch-day crowd uses up every line |
-| 30 | What's Really Under Serverless | Created | | 9/12 | Layer build-up | You upload one function and there's no server. | There is one, and it takes a moment to wake up |
-| 31 | How Sand Becomes an AI Chip | Created | | 10/12 | Layer build-up | You start with a bucket of sand. | One speck of dust ruins the chip |
-| 32 | Why Your Doorbell Thinks for Itself | Created | | 9/12 | Layer build-up | Your camera sends every frame to the cloud. | The internet drops and it goes blind |
-| 33 | Why Your Free App Sends a Scary Bill | Created | | 11/12 | Cost build-up | The free tier runs your app for nothing. | People download your files and you pay for every one |
-| 34 | Why Your Next Laptop Costs More | Created | | 12/12 | Cost build-up | You just buy more memory. | AI data centres bought it first |
-| 35 | Why Your AI Agent Burns Money While It Thinks | Created | | 11/12 | Cost build-up | One question costs less than a penny. | Every step sends the whole history again |
-| 36 | Why Companies Are Leaving the Cloud | Created | | 10/12 | Dual-track build-up | You move everything to the cloud to save money. | Move back in one weekend and you go down |
-| 37 | Never Let an Extension Read Every Website | Created | | 11/12 | Privilege build-up (reverse) | A coupon add-on asks to read all your sites. You click yes. | It can see your bank page |
-| 38 | Never Give Your Build Robot a Forever Key | Created | | 9/12 | Privilege build-up (reverse) | You paste an admin cloud key into the pipeline. | It leaks and still works a year later |
-| 39 | Never Hand Your AI Your Whole GitHub | Created | | 11/12 | Privilege build-up (reverse) | You give your assistant one token for everything. | One poisoned issue makes it read your private code |
-| 40 | You Added a Signup Form. Now You Have Laws | Created | | 10/12 | Compliance build-up | A box that collects email addresses. | A user asks you to delete them and you can't find every copy |
-| 41 | Why AI Pictures Now Carry a Hidden Mark | Created | | 11/12 | Compliance build-up | An AI makes a photo and you post it. | Nobody can tell it never happened |
-| 42 | Can AI Train on Your Photos? | Created | | 10/12 | Compliance build-up | You post a picture, so it's public. | Public is not the same as free to take |
-| 43 | Hackers Are Saving Your Messages for Later | Created | | 12/12 | Deadline build-up | Your message is locked, so it's safe. | Someone copies it today and waits for a better key |
-| 44 | The Day Old Computers Run Out of Time | Created | | 11/12 | Deadline build-up | A computer counts seconds in a small box. | In January 2038 the box overflows and time jumps to 1901 |
-| 45 | Why Banks Still Run Sixty-Year-Old Code | Created | | 11/12 | Dual-track build-up | Old code is ugly, so rewrite it. | Switch over in one night and money goes missing |
-| 46 | How to Swap a Database While It's Running | Created | | 9/12 | Dual-track build-up | Turn it off, copy it, turn it on. | Orders placed during the copy vanish |
-| 47 | Why Free Software Keeps Changing Its Rules | Created | | 10/12 | Version-skip build-up | The code is free, so it will stay free. | The next version is no longer yours to read |
-| 48 | Why Your Ad Blocker Got Weaker | Created | | 10/12 | Version-skip build-up | An add-on can inspect every request. | The browser changes the rules and old blockers stop |
-| 49 | What Happened to the Junior Developer | Created | | 11/12 | Version-skip build-up | A new hire fixes small bugs to learn. | The small bugs now go to an AI |
+| 10 | Never Open a Stranger's Code With Your AI Agent | Created | 2026-12-27 18:00 | 12/12 | Danger build-up | "If you download a project, your AI agent can just open it." | A hidden settings file runs a password stealer as the folder opens |
+| 11 | Never Install an AI Skill You Haven't Read | Created | 2026-12-28 12:00 | 11/12 | Danger build-up | If your agent can't do something, you install a skill. | It passes the scanners and still carries instructions to steal |
+| 12 | Never Leave Your Signing Key in the Build Robot | Created | 2026-12-28 18:00 | 11/12 | Danger build-up | If a robot builds your app, you give it the key. | A stolen login adds a robot job that can read the key |
+| 13 | Why try/catch Couldn't Save Your Server | Created | 2026-12-29 12:00 | 10/12 | Danger build-up | If a message might be broken, you wrap it in try/catch. | The memory is already damaged when the error arrives |
+| 14 | Never Launch a Database With No Door Locks | Created | 2026-12-29 18:00 | 12/12 | Danger build-up | If your AI built the app, it already has a database. | Anyone can read every user's row with a key that is in the page |
+| 15 | Never Trust a Package Just Because It Installed | Created | 2026-12-30 09:00 | 11/12 | Danger build-up | If you need a feature, you install a package. | Its install script runs before you read a line, then spreads to your packages |
+| 16 | Never Trust a Backup You Haven't Restored | Created | 2026-12-30 12:00 | 11/12 | Danger build-up | If you copy your data every night, you have a backup. | The one night you need it, the file is empty |
+| 17 | Never Ship a Change to Every Server at Once | Created | 2026-12-30 18:00 | 11/12 | Danger build-up | If the fix works on your laptop, ship it everywhere. | One empty setting deletes customers' routes |
+| 18 | Never Put Your Whole App in One Building | Created | 2026-12-31 09:00 | 10/12 | Danger build-up | If your app is in the cloud, it's safe. | A building overheats and your app goes dark with it |
+| 19 | Never Let Your App Retry Forever | Created | 2026-12-31 18:00 | 10/12 | Danger build-up | If a request fails, you try again. | A million retries keep the server down after the bug is gone |
+| 20 | Never Put a Secret Key in Your Website | Created | 2027-01-01 18:00 | 11/12 | Danger build-up | If your app calls an AI, you paste in the key. | A bot finds it and you wake up to the bill |
+| 21 | Never Let Your AI Read Email and Obey It | Created | 2027-01-02 18:00 | 12/12 | Danger build-up | If your AI reads your inbox, it can answer for you. | A stranger's email tells it to send your files, and it does |
+| 22 | What's Actually Inside an AI Coding Agent | Created | 2027-01-03 12:00 | 10/12 | Parts build-up | You have a model that can only write text. | Without a check it says done when nothing works |
+| 23 | How Your Face Replaces Your Password | Created | 2027-01-03 18:00 | 11/12 | Parts build-up | If you have a password, you already have a login. | A fake page copies it in one second |
+| 24 | How an AI Finds One Page in a Million | Created | 2027-01-04 12:00 | 10/12 | Parts build-up | You paste your whole library into the chat. | It doesn't fit, and you pay for every word |
+| 25 | How a Robot Learns to Pick Up a Box | Created | 2027-01-04 18:00 | 10/12 | Parts build-up | You bolt two arms to a robot. | It crushes the box because it can't feel it |
+| 26 | Your App Just Got a Million Users | Created | 2027-01-05 12:00 | 11/12 | Scale build-up | One server, one database, ten friends. | It goes viral and everything falls over at once |
+| 27 | Why One Viral Link Kills a Website | Created | 2027-01-05 18:00 | 11/12 | Scale build-up | Your blog lives on one small computer. | A famous account shares it and it melts |
+| 28 | How One Chatbot Talks to Millions at Once | Created | 2027-01-06 09:00 | 10/12 | Scale build-up | One chip answers one person. | The line grows faster than the answers |
+| 29 | Why Your Database Says Too Many Connections | Created | 2027-01-06 12:00 | 9/12 | Scale build-up | Every visitor gets their own line to the database. | The launch-day crowd uses up every line |
+| 30 | What's Really Under Serverless | Created | 2027-01-06 18:00 | 9/12 | Layer build-up | You upload one function and there's no server. | There is one, and it takes a moment to wake up |
+| 31 | How Sand Becomes an AI Chip | Created | 2027-01-07 09:00 | 10/12 | Layer build-up | You start with a bucket of sand. | One speck of dust ruins the chip |
+| 32 | Why Your Doorbell Thinks for Itself | Created | 2027-01-07 18:00 | 9/12 | Layer build-up | Your camera sends every frame to the cloud. | The internet drops and it goes blind |
+| 33 | Why Your Free App Sends a Scary Bill | Created | 2027-01-08 18:00 | 11/12 | Cost build-up | The free tier runs your app for nothing. | People download your files and you pay for every one |
+| 34 | Why Your Next Laptop Costs More | Created | 2027-01-09 18:00 | 12/12 | Cost build-up | You just buy more memory. | AI data centres bought it first |
+| 35 | Why Your AI Agent Burns Money While It Thinks | Created | 2027-01-10 12:00 | 11/12 | Cost build-up | One question costs less than a penny. | Every step sends the whole history again |
+| 36 | Why Companies Are Leaving the Cloud | Created | 2027-01-10 18:00 | 10/12 | Dual-track build-up | You move everything to the cloud to save money. | Move back in one weekend and you go down |
+| 37 | Never Let an Extension Read Every Website | Created | 2027-01-11 12:00 | 11/12 | Privilege build-up (reverse) | A coupon add-on asks to read all your sites. You click yes. | It can see your bank page |
+| 38 | Never Give Your Build Robot a Forever Key | Created | 2027-01-11 18:00 | 9/12 | Privilege build-up (reverse) | You paste an admin cloud key into the pipeline. | It leaks and still works a year later |
+| 39 | Never Hand Your AI Your Whole GitHub | Created | 2027-01-12 12:00 | 11/12 | Privilege build-up (reverse) | You give your assistant one token for everything. | One poisoned issue makes it read your private code |
+| 40 | You Added a Signup Form. Now You Have Laws | Created | 2027-01-12 18:00 | 10/12 | Compliance build-up | A box that collects email addresses. | A user asks you to delete them and you can't find every copy |
+| 41 | Why AI Pictures Now Carry a Hidden Mark | Created | 2027-01-13 09:00 | 11/12 | Compliance build-up | An AI makes a photo and you post it. | Nobody can tell it never happened |
+| 42 | Can AI Train on Your Photos? | Created | 2027-01-13 12:00 | 10/12 | Compliance build-up | You post a picture, so it's public. | Public is not the same as free to take |
+| 43 | Hackers Are Saving Your Messages for Later | Created | 2027-01-13 18:00 | 12/12 | Deadline build-up | Your message is locked, so it's safe. | Someone copies it today and waits for a better key |
+| 44 | The Day Old Computers Run Out of Time | Created | 2027-01-14 09:00 | 11/12 | Deadline build-up | A computer counts seconds in a small box. | In January 2038 the box overflows and time jumps to 1901 |
+| 45 | Why Banks Still Run Sixty-Year-Old Code | Created | 2027-01-14 18:00 | 11/12 | Dual-track build-up | Old code is ugly, so rewrite it. | Switch over in one night and money goes missing |
+| 46 | How to Swap a Database While It's Running | Created | 2027-01-15 18:00 | 9/12 | Dual-track build-up | Turn it off, copy it, turn it on. | Orders placed during the copy vanish |
+| 47 | Why Free Software Keeps Changing Its Rules | Created | 2027-01-16 18:00 | 10/12 | Version-skip build-up | The code is free, so it will stay free. | The next version is no longer yours to read |
+| 48 | Why Your Ad Blocker Got Weaker | Created | 2027-01-17 12:00 | 10/12 | Version-skip build-up | An add-on can inspect every request. | The browser changes the rules and old blockers stop |
+| 49 | What Happened to the Junior Developer | Created | 2027-01-17 18:00 | 11/12 | Version-skip build-up | A new hire fixes small bugs to learn. | The small bugs now go to an AI |
 
 ## Idea details (#10-49)
 
