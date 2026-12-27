@@ -16,7 +16,7 @@ each publish date below is the next slot in that schedule, in list order.
 | 6 | Stay Safe with AI | What an AI agent sees when it uses your computer | Ready | Thu 7 Jan 2027, 14:00 |
 | 7 | Stay Safe with AI | How AI safety filters work, and how jailbreaks slip past them | Ready | Fri 8 Jan 2027, 14:00 |
 | 8 | Stay Safe with AI | AI chatbots and your kids: 6 settings to check | Ready | Sat 9 Jan 2027, 14:00 |
-| 9 | Stay Safe with AI | Why AI text detectors flag essays you wrote yourself | Not Started | Tue 12 Jan 2027, 15:00 |
+| 9 | Stay Safe with AI | Why AI text detectors flag essays you wrote yourself | Ready | Tue 12 Jan 2027, 15:00 |
 | 10 | Stay Safe with AI | What an AI resume screener reads first | Not Started | Thu 14 Jan 2027, 14:00 |
 | 11 | Part by Part | Why your AI makes things up: where a wrong answer comes from | Not Started | Fri 15 Jan 2027, 14:00 |
 | 12 | Part by Part | How a chatbot is trained, in 5 stages | Not Started | Sat 16 Jan 2027, 14:00 |

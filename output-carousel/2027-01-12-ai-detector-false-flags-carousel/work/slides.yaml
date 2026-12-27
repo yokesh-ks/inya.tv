@@ -1,0 +1,111 @@
+- title:
+  - You wrote it.
+  - The detector
+  - says *AI did.*
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - paper:
+      text: my essay
+      stamp: AI?
+  - person:
+      mood: sad
+  alt: 'Cover: an essay stamped AI beside an upset writer. You wrote it. The detector says AI did.'
+- title:
+  - '*61%* of human'
+  - essays flagged.
+  body: Stanford researchers tested 7 detectors on 91 essays by non-native English writers. On average
+    61% were wrongly called AI.
+  props:
+  - stack:
+      text: essay
+      tag: HUMAN
+  - mark:
+      ok: false
+      text: “AI”
+  alt: Seven detectors wrongly flagged 61 percent on average of TOEFL essays by non-native writers.
+- title:
+  - Same tools,
+  - '*other writers.*'
+  body: On 88 essays by US eighth-graders, the same detectors were accurate. The gap was in who wrote.
+  props:
+  - paper:
+      text: US essays
+      stamp: HUMAN
+  - magnifier: {}
+  alt: The same detectors were accurate on US eighth-grade essays.
+- title:
+  - Many look for
+  - '*predictable* words.'
+  body: If a model can easily guess your next word, the text scores as “low perplexity”, which reads as
+    machine-like.
+  props:
+  - blocks:
+      items:
+      - The
+      - sun
+      - is
+      - hot
+  - robot: {}
+  alt: Many detectors treat easily predicted words as a sign of AI.
+- title:
+  - Plain writing
+  - '*looks guessable.*'
+  body: Simple words and familiar phrases, common when writing in a second language, can raise the flag.
+  props:
+  - bubble:
+      text: In conclusion…
+  - person: {}
+  alt: Simple, familiar wording can trigger a false flag.
+- title:
+  - Even OpenAI
+  - '*pulled its own.*'
+  body: It withdrew its AI text classifier in July 2023, citing a low rate of accuracy.
+  props:
+  - bin:
+      text: AI detector
+      tag: RETIRED
+  - calendar:
+      count: 2023
+      unit: JULY
+      top: PULLED
+  alt: OpenAI withdrew its AI text classifier in July 2023 for low accuracy.
+- title:
+  - A score is
+  - '*not proof.*'
+  body: It is a guess about style. Nobody should be failed on a detector score alone.
+  props:
+  - gavel:
+      text: SCORE?
+  - paper:
+      text: evidence
+  alt: A detector score is not proof.
+- title:
+  - Protect your
+  - '*own work*'
+  items:
+  - Write in a tool with version history
+  - Keep notes and rough drafts
+  - Save your sources
+  - Offer to explain your essay
+  - Ask what evidence they have
+  gap: 0.8
+  props:
+  - person
+  - paper:
+      text: drafts
+  alt: 'Checklist: keep version history, drafts and sources, offer to explain your work, ask for evidence.'
+- title:
+  - Send this to
+  - a friend who
+  - '*writes essays.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: keep drafts
+  - person:
+      shirt: green
+      reach: left
+  alt: Send this to a friend who writes essays.

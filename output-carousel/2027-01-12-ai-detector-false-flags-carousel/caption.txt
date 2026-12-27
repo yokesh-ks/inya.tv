@@ -1,0 +1,19 @@
+Why AI detectors flag essays people wrote themselves, and how to protect your work.
+
+In one Stanford study of 7 detectors, on average 61% of essays by non-native English writers were wrongly flagged.
+
+Send this to a friend who writes essays, before they need it.
+
+#aidetector #students #academicintegrity
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: an essay stamped AI beside an upset writer. You wrote it. The detector says AI did.
+2. Seven detectors wrongly flagged 61 percent on average of TOEFL essays by non-native writers.
+3. The same detectors were accurate on US eighth-grade essays.
+4. Many detectors treat easily predicted words as a sign of AI.
+5. Simple, familiar wording can trigger a false flag.
+6. OpenAI withdrew its AI text classifier in July 2023 for low accuracy.
+7. A detector score is not proof.
+8. Checklist: keep version history, drafts and sources, offer to explain your work, ask for evidence.
+9. Send this to a friend who writes essays.
