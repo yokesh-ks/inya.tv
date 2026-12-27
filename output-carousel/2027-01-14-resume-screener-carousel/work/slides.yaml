@@ -1,0 +1,114 @@
+- title:
+  - Software reads
+  - your resume
+  - '*before anyone.*'
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - paper:
+      text: resume
+      lines:
+      - name
+      - skills
+  - robot: {}
+  alt: 'Cover: a robot reading a resume. Software reads your resume before anyone.'
+- title:
+  - 'Step one:'
+  - '*pull the text.*'
+  body: A parser reads the file and sorts it into fields such as name, contact and work history.
+  props:
+  - paper:
+      text: resume
+  - funnel:
+      items:
+      - name
+      - email
+      - jobs
+      out: fields
+  alt: A parser turns the resume into fields.
+- title:
+  - Fancy layouts
+  - '*can break it.*'
+  body: Greenhouse lists tables, headers, footers, text boxes, graphics and photos as causes of failed
+    parsing.
+  props:
+  - paper:
+      text: 2 columns
+      stamp: UNREAD
+  - photo: {}
+  alt: Tables, headers, text boxes and graphics can stop a resume being read.
+- title:
+  - A picture of
+  - text is a *problem.*
+  body: A resume uploaded as an image, not a document such as DOCX or PDF, may not be read at all.
+  props:
+  - photo:
+      tag: resume.jpg
+  - mark:
+      ok: false
+  alt: Do not upload your resume as an image.
+- title:
+  - 'Then: must-have'
+  - '*questions.*'
+  body: Many systems filter on knockout answers, such as a required licence or qualification.
+  props:
+  - toggles:
+      rows:
+      - text: Licence?
+      - text: Degree?
+        'on': false
+  - stopsign:
+      text: OUT
+  alt: Knockout questions can filter applicants out.
+- title:
+  - Then *keywords*
+  - and ranking.
+  body: Tools may rank applicants on keywords and qualifications. Use the job post’s own words, where
+    they are true.
+  props:
+  - magnifier:
+      text: skills
+  - stack:
+      text: resume
+      tag: RANKED
+  alt: Tools rank on keywords and qualifications.
+- title:
+  - Some never
+  - '*reach a person.*'
+  body: A US EEOC witness said in 2023 that applicants are often rejected by algorithmic tools with no
+    human review.
+  props:
+  - bin:
+      text: resume
+      tag: REJECTED
+  - robot: {}
+  alt: Some applicants are rejected with no human review.
+- title:
+  - Before you
+  - '*apply*'
+  items:
+  - One column, clear headings
+  - Contact details in the body
+  - No photos or text boxes
+  - DOCX or text-based PDF
+  - Job words, only if true
+  gap: 0.8
+  props:
+  - person
+  - paper:
+      text: resume
+  alt: 'Checklist: one column, contact in the body, no graphics, a real document file, honest keywords.'
+- title:
+  - Send this to
+  - a friend who is
+  - '*job hunting.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: good luck
+  - person:
+      shirt: green
+      reach: left
+  alt: Send this to a friend who is job hunting.

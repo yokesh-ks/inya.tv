@@ -1,0 +1,19 @@
+What an AI resume screener reads first: the plain text it can pull out of your file.
+
+Keep the layout simple, answer the must-have questions, and use the job post's words only where they are true.
+
+Send this to a friend who is applying this week.
+
+#resumetips #jobsearch #atsresume
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a robot reading a resume. Software reads your resume before anyone.
+2. A parser turns the resume into fields.
+3. Tables, headers, text boxes and graphics can stop a resume being read.
+4. Do not upload your resume as an image.
+5. Knockout questions can filter applicants out.
+6. Tools rank on keywords and qualifications.
+7. Some applicants are rejected with no human review.
+8. Checklist: one column, contact in the body, no graphics, a real document file, honest keywords.
+9. Send this to a friend who is job hunting.
