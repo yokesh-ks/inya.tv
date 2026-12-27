@@ -1,0 +1,113 @@
+- title:
+  - How Instagram
+  - picks your
+  - '*next reel.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - phone:
+      title: Reels
+      lines:
+      - next ▲
+  - robot: {}
+  alt: 'Cover: a phone with Reels and a robot. How Instagram picks your next reel.'
+- title:
+  - Many systems,
+  - '*not one.*'
+  body: Instagram says Feed, Stories, Explore and Reels each rank in their own way. Reels leans to entertainment.
+  props:
+  - blocks:
+      items:
+      - Feed
+      - Stories
+      - Explore
+      - Reels
+  - person: {}
+  alt: Each part of Instagram has its own ranking.
+- title:
+  - 'Step 1:'
+  - '*gather.*'
+  body: It first collects reels you might like. Most come from accounts you don’t follow.
+  props:
+  - funnel:
+      items:
+      - reel
+      - reel
+      - reel
+      out: shortlist
+  - phone:
+      title: new to you
+  alt: Candidate reels are gathered, mostly from accounts you do not follow.
+- title:
+  - 'Step 2:'
+  - '*predict.*'
+  body: It guesses if you will reshare a reel, watch it to the end, like it, or open its audio page.
+  props:
+  - toggles:
+      rows:
+      - text: Reshare?
+      - text: Finish?
+      - text: Like?
+      - text: Audio?
+  - robot: {}
+  alt: It predicts resharing, full watches, likes and visits to the audio page.
+- title:
+  - Your activity
+  - '*counts most.*'
+  body: Likes, saves, shares and comments on reels, and your history with the person who posted.
+  props:
+  - person: {}
+  - shelf:
+      title: YOU
+      items:
+      - liked
+      - saved
+      - shared
+  alt: Your activity and history with the poster are top signals.
+- title:
+  - 'Then: the'
+  - '*reel itself.*'
+  body: Signals such as the audio track, what the video looks like, and how popular it is.
+  props:
+  - film: {}
+  - wave:
+      text: audio
+  alt: Signals about the reel include audio, visuals and popularity.
+- title:
+  - You can
+  - '*push back.*'
+  body: Tap “Not interested” on reels you don’t want, and use Instagram’s content controls.
+  props:
+  - mark:
+      ok: false
+      text: Not interested
+  - person: {}
+  alt: Use Not interested and content controls to steer recommendations.
+- title:
+  - Train *your*
+  - feed
+  items:
+  - Watch what you want more of
+  - Skip what you don’t
+  - Tap Not interested
+  - Save and share on purpose
+  - Check your content settings
+  gap: 0.8
+  props:
+  - person
+  - phone
+  alt: 'Checklist: watch what you want, skip the rest, use Not interested, share deliberately, check settings.'
+- title:
+  - Send this to
+  - the friend whose
+  - '*feed is weird.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: fix it
+  - person:
+      shirt: green
+      reach: left
+  alt: Send this to a friend with a strange feed.

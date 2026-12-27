@@ -1,0 +1,19 @@
+How Instagram's AI picks your next reel: gather candidates, predict what you will do, rank them.
+
+Instagram lists resharing, watching to the end, liking and opening the audio page among its key predictions.
+
+Send this to the friend whose feed got weird.
+
+#instagramalgorithm #reels #aiexplained
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a phone with Reels and a robot. How Instagram picks your next reel.
+2. Each part of Instagram has its own ranking.
+3. Candidate reels are gathered, mostly from accounts you do not follow.
+4. It predicts resharing, full watches, likes and visits to the audio page.
+5. Your activity and history with the poster are top signals.
+6. Signals about the reel include audio, visuals and popularity.
+7. Use Not interested and content controls to steer recommendations.
+8. Checklist: watch what you want, skip the rest, use Not interested, share deliberately, check settings.
+9. Send this to a friend with a strange feed.

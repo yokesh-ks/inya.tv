@@ -1,0 +1,49 @@
+{
+ "slides": [
+  {
+   "file": "slide-01.jpg",
+   "bytes": 141999,
+   "alt": "Cover: a phone with Reels and a robot. How Instagram picks your next reel."
+  },
+  {
+   "file": "slide-02.jpg",
+   "bytes": 186673,
+   "alt": "Each part of Instagram has its own ranking."
+  },
+  {
+   "file": "slide-03.jpg",
+   "bytes": 144729,
+   "alt": "Candidate reels are gathered, mostly from accounts you do not follow."
+  },
+  {
+   "file": "slide-04.jpg",
+   "bytes": 176635,
+   "alt": "It predicts resharing, full watches, likes and visits to the audio page."
+  },
+  {
+   "file": "slide-05.jpg",
+   "bytes": 176462,
+   "alt": "Your activity and history with the poster are top signals."
+  },
+  {
+   "file": "slide-06.jpg",
+   "bytes": 147279,
+   "alt": "Signals about the reel include audio, visuals and popularity."
+  },
+  {
+   "file": "slide-07.jpg",
+   "bytes": 144773,
+   "alt": "Use Not interested and content controls to steer recommendations."
+  },
+  {
+   "file": "slide-08.jpg",
+   "bytes": 138483,
+   "alt": "Checklist: watch what you want, skip the rest, use Not interested, share deliberately, check settings."
+  },
+  {
+   "file": "slide-09.jpg",
+   "bytes": 137799,
+   "alt": "Send this to a friend with a strange feed."
+  }
+ ]
+}
