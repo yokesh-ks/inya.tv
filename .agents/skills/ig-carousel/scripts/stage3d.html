@@ -1,0 +1,184 @@
+<!doctype html>
+<!-- The shared 3D stage. render_3d.py pastes in the prop library and a carousel's slides.
+One slide's spec: title (lines, *words* accented), body, items (checklist), series, swipe,
+props (row, left to right; each { name: {options} }), gap. Prop options also take
+scale, turn (radians), and place: front | back (centred, outside the row).
+The props are fitted into the space the text leaves; nothing is positioned by hand. -->
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+__FONTS__
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1350px; overflow:hidden; font-family:P, sans-serif; }
+canvas { position:absolute; inset:0; }
+.who { position:absolute; left:72px; top:56px; display:flex; align-items:center; gap:16px; font-weight:700; font-size:34px; color:#1b2333; }
+.who img { width:64px; height:64px; border-radius:50%; }
+h1 { position:absolute; left:72px; right:56px; top:164px; font-weight:800; font-size:100px; line-height:1.08; color:#1b2333; letter-spacing:-2px; }
+h1 em { font-style:normal; color:#fff; -webkit-text-stroke:16px #1b2333; paint-order:stroke fill; }
+p { position:absolute; left:72px; right:72px; bottom:64px; background:#fffdf4; border:7px solid #1d1a1f; border-radius:32px; box-shadow:0 10px 0 #1d1a1f; padding:26px 36px; font-weight:700; font-size:38px; line-height:1.4; color:#1b2333; }
+.swipe { position:absolute; right:64px; bottom:56px; background:#ffb52e; border:7px solid #1d1a1f; border-radius:60px; box-shadow:0 8px 0 #1d1a1f; padding:14px 40px; font-weight:800; font-size:40px; color:#1b2333; }
+.series { position:absolute; left:64px; bottom:56px; background:#1b2333; border-radius:60px; padding:20px 38px; font-weight:700; font-size:34px; color:#fff; }
+ul { position:absolute; left:72px; right:72px; top:440px; list-style:none; background:#fffdf4; border:7px solid #1d1a1f; border-radius:32px; box-shadow:0 10px 0 #1d1a1f; padding:14px 36px; font-weight:700; font-size:37px; line-height:1.35; color:#1b2333; }
+li { display:flex; gap:22px; padding:16px 0; } li::before { content:"\2713"; color:#d63a1e; font-weight:800; }
+h1.big { top:190px; font-size:92px; }
+</style>
+</head>
+<body>
+<canvas id="world" width="1080" height="1350"></canvas>
+<div class="who"><img src="__LOGO__">@inya.tv</div>
+<div id="text"></div>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
+const RW = 1080, RH = 1350, PI = Math.PI;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("world"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(RW, RH, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, RW / RH, 0.02, 100);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, eOut = t => 1 - Math.pow(1 - t, 3), eIn = t => t * t * t;
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const bump = (t, a, b, r = .2) => sm(a, a + r, t) * (1 - sm(b - r, b, t));
+const backOut = x => { const c = 1.9, y = x - 1; return 1 + (c + 1) * y * y * y + c * y * y; };
+const V = (x, y, z) => new THREE.Vector3(x, y, z), vl = (a, b, t) => a.clone().lerp(b, t);
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+
+// ---------- toon materials + screen-space outlines
+const GM = new THREE.DataTexture(new Uint8Array([70, 170, 255]), 3, 1, THREE.RedFormat);
+GM.minFilter = GM.magFilter = THREE.NearestFilter; GM.generateMipmaps = false; GM.needsUpdate = true;
+const MC = new Map();
+const M = (c, x) => { if (!x && MC.has(c)) return MC.get(c); const m = new THREE.MeshToonMaterial({ color: c, gradientMap: GM, ...(x || {}) }); if (!x) MC.set(c, m); return m; };
+const BASIC = (c, x = {}) => new THREE.MeshBasicMaterial({ color: c, ...x });
+const OLM = new THREE.ShaderMaterial({
+  uniforms: { px: { value: 3.0 }, res: { value: new THREE.Vector2(RW, RH) }, col: { value: new THREE.Color(0x12101a) } },
+  vertexShader: `attribute vec3 onorm; uniform float px; uniform vec2 res;
+    void main(){ vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      vec3 n = normalize(normalMatrix * onorm); vec2 d = (projectionMatrix * vec4(n, 0.0)).xy; float l = length(d);
+      d = l > 1e-5 ? d / l : vec2(0.0); c.xy += d * px / res * 2.0 * c.w; gl_Position = c; }`,
+  fragmentShader: `uniform vec3 col; void main(){ gl_FragColor = vec4(col, 1.0); }`,
+  side: THREE.BackSide });
+function onorm(geo) {
+  if (geo.attributes.onorm) return; const p = geo.attributes.position, n = geo.attributes.normal, map = new Map();
+  const key = i => Math.round(p.getX(i) * 1e4) + "," + Math.round(p.getY(i) * 1e4) + "," + Math.round(p.getZ(i) * 1e4);
+  for (let i = 0; i < p.count; i++) { const k = key(i); const a = map.get(k) || [0, 0, 0]; a[0] += n.getX(i); a[1] += n.getY(i); a[2] += n.getZ(i); map.set(k, a); }
+  const arr = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const a = map.get(key(i)), l = Math.hypot(a[0], a[1], a[2]) || 1; arr[i * 3] = a[0] / l; arr[i * 3 + 1] = a[1] / l; arr[i * 3 + 2] = a[2] / l; }
+  geo.setAttribute("onorm", new THREE.BufferAttribute(arr, 3));
+}
+function addOutlines() { const list = []; scene.traverse(o => { if (o.isMesh && o.userData.ol && !o.userData.olDone) list.push(o); });
+  for (const o of list) { onorm(o.geometry); const m = new THREE.Mesh(o.geometry, OLM); m.userData.isOL = true; o.add(m); o.userData.olDone = true; } }
+
+// ---------- builders
+const TEX = [];
+function ctex(w, h, draw, rep) { const c = document.createElement("canvas"); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } t.userData = { c, draw }; draw(c.getContext("2d"), w, h); TEX.push(t); return t; }
+function redraw(t, ...a) { t.userData.draw(t.userData.c.getContext("2d"), t.userData.c.width, t.userData.c.height, ...a); t.needsUpdate = true; }
+function mesh(geo, mat, x = 0, y = 0, z = 0, parent = scene, ol = true) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.userData.ol = ol; parent.add(m); return m; }
+function rbox(w, h, d, r = .04, s = 3) { const g = new THREE.BoxGeometry(w, h, d, s, s, s), p = g.attributes.position, v = new THREE.Vector3(), hw = w / 2 - r, hh = h / 2 - r, hd = d / 2 - r;
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const c = V(clamp(v.x, -hw, hw), clamp(v.y, -hh, hh), clamp(v.z, -hd, hd)); const n = v.clone().sub(c); if (n.lengthSq() > 1e-9) n.setLength(r); p.setXYZ(i, c.x + n.x, c.y + n.y, c.z + n.z); }
+  g.computeVertexNormals(); return g; }
+const box = (w, h, d, mat, x, y, z, parent = scene, r = 0, ol = true) => mesh(r ? rbox(w, h, d, r) : new THREE.BoxGeometry(w, h, d), mat, x, y, z, parent, ol);
+const sph = (r, mat, x, y, z, parent = scene, ol = true, seg = 18) => mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * .7)), mat, x, y, z, parent, ol);
+function limb(a, b, r0, r1, mat, parent = scene, ol = true) { const d = b.clone().sub(a), L = d.length(); const m = mesh(new THREE.CylinderGeometry(r1, r0, L, 10), mat, 0, 0, 0, parent, ol); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m; }
+// ---------- people
+function person(shirt, parent = scene, hairCol = 0x4a3428) { const g = grp(0, 0, 0, parent);
+  [-.07, .07].forEach(a => cyl(.045, .045, .3, M(0x45506e), a, .15, 0, g));
+  mesh(new THREE.CapsuleGeometry(.13, .2, 4, 12), M(shirt), 0, .48, 0, g);
+  const head = grp(0, .82, 0, g); sph(.15, M(0xf2c29a), 0, 0, 0, head); const hair = sph(.158, M(hairCol), 0, .038, -.028, head); hair.scale.set(1, .85, .95);
+  const eyes = [-.052, .052].map(a => sph(.019, BASIC(0x1d1a1f), a, 0, .146, head, false, 8));
+  const smile = mesh(new THREE.TorusGeometry(.04, .009, 6, 12, PI), BASIC(0x1d1a1f), 0, -.05, .14, head, false); smile.rotation.z = PI;
+  const frown = mesh(new THREE.TorusGeometry(.036, .009, 6, 12, PI), BASIC(0x1d1a1f), 0, -.085, .14, head, false);
+  const brows = [-1, 1].map(s => { const b = box(.07, .016, .012, BASIC(0x1d1a1f), s * .055, .048, .147, head, 0, false); b.rotation.z = s * .45; return b; });
+  const arms = [-1, 1].map(s => { const sh = grp(s * .16, .6, 0, g); cyl(.032, .032, .26, M(shirt), 0, -.12, 0, sh); sph(.042, M(0xf2c29a), 0, -.26, 0, sh); sh.rotation.z = s * .12; return sh; });
+  const face = mood => { smile.visible = mood === "smile" || mood === "sly"; frown.visible = mood === "sad"; brows.forEach(b => b.visible = mood === "sly"); };
+  face("smile"); return { g, head, arms, eyes, face }; }
+await document.fonts.load("800 100px P"); await document.fonts.load("700 40px P");
+
+
+const SKY = 0xcfe3ee;
+scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 12, 30);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9a90a8, 1.55));
+const sun = new THREE.DirectionalLight(0xfff2d8, 1.45); sun.position.set(-3, 7, 5); scene.add(sun);
+const grp = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+const cyl = (rt, rb, h, mat, x, y, z, parent = scene, ol = true, s = 24) => mesh(new THREE.CylinderGeometry(rt, rb, h, s), mat, x, y, z, parent, ol);
+function label(txt, w, h, x, y, z, parent, bg = "#fffdf4", fg = "#1d1a1f") {
+  const tex = ctex(512, Math.round(512 * h / w), (g, cw, ch) => {
+    g.fillStyle = bg; g.beginPath(); g.roundRect(5, 5, cw - 10, ch - 10, 30); g.fill(); g.strokeStyle = "#1d1a1f"; g.lineWidth = 10; g.stroke();
+    let f = Math.round(ch * .5); do g.font = "800 " + f-- + "px P"; while (g.measureText(txt).width > cw - 60);
+    g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, cw / 2, ch / 2 + 4); });
+  return mesh(new THREE.PlaneGeometry(w, h), BASIC(0xffffff, { map: tex, transparent: true }), x, y, z, parent, false);
+}
+// floor
+const floor = mesh(new THREE.PlaneGeometry(60, 60), M(0xbfb6d6), 0, 0, 0, scene, false); floor.rotation.x = -PI / 2;
+for (let i = -7; i <= 7; i++) for (let j = -7; j <= 7; j++) if ((i + j) % 2 === 0) { const t = mesh(new THREE.PlaneGeometry(1, 1), M(0xc9c1de), i, .003, j, scene, false); t.rotation.x = -PI / 2; }
+
+
+__PROPS__
+
+const SPEC = __SPEC__;
+const N = +new URLSearchParams(location.search).get("s") || 1;
+const S = SPEC[N - 1];
+const fail = m => { throw new Error(`slide ${N}: ${m}`); };
+const rich = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+const T = document.getElementById("text");
+T.innerHTML = `<h1>${[].concat(S.title).map(rich).join("<br>")}</h1>`
+  + (S.items ? `<ul>${S.items.map(i => `<li>${rich(i)}</li>`).join("")}</ul>` : "")
+  + (S.body ? `<p>${rich(S.body)}</p>` : "")
+  + (S.series ? `<div class="series">${rich(S.series)}</div>` : "")
+  + (S.swipe ? `<div class="swipe">Swipe →</div>` : "");
+
+// build the props and stand them in a row
+const row = [], loose = [];
+for (const entry of S.props ?? []) {
+  const [name, o] = typeof entry === "string" ? [entry, {}] : Object.entries(entry)[0];
+  if (!PROPS[name]) fail(`unknown prop "${name}". Known: ${Object.keys(PROPS).join(", ")}`);
+  const g = grp(); PROPS[name](o ?? {}, g);
+  g.scale.setScalar(o?.scale ?? 1); g.rotation.y = o?.turn ?? 0; g.updateMatrixWorld(true);
+  (o?.place ? loose : row).push({ g, place: o?.place, b: new THREE.Box3().setFromObject(g) });
+}
+const gap = S.gap ?? .2;
+let x = -(row.reduce((w, p) => w + p.b.max.x - p.b.min.x, 0) + gap * (row.length - 1)) / 2;
+for (const p of row) { p.g.position.x += x - p.b.min.x; x += p.b.max.x - p.b.min.x + gap; }
+for (const p of loose) p.g.position.z = p.place === "back" ? -1.4 : .7;
+
+// where the text leaves room
+const rect = e => e.getBoundingClientRect();
+const topOf = [...T.querySelectorAll("p,.series,.swipe")].reduce((m, e) => Math.min(m, rect(e).top), RH - 40);
+for (const e of T.querySelectorAll("h1,ul,p,.series,.swipe")) {
+  const r = rect(e);
+  if (r.right > RW - 20 || r.bottom > RH - 10 || e.scrollWidth > e.clientWidth + 2) fail(`text runs off the slide: "${e.textContent.slice(0, 40)}"`);
+}
+
+camera.position.set(0, 2.1, 6.9); camera.lookAt(0, .98, 0); camera.updateMatrixWorld(true);
+addOutlines(); scene.updateMatrixWorld(true);
+if (row.length || loose.length) {
+  const at = [], v = V();
+  for (const { g } of [...row, ...loose]) g.traverse(m => {
+    if (!m.isMesh) return;
+    const a = m.geometry.attributes.position;
+    for (let i = 0; i < a.count; i++) {
+      v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld).project(camera);
+      at.push([(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]);
+    }
+  });
+  const s = at.reduce((s, [x, y]) => ({ x0: Math.min(s.x0, x), x1: Math.max(s.x1, x), y1: Math.max(s.y1, y) }), { x0: 1e9, x1: -1e9, y1: -1e9 });
+  // every line of text is a box the props may not enter. A short headline line leaves room beside it
+  const range = document.createRange();
+  const boxes = [...T.querySelectorAll("h1")].flatMap(h => { range.selectNodeContents(h); return [...range.getClientRects()]; })
+    .concat([...T.querySelectorAll("ul,p,.series,.swipe")].map(rect), [rect(document.querySelector(".who"))]);
+  const cx = (s.x0 + s.x1) / 2, floor = Math.min(topOf - 30, RH - 90);
+  const fits = k => at.every(([x, y]) => {
+    const px = RW / 2 + (x - cx) * k, py = floor - (s.y1 - y) * k;
+    return px > 50 && px < RW - 50 && boxes.every(r => px < r.left - 24 || px > r.right + 24 || py < r.top - 24 || py > r.bottom + 24);
+  });
+  let lo = .45, hi = 1.8;
+  if (!fits(lo)) fail("no room for the props; shorten the title, body or list, or use fewer props");
+  for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+  camera.setViewOffset(RW, RH, cx - RW / 2 / lo, s.y1 - floor / lo, RW / lo, RH / lo);
+}
+renderer.render(scene, camera);
+</script>
+</body>
+</html>

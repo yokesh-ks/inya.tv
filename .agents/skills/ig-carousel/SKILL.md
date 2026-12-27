@@ -4,15 +4,15 @@ description: >-
   Instagram carousel skill: plan, write, design and post Instagram carousels that people save and
   send, for an app, SaaS, product or personal brand. Picks a proven format (step-by-step,
   listicle, myth vs fact, framework, case study, tweet-card thread, photo story), writes the
-  cover and a slide 2 that works on its own, renders native-looking 1080x1350 JPEG slides locally
-  (Python + Pillow, bundled open-source fonts, no browser, no paid API, no posting service),
+  cover and a slide 2 that works on its own, renders 3D 1080x1350 JPEG slides locally in the
+  inya.tv reel style (local Chrome + three.js, no paid API, no posting service),
   writes alt text and a keyword-first caption, and delivers the finished carousel to
-  `productions/<date>-<slug>/` for you to post yourself. Use when someone says "instagram
+  `output-carousel/<date>-<slug>/` for you to post yourself. Use when someone says "instagram
   carousel," "make a carousel," "carousel post," "carousel for my app," "turn this into a
   carousel," "educational carousel," "swipe post," or "carousel template." Never invents
   results, reviews or stories, never posts anything itself. Standalone: needs no other skills.
 metadata:
-  version: 1.0.1
+  version: 1.1.0
 license: MIT
 ---
 
@@ -111,46 +111,72 @@ post.
 
 ## Step 3: Render
 
-Everything for this carousel lives at `productions/<date>-<slug>/`, the same convention
-`build-up-shorts` uses: deliverables at the top level, render intermediates under `work/`.
+Everything for this carousel lives at `output-carousel/<date>-<slug>/`: deliverables at the top
+level, sources and intermediates under `work/`.
 
-Write `carousel.json` to `productions/<date>-<slug>/work/carousel.json` and render into the
-production folder's top level, since the slides are the deliverable:
+### 3D (the default for inya.tv)
+
+Every slide is a 3D scene in the reel style with the words over it. Text-only slides were tried
+and rejected as too plain.
+
+Write `work/slides.yaml`: one entry per slide with its words, its alt line and its props. No
+coordinates: the stage stands the props in a row and fits them around the text.
+
+```yaml
+- title: [Gone from screen., "*Not gone yet.*"]   # one item per line; *accented*
+  body: ChatGPT schedules a deleted chat for permanent deletion within 30 days.
+  props: [{bin: {text: "my salary is…"}}, {calendar: {count: 30}}]
+  alt: A deleted chat is scheduled for deletion within 30 days.
+```
+
+Other keys are listed at the top of `scripts/stage3d.html`, and the props with their options in
+`scripts/props3d.js`. A prop the library lacks goes in `work/props.js`
+(`PROPS.name = (options, group) => {...}`); move it into the library once a second carousel
+wants it. Then run, with a Python that has Pillow and PyYAML (`.venv_chatterbox/bin/python`
+here):
+
+```bash
+python3 .agents/skills/ig-carousel/scripts/render_3d.py output-carousel/<date>-<slug>/
+```
+
+Add slide numbers to redo only those. It needs Google Chrome (set `CHROME` if it is elsewhere)
+and a network connection for three.js. It writes the slides, `contact-sheet.png`,
+`cover-grid.png` and `manifest.json`. A worked example is
+`output-carousel/2026-12-27-deleted-chat-carousel/work/slides.yaml`.
+
+- **One picture per idea.** Each slide has a prop that shows its claim (a bin, a calendar, a
+  shelf, a stop sign), not decoration.
+- **A recurring cast.** The person in yellow is the viewer and the robot is the AI.
+- **Layout:** handle top left, headline with one `<em>` phrase, scene in the middle, body in a
+  `<p>` card at the bottom. The cover has the series pill and "Swipe".
+- **No logos of other companies** and no real people: name them in the text.
+
+The render stops on an unknown prop, on text that runs off the slide and when the props have no
+room, and it keeps props clear of the text. It cannot judge the picture: open the contact sheet
+and look for a prop hiding another, scenes too small to read and props that do not show the
+claim.
+
+### Text only (when the user asks for it)
+
+`scripts/render_carousel.py` reads `work/carousel.json` and needs no browser:
 
 ```bash
 python3 .agents/skills/ig-carousel/scripts/render_carousel.py \
-  productions/<date>-<slug>/work/carousel.json --out productions/<date>-<slug>/
+  output-carousel/<date>-<slug>/work/carousel.json --out output-carousel/<date>-<slug>/
 ```
 
-Spec format, slide types and style presets are documented at the top of the script and in
-`references/design-rules.md`. In short:
+Spec format and style presets (`editorial`, `notes`, `tweet`) are at the top of the script and
+in `references/design-rules.md`. Fix every warning it prints.
 
-- **Presets:** `editorial` (serif or sans headlines on paper or dark), `notes` (plain, phone
-  notes look), `tweet` (tweet-card thread, light or dark). Photo slides work on any preset.
-  Use the tweet look only for the user's own voice; if the brand isn't on X, use `notes`.
-- **Slide types:** `cover` (text, photo or screenshot), `text`, `step`, `list` (recap or
-  checklist), `myth`, `stat` (with a `source`), `tweet`, `photo`, `screenshot`, `beforeafter`,
-  `cta`.
-- **Size:** 1080x1350 JPEG, the size the Instagram API accepts. `"ratio": "3:4"` makes 1080x1440
-  for manual upload only; the API rejects it.
-- **Fonts:** Inter and Instrument Serif, bundled (SIL Open Font License). No emoji on slides;
-  put them in the caption.
+### Either way
 
-The script writes the slides, `contact-sheet.png`, `cover-grid.png` (the cover as the profile
-grid shows it) and `manifest.json` (byte sizes, alt text, warnings). **Open every slide at full
-size, then the contact sheet. Judge the cover from `cover-grid.png`, not the full-size image.**
-Fix every warning: text below the size floor, too many words, text on a face, a number without a
-source, a missing alt text. Then check what no script can:
+**1080x1350 JPEG.** No emoji on slides; put them in the caption. Then check:
 
-- Does the cover stop you at grid size?
+- Does the cover stop you at grid size? Judge it from `cover-grid.png`.
 - Does slide 2 make sense if it's the first slide someone sees?
 - Is every slide one idea, and does each one give a reason to swipe?
-- Does every line end on a strong word? Write line breaks into headlines (`\n`) where they
-  read best.
+- Does every line end on a strong word?
 - Would the user be proud to post this under their own name?
-
-Photos: one shoot per carousel looks intentional; five unrelated stock photos look like stock.
-Free photos with a commercial license come from Pexels and Unsplash; keep a credits file.
 
 ## Step 4: Deliver
 
@@ -164,7 +190,7 @@ to post it themselves:
 - `manifest.json` (byte sizes and warnings, so the user can confirm nothing was flagged).
 
 Several accounts: build one variant per account (its own cover, never the identical carousel)
-each in its own `productions/<date>-<slug>-<account>/` folder. Show the user the contact sheet
+each in its own `output-carousel/<date>-<slug>-<account>/` folder. Show the user the contact sheet
 and caption before calling it done — not for a yes to post, since nothing here posts, but so
 they're not posting something broken.
 

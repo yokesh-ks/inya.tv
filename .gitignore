@@ -18,6 +18,12 @@ productions/**/*.jpg
 productions/**/*.jpeg
 productions/**/.hyperframes/
 
+# Carousels: keep sources and text, ignore the images and the built page
+output-carousel/**/*.png
+output-carousel/**/*.jpg
+output-carousel/**/*.jpeg
+output-carousel/**/slides.html
+
 # Logs
 *.log
 productions/**/log.txt

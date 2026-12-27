@@ -59,7 +59,7 @@ state files into the repo:
   several `scripts/` entries — see "Research pipeline" below.
 - **ig-carousel** (`.agents/skills/ig-carousel/SKILL.md`) — plans, writes
   and renders Instagram carousels, then delivers the finished slides and
-  caption to `productions/<date>-<slug>/`; adapted from
+  caption to `output-carousel/<date>-<slug>/`, as 3D scenes in the reel style; adapted from
   `social-media-skills/instagram-carousel-skill` — the original's
   WoopSocial upload step is removed entirely, not merely disabled.
 - **ig-caption** (`.agents/skills/ig-caption/SKILL.md`) — writes and lints

@@ -7,6 +7,7 @@ a person checks before planning or research, not research scratch output.
 - `formats.md` - the 10 build-up sub-formats for the software-industry track.
 - `posts.md` - every video and video idea in one table, scored against the
   adapted rubric (see `scoring.md`).
+- `carousels.md` - every carousel and carousel idea in one table.
 - `schedule/ig-reels.md` - the weekly reel posting slots (IST).
 - `schedule/carousel.md` - the weekly carousel posting slots (IST).
 

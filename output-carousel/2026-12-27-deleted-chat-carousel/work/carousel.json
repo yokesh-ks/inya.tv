@@ -1,0 +1,27 @@
+{
+  "theme": {
+    "preset": "editorial", "mode": "dark", "bg": "#1b2333", "fg": "#ffffff", "muted": "#aab4c4", "accent": "#ffb52e",
+    "headline_font": "sans", "name": "inya.tv", "handle": "@inya.tv", "avatar": "../../../apps/web/public/icon-512.png"
+  },
+  "slides": [
+    {"type": "cover", "kicker": "Stay Safe with AI", "title": "You deleted\nthe chat.\n*It still remembers.*",
+     "alt": "Cover: You deleted the chat. It still remembers."},
+    {"type": "text", "title": "Gone from screen.\n*Not gone yet.*", "body": "ChatGPT schedules a deleted chat for permanent deletion within 30 days. Security or legal duties can make it longer.",
+     "alt": "A deleted ChatGPT chat is scheduled for permanent deletion within 30 days, or longer for security or legal duties."},
+    {"type": "text", "title": "Memory is a\n*separate list.*", "body": "If ChatGPT saved a detail as a memory, deleting the chat leaves it there. Delete the memory too.",
+     "alt": "Saved memories stay when you delete a chat, so delete the memory too."},
+    {"type": "text", "title": "In 2025, delete\n*kept a copy.*", "body": "A court order made OpenAI keep users' ChatGPT chats, deleted ones included. That duty ended on 26 September 2025.",
+     "alt": "A 2025 court order made OpenAI keep deleted ChatGPT chats until 26 September 2025."},
+    {"type": "text", "title": "Gemini can keep\nit *for 3 years.*", "body": "If a human reviewer saw your chat, deleting your history does not remove their copy.",
+     "alt": "Gemini chats seen by human reviewers are kept for up to three years even after you delete your history."},
+    {"type": "text", "title": "Samsung said\n*stop.*", "body": "May 2023: an engineer put internal source code into ChatGPT. Samsung then banned staff from using AI chatbots.",
+     "alt": "In May 2023 Samsung banned AI chatbots after an engineer uploaded source code to ChatGPT."},
+    {"type": "text", "title": "Temporary chat is\n*not invisible.*", "body": "It stays out of your history, but OpenAI may keep a copy for up to 30 days.",
+     "alt": "A temporary chat can still be kept by OpenAI for up to 30 days."},
+    {"type": "list", "title": "Before you\n*hit send*", "marker": "check",
+     "items": ["No passwords or OTPs", "No Aadhaar, PAN or bank numbers", "No company code or client data", "Delete saved memories too", "In Data controls, turn off model training"],
+     "alt": "Checklist: no passwords or OTPs, no ID or bank numbers, no work data, delete memories, turn off model training."},
+    {"type": "cta", "title": "Send this to the friend who tells AI *everything.*",
+     "alt": "Send this to the friend who tells AI everything."}
+  ]
+}

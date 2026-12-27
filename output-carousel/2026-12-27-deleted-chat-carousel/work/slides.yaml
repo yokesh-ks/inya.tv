@@ -1,0 +1,65 @@
+# Carousel 1. Keys are documented at the top of scripts/stage3d.html.
+- title: ["You deleted", "the chat.", "*It still*", "*remembers.*"]
+  series: Stay Safe with AI
+  swipe: true
+  gap: .6
+  props:
+    - bin: {text: "my salary is…"}
+    - person: {mood: sad, place: front}
+    - robot: {holds: "my salary is…", turn: -.18}
+  alt: "Cover: a robot keeps a copy of a chat that is going into a bin marked deleted. You deleted the chat. It still remembers."
+
+- title: [Gone from screen., "*Not gone yet.*"]
+  body: ChatGPT schedules a deleted chat for permanent deletion within 30 days. Security or legal duties can make it longer.
+  props: [{bin: {text: "my salary is…"}}, {calendar: {count: 30}}]
+  alt: A deleted ChatGPT chat is scheduled for permanent deletion within 30 days, or longer for security or legal duties.
+
+- title: [Memory is a, "*separate list.*"]
+  body: If ChatGPT saved a detail as a memory, deleting the chat leaves it there. Delete the memory too.
+  props:
+    - bin: {text: "my salary is…", scale: .85}
+    - shelf: {title: SAVED MEMORIES, items: [your city, your job, your salary]}
+  alt: Saved memories stay when you delete a chat, so delete the memory too.
+
+- title: ["In 2025, delete", "*kept a copy.*"]
+  body: A court order made OpenAI keep users’ ChatGPT chats, deleted ones included. That duty ended on 26 September 2025.
+  props: [{gavel: {text: COURT ORDER}}, {stack: {tag: KEEP THEM ALL}}]
+  alt: A 2025 court order made OpenAI keep deleted ChatGPT chats until 26 September 2025.
+
+- title: [Gemini can keep, "*it for 3 years.*"]
+  body: If a human reviewer saw your chat, deleting your history does not remove their copy.
+  props:
+    - person: {shirt: green, lens: true, turn: .4}
+    - card: {text: my chat}
+    - calendar: {count: 3, unit: YEARS}
+  alt: Gemini chats seen by human reviewers are kept for up to three years even after you delete your history.
+
+- title: [Samsung said, "*stop.*"]
+  body: "May 2023: an engineer put internal source code into ChatGPT. Samsung then banned staff from using AI chatbots."
+  props: [{desk: {screen: company code}}, {stopsign: {text: BANNED}}]
+  alt: In May 2023 Samsung banned AI chatbots after an engineer uploaded source code to ChatGPT.
+
+- title: [Temporary chat is, "*not invisible.*"]
+  body: It stays out of your history, but OpenAI may keep a copy for up to 30 days.
+  props: [{robot: {holds: temporary}}, {calendar: {count: 30}}]
+  alt: A temporary chat can still be kept by OpenAI for up to 30 days.
+
+- title: [Before you, "*hit send*"]
+  items:
+    - No passwords or OTPs
+    - No Aadhaar, PAN or bank numbers
+    - No company code or client data
+    - Delete saved memories too
+    - In Data controls, turn off model training
+  gap: .8
+  props: [person, robot]
+  alt: "Checklist: no passwords or OTPs, no ID or bank numbers, no work data, delete memories, turn off model training."
+
+- title: [Send this to, the friend, who tells AI, "*everything.*"]
+  props:
+    - person: {reach: right}
+    - card: {text: send this}
+    - person: {shirt: green, reach: left}
+    - robot: {place: back, scale: .8}
+  gap: .1
+  alt: Send this to the friend who tells AI everything.

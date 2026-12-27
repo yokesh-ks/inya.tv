@@ -1,0 +1,21 @@
+Deleted ChatGPT chats are not gone at once. Here is what stays.
+
+Deleting a chat removes it from your screen. A saved memory can stay, and copies can be kept for longer than you think.
+
+Slide 8 is a checklist for AI chat privacy. Work and school accounts can have different rules.
+
+Send this to the friend who tells AI everything.
+
+#aiprivacy #chatgpt #staysafeonline
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a robot keeps a copy of a chat that is going into a bin marked deleted. You deleted the chat. It still remembers.
+2. A deleted ChatGPT chat is scheduled for permanent deletion within 30 days, or longer for security or legal duties.
+3. Saved memories stay when you delete a chat, so delete the memory too.
+4. A 2025 court order made OpenAI keep deleted ChatGPT chats until 26 September 2025.
+5. Gemini chats seen by human reviewers are kept for up to three years even after you delete your history.
+6. In May 2023 Samsung banned AI chatbots after an engineer uploaded source code to ChatGPT.
+7. A temporary chat can still be kept by OpenAI for up to 30 days.
+8. Checklist: no passwords or OTPs, no ID or bank numbers, no work data, delete memories, turn off model training.
+9. Send this to the friend who tells AI everything.
