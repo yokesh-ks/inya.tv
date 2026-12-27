@@ -1,0 +1,121 @@
+- title:
+  - That voice
+  - sounds like
+  - '*your child.*'
+  - It may not be.
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - phone:
+      title: Calling…
+      lines:
+      - Amma, help!
+      - Send money
+      alert: true
+  - person:
+      mood: sad
+  alt: 'Cover: a phone shows a panicked call asking for money. That voice sounds like your child. It may
+    not be.'
+- title:
+  - A short clip
+  - '*is enough.*'
+  body: A scammer can clone a voice from a short audio clip, such as one posted online. On the call it
+    sounds like your loved one.
+  props:
+  - mic:
+      text: short clip
+  - robot:
+      holds: their voice
+  alt: A scammer can clone a voice from a short audio clip posted online.
+- title:
+  - The script is
+  - '*panic.*'
+  body: An accident, an arrest, a ransom. The caller needs money right now, before you can think.
+  props:
+  - phone:
+      title: URGENT
+      lines:
+      - accident
+      - police
+      - right now
+      alert: true
+  - person:
+      mood: sad
+  alt: The cloned call uses an emergency to demand money at once.
+- title:
+  - Watch how
+  - '*they ask.*'
+  body: Wire transfer, cryptocurrency or gift card numbers are warning signs. That money is hard to get
+    back.
+  props:
+  - money:
+      tag: SEND NOW
+  - stopsign: {}
+  alt: Requests for wire transfers, crypto or gift cards are signs of a scam.
+- title:
+  - Make a
+  - '*family code word.*'
+  body: Agree it face to face. In an emergency call, ask for it. No word, no money.
+  gap: 0.3
+  props:
+  - person: {}
+  - lock:
+      text: code word
+  - person:
+      shirt: green
+  alt: Agree a secret family code word and ask for it on any emergency call.
+- title:
+  - Pick one
+  - '*not online.*'
+  body: Skip pet names, birthdays and schools that show up on social media. Share it only at home.
+  gap: 0.6
+  props:
+  - mark:
+      ok: false
+      text: pet's name
+  - mark:
+      ok: true
+      text: private
+  alt: Choose a code word nobody can find on social media.
+- title:
+  - Then hang up.
+  - '*Call back.*'
+  body: Use the number you already have for them. No answer? Try another family member or a friend.
+  props:
+  - phone:
+      title: Saved number
+      lines:
+      - Call back
+  - person:
+      shirt: green
+      mood: smile
+  alt: Hang up and call the person back on a number you already know.
+- title:
+  - If money
+  - '*already went*'
+  items:
+  - Call your bank at once
+  - Note the number and the time
+  - 'Report it: India 1930 or cybercrime.gov.in'
+  - 'US: ReportFraud.ftc.gov'
+  - Tell the family, so they know
+  gap: 0.8
+  props:
+  - person
+  - phone
+  alt: 'Checklist if money was sent: call the bank, keep details, report on 1930 or cybercrime.gov.in
+    in India or ReportFraud.ftc.gov in the US.'
+- title:
+  - Send this to
+  - your family group.
+  - '*Agree a word.*'
+  gap: 0.1
+  props:
+  - person:
+      shirt: green
+      reach: right
+  - card:
+      text: our word?
+  - person:
+      reach: left
+  alt: Send this to your family group and agree a code word.
