@@ -1,0 +1,109 @@
+- title:
+  - 6 signs that
+  - '*AI app*'
+  - is fake.
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - phone:
+      title: Chat GBT
+      lines:
+      - ★★★★★
+      - Free trial
+      alert: true
+  - magnifier: {}
+  alt: 'Cover: a lookalike AI app on a phone. 6 signs that AI app is fake.'
+- title:
+  - 1. The name is
+  - '*almost right.*'
+  body: Extra letters, odd punctuation, “GBT” for “GPT”. Check the developer name too.
+  props:
+  - card:
+      text: Chat GBT
+  - magnifier:
+      text: name?
+  alt: 'Sign 1: the app or developer name is a small twist on a famous one.'
+- title:
+  - 2. You found it
+  - '*in an ad.*'
+  body: Don’t install AI apps from links in ads, messages or posts. Search the official store yourself.
+  props:
+  - bubble:
+      text: Install now!
+      bad: true
+  - stopsign: {}
+  alt: 'Sign 2: the link came from an ad, message or social post.'
+- title:
+  - 3. Useless
+  - '*until you pay.*'
+  body: Constant ads and tight limits push you to subscribe. Researchers call this fleeceware.
+  props:
+  - phone:
+      title: AD
+      lines:
+      - AD
+      - Upgrade?
+      alert: true
+  - person:
+      mood: sad
+  alt: 'Sign 3: the free version barely works and pushes a subscription.'
+- title:
+  - 4. A weekly
+  - '*charge.*'
+  body: One app Sophos found charged US$6 a week after a 3-day trial. That is US$312 a year.
+  props:
+  - calendar:
+      count: 3
+      unit: DAY TRIAL
+      top: FREE
+  - money:
+      tag: US$312 / year
+  alt: 'Sign 4: a short free trial turns into a weekly charge.'
+- title:
+  - 5. It asks to
+  - '*rate it first.*'
+  body: Requests for stars before you have used it, and repeated review complaints about charges, are
+    red flags.
+  props:
+  - phone:
+      title: Rate us!
+      lines:
+      - ★★★★★
+      - “charged me”
+  alt: 'Sign 5: it asks for a rating before you use it, and reviews mention unexpected charges.'
+- title:
+  - 6. It wants
+  - '*too much.*'
+  body: A chat app has no clear need for your contacts or messages. Deny, or delete it.
+  props:
+  - toggles:
+      rows:
+      - text: Contacts
+        'on': false
+      - text: Messages
+        'on': false
+      - text: Files
+        'on': false
+  - robot: {}
+  alt: 'Sign 6: it asks for permissions such as contacts or messages that it does not need.'
+- title:
+  - Deleting is
+  - '*not cancelling.*'
+  body: Uninstalling an app does not cancel its subscription. Cancel it in Google Play under Subscriptions.
+  props:
+  - bin:
+      text: the app
+  - money:
+      tag: still billing
+  alt: Uninstalling the app does not cancel the subscription; cancel it in Google Play.
+- title:
+  - Save this
+  - before your next
+  - '*download.*'
+  props:
+  - person: {}
+  - phone:
+      title: Play Protect
+      lines:
+      - keep it on
+  alt: Save this before your next AI app download, and keep Play Protect on.

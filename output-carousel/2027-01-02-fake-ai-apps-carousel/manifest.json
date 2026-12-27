@@ -1,0 +1,49 @@
+{
+ "slides": [
+  {
+   "file": "slide-01.jpg",
+   "bytes": 134086,
+   "alt": "Cover: a lookalike AI app on a phone. 6 signs that AI app is fake."
+  },
+  {
+   "file": "slide-02.jpg",
+   "bytes": 152283,
+   "alt": "Sign 1: the app or developer name is a small twist on a famous one."
+  },
+  {
+   "file": "slide-03.jpg",
+   "bytes": 157903,
+   "alt": "Sign 2: the link came from an ad, message or social post."
+  },
+  {
+   "file": "slide-04.jpg",
+   "bytes": 155717,
+   "alt": "Sign 3: the free version barely works and pushes a subscription."
+  },
+  {
+   "file": "slide-05.jpg",
+   "bytes": 165795,
+   "alt": "Sign 4: a short free trial turns into a weekly charge."
+  },
+  {
+   "file": "slide-06.jpg",
+   "bytes": 151504,
+   "alt": "Sign 5: it asks for a rating before you use it, and reviews mention unexpected charges."
+  },
+  {
+   "file": "slide-07.jpg",
+   "bytes": 168921,
+   "alt": "Sign 6: it asks for permissions such as contacts or messages that it does not need."
+  },
+  {
+   "file": "slide-08.jpg",
+   "bytes": 178606,
+   "alt": "Uninstalling the app does not cancel the subscription; cancel it in Google Play."
+  },
+  {
+   "file": "slide-09.jpg",
+   "bytes": 140575,
+   "alt": "Save this before your next AI app download, and keep Play Protect on."
+  }
+ ]
+}

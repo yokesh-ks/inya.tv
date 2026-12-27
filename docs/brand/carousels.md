@@ -11,7 +11,7 @@ each publish date below is the next slot in that schedule, in list order.
 | 1 | Stay Safe with AI | You deleted the chat. It still remembers. | Ready | Tue 29 Dec 2026, 15:00 |
 | 2 | Stay Safe with AI | How AI voice-clone scams work, and a family code word that stops them | Ready | Thu 31 Dec 2026, 14:00 |
 | 3 | Stay Safe with AI | Deepfake video calls: how a fake boss fooled a finance team | Ready | Fri 1 Jan 2027, 14:00 |
-| 4 | Stay Safe with AI | 6 signs an "AI app" in the Play Store is fake | Not Started | Sat 2 Jan 2027, 14:00 |
+| 4 | Stay Safe with AI | 6 signs an "AI app" in the Play Store is fake | Ready | Sat 2 Jan 2027, 14:00 |
 | 5 | Stay Safe with AI | Fake AI customer-support numbers on Google, and how to spot them | Not Started | Tue 5 Jan 2027, 15:00 |
 | 6 | Stay Safe with AI | What an AI agent sees when it uses your computer | Not Started | Thu 7 Jan 2027, 14:00 |
 | 7 | Stay Safe with AI | How AI safety filters work, and how jailbreaks slip past them | Not Started | Fri 8 Jan 2027, 14:00 |
