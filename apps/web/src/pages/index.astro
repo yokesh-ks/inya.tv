@@ -5,6 +5,7 @@ import { scenes } from "@/components/scenes";
 import { site } from "@/config/site";
 import Base from "@/layouts/Base.astro";
 import { articlePath, getArticles } from "@/lib/articles";
+import { organization, website } from "@/lib/schema";
 
 // The newest reel is the hero, everything older is the list below it.
 const [latest, ...earlier] = await getArticles();
@@ -15,13 +16,7 @@ const Scene = scenes[latest.data.scene];
   title={site.title}
   description={site.description}
   ogImage={latest.data.ogImage}
-  jsonLd={{
-    "@type": "WebSite",
-    name: site.name,
-    url: site.url,
-    description: site.description,
-    publisher: { "@type": "Organization", name: site.name, logo: new URL(site.logo, Astro.site), sameAs: [site.instagram.url] },
-  }}
+  jsonLd={{ "@graph": [organization, website] }}
 >
   <main>
     <section

@@ -8,6 +8,7 @@ import { site } from "@/config/site";
 import Base from "@/layouts/Base.astro";
 import { getArticles, reelLink } from "@/lib/articles";
 import { linkProps } from "@/lib/links";
+import { organization, organizationId } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -34,16 +35,21 @@ const checked = data.factsChecked.toLocaleDateString("en-GB", { dateStyle: "long
   ogImage={data.ogImage}
   ogType="article"
   jsonLd={{
-    "@type": "Article",
-    headline: data.title,
-    description: data.description,
-    datePublished: data.pubDate.toISOString(),
-    dateModified: data.factsChecked.toISOString(),
-    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
-    image: new URL(data.ogImage ?? "/og/home.png", Astro.site),
-    author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: new URL(site.logo, Astro.site) },
-    citation: data.sources.map((source) => source.url),
+    "@graph": [
+      organization,
+      {
+        "@type": "Article",
+        headline: data.title,
+        description: data.description,
+        datePublished: data.pubDate.toISOString(),
+        dateModified: data.factsChecked.toISOString(),
+        mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+        image: new URL(data.ogImage ?? "/og/home.png", Astro.site),
+        author: { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        citation: data.sources.map((source) => source.url),
+      },
+    ],
   }}
 >
   <main>

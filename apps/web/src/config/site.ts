@@ -1,17 +1,27 @@
+const instagram = {
+  handle: "@inya.tv",
+  url: "https://www.instagram.com/inya.tv/",
+};
+
 export const site = {
   /** The one place the domain is set. Canonical links, sitemap and RSS all use it. */
   url: "https://inya.tv.ingeniousclan.com",
   name: "inya.tv",
+  /** Other ways people write the name, so search engines match them too. */
+  otherNames: ["Inya TV", "inyatv", "@inya.tv"],
   /** For search engines. The logo on the pages is src/assets/logo.svg. */
   logo: "/icon-512.png",
   title: "inya.tv: short 3D reels about how tech really works",
   description:
     "Short 3D reels about how tech really works, one problem at a time. Watch on Instagram or read the story behind each reel.",
-  instagram: {
-    handle: "@inya.tv",
-    url: "https://www.instagram.com/inya.tv/",
+  instagram,
+  /** inya.tv's own profiles. Add Threads, X or YouTube here once they exist. */
+  profiles: [instagram.url],
+  maker: {
+    name: "Yokesh",
+    url: "https://www.yokesh.in/",
+    profiles: ["https://github.com/yokesh-ks"],
   },
-  maker: { name: "Yokesh", url: "https://www.yokesh.in/" },
   /** Keep the www in these: the address without it returns an error. */
   company: { name: "Ingenious Clan", url: "https://www.ingeniousclan.com/" },
   legal: [

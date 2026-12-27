@@ -1,0 +1,42 @@
+---
+import InstagramButton from "@/components/InstagramButton.astro";
+import Link from "@/components/Link.astro";
+import { site } from "@/config/site";
+import Base from "@/layouts/Base.astro";
+import { organization, organizationId, websiteId } from "@/lib/schema";
+
+const title = "About inya.tv (Inya TV) and @inya.tv on Instagram";
+const description =
+  "inya.tv, also written Inya TV, makes short 3D reels about how tech really works. Made by Yokesh, on Instagram as @inya.tv.";
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={{
+    "@graph": [
+      organization,
+      {
+        "@type": "AboutPage",
+        name: title,
+        description,
+        url: new URL(Astro.url.pathname, Astro.site),
+        isPartOf: { "@id": websiteId },
+        about: { "@id": organizationId },
+      },
+    ],
+  }}
+>
+  <main class="mx-auto flex max-w-2xl flex-col items-start gap-8 px-5 py-12 sm:px-16 lg:py-20 xl:px-0">
+    <article class="article">
+      <h1 class="mb-6 text-4xl leading-tight font-extrabold tracking-tight">About inya.tv</h1>
+      <p>inya.tv, also written Inya TV, makes short 3D reels about how tech really works, one problem at a time.</p>
+      <p>
+        The reels are on Instagram at <Link href={site.instagram.url}>{site.instagram.handle}</Link>. This site has
+        the written story behind them, with the sources we checked.
+      </p>
+      <p>inya.tv is made by <Link href={site.maker.url}>{site.maker.name}</Link>.</p>
+    </article>
+    <InstagramButton href={site.instagram.url} label={`Follow ${site.instagram.handle} on Instagram`} />
+  </main>
+</Base>

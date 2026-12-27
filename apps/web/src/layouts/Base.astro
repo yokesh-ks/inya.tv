@@ -45,6 +45,7 @@ const image = new URL(ogImage, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {site.profiles.map((profile) => <link rel="me" href={profile} />)}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -77,6 +78,7 @@ const image = new URL(ogImage, Astro.site);
       </p>
       <div class="flex flex-wrap gap-x-6">
         <a class="inline-flex min-h-11 items-center underline underline-offset-4" {...linkProps(site.instagram.url)}>{site.instagram.handle} on Instagram</a>
+        <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/about/">About</a>
         {site.legal.map(({ label, url }) => (
           <a class="inline-flex min-h-11 items-center underline underline-offset-4" {...linkProps(url)}>{label}</a>
         ))}
