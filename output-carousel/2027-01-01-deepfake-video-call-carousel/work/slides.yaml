@@ -1,0 +1,121 @@
+- title:
+  - The boss
+  - was on video.
+  - '*He was fake.*'
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - videocall:
+      names:
+      - CFO
+      - colleague
+      - colleague
+      - you
+      tag: ALL FAKE?
+  alt: 'Cover: a video call of colleagues. The boss was on video. He was fake.'
+- title:
+  - '*HK$200 million*'
+  - left in 15
+  - transfers.
+  body: A finance worker in Hong Kong paid about US$25 million after a video call with deepfaked colleagues.
+  props:
+  - money:
+      tag: HK$200M
+  - calendar:
+      count: 15
+      unit: PAYMENTS
+      top: IN
+  alt: A finance worker sent HK$200 million in 15 transfers after a deepfake video call.
+- title:
+  - First came
+  - '*a message.*'
+  body: It asked for a secret transaction. The worker suspected a phishing email.
+  props:
+  - paper:
+      text: 'from: CFO'
+      lines:
+      - secret
+      - payment
+      stamp: PHISHING?
+  - person:
+      mood: sad
+  alt: The scam began with a message asking for a secret transaction, and the worker was suspicious.
+- title:
+  - Then came
+  - '*the call.*'
+  body: Several people the worker recognised were on screen. The doubts went away. Police said everyone
+    else was fake.
+  props:
+  - videocall:
+      names:
+      - CFO
+      - staff
+      - staff
+      - victim
+  alt: On the video call the people looked and sounded like colleagues, but they were deepfakes.
+- title:
+  - It came out
+  - '*too late.*'
+  body: The scam was found only when the employee later checked with head office.
+  props:
+  - phone:
+      title: Head office
+      lines:
+      - What payment?
+  - person:
+      mood: sad
+  alt: The fraud was discovered when the employee checked with head office.
+- title:
+  - The firm
+  - was *Arup.*
+  body: The British engineering company confirmed in May 2024 that fake voices and images were used.
+  props:
+  - paper:
+      text: ARUP
+      lines:
+      - confirmed
+      - May 2024
+  - magnifier:
+      text: fake
+  alt: Arup confirmed in May 2024 that fake voices and images were used.
+- title:
+  - A face is
+  - not *proof.*
+  body: Before money or passwords move, check on a second channel that you started yourself.
+  gap: 0.6
+  props:
+  - mark:
+      ok: false
+      text: video only
+  - mark:
+      ok: true
+      text: call back
+  alt: Do not trust a face on video alone; verify on a second channel.
+- title:
+  - Four rules
+  - '*for payments*'
+  items:
+  - Secret and urgent? Slow down
+  - Call back on a saved number
+  - Two people approve big payments
+  - No one gets in trouble for checking
+  gap: 0.8
+  props:
+  - person
+  - lock
+  alt: 'Checklist: slow down on secret urgent requests, call back on a saved number, require two approvers,
+    never punish checking.'
+- title:
+  - Send this to
+  - whoever
+  - '*pays the bills.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: check first
+  - person:
+      shirt: blue
+      reach: left
+  alt: Send this to whoever pays the bills at your work.
