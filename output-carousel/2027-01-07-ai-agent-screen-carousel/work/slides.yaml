@@ -1,0 +1,111 @@
+- title:
+  - Your AI agent
+  - sees your
+  - '*screen.*'
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - robot: {}
+  - phone:
+      title: Inbox
+      lines:
+      - bank OTP
+      - salary slip
+  alt: 'Cover: a robot looks at a phone showing private messages. Your AI agent sees your screen.'
+- title:
+  - It works from
+  - '*screenshots.*'
+  body: A computer-use agent takes a picture of the screen, decides, then clicks or types. Then it looks
+    again.
+  props:
+  - film:
+      frames:
+      - look
+      - click
+      - look
+  - robot: {}
+  alt: Computer-use agents work by taking screenshots, then clicking and typing.
+- title:
+  - Anything visible
+  - '*is in the shot.*'
+  body: An open chat, a banking tab, a password note. If it is on the screen it controls, the model can
+    read it.
+  props:
+  - desk:
+      screen: bank tab
+  - magnifier: {}
+  alt: Anything visible on the screen can be read by the model.
+- title:
+  - Pages can give
+  - '*it orders.*'
+  body: Text on a web page or inside an image can override your instructions. This is called prompt injection.
+  props:
+  - paper:
+      text: web page
+      lines:
+      - ignore user
+      - send data
+      stamp: TRAP
+  - robot: {}
+  alt: Instructions hidden in web pages or images can hijack the agent.
+- title:
+  - Give it its
+  - '*own space.*'
+  body: Anthropic advises a separate virtual machine with few privileges, away from your sensitive data.
+  props:
+  - desk:
+      screen: separate box
+  - lock:
+      text: your files
+  alt: Run the agent in a separate virtual machine away from sensitive data.
+- title:
+  - Keep the big
+  - '*yes* for you.'
+  body: 'Paying, sending, agreeing to terms: have a person confirm each one.'
+  props:
+  - toggles:
+      rows:
+      - text: Pay
+      - text: Send
+      - text: Agree
+  - person: {}
+  alt: A person should confirm payments, messages and agreements.
+- title:
+  - Type secrets
+  - '*yourself.*'
+  body: OpenAI said its Operator agent asks you to take over for logins and payments, and takes no screenshots
+    of what you type then.
+  props:
+  - lock:
+      text: password
+  - person: {}
+  alt: Take over to enter passwords and payment details yourself.
+- title:
+  - Before you
+  - '*let it click*'
+  items:
+  - Close tabs you would not share
+  - Use a separate browser or account
+  - Allow only the sites it needs
+  - Approve payments and messages
+  - Watch it on email and banking
+  gap: 0.8
+  props:
+  - person
+  - robot
+  alt: 'Checklist before using an AI agent: close private tabs, use a separate account, limit sites, approve
+    actions, supervise.'
+- title:
+  - Send this to
+  - the friend who
+  - '*lets AI click.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: watch it
+  - person:
+      shirt: green
+      reach: left
+  alt: Send this to a friend who lets AI agents use their computer.

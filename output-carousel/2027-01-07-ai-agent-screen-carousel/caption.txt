@@ -1,0 +1,19 @@
+What an AI agent sees when it uses your computer: screenshots of everything on that screen.
+
+Close private tabs, give it a separate space, and keep payments and passwords in your own hands.
+
+Send this to a friend who lets AI click around their laptop.
+
+#aiagents #aiprivacy #cybersecurity
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a robot looks at a phone showing private messages. Your AI agent sees your screen.
+2. Computer-use agents work by taking screenshots, then clicking and typing.
+3. Anything visible on the screen can be read by the model.
+4. Instructions hidden in web pages or images can hijack the agent.
+5. Run the agent in a separate virtual machine away from sensitive data.
+6. A person should confirm payments, messages and agreements.
+7. Take over to enter passwords and payment details yourself.
+8. Checklist before using an AI agent: close private tabs, use a separate account, limit sites, approve actions, supervise.
+9. Send this to a friend who lets AI agents use their computer.
