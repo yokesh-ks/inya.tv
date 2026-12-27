@@ -1,0 +1,19 @@
+How speech-to-text turns your voice into words: sound, then a picture of the sound, then text.
+
+This is how OpenAI's open Whisper model does it. It can get names wrong, or add words nobody said.
+
+Send this to someone who dictates everything.
+
+#aiexplained #speechtotext #voicetyping
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a microphone and a page of text. How your voice becomes words.
+2. Speech is recorded as a sound wave stored as numbers.
+3. Whisper splits audio into 30-second chunks.
+4. Audio becomes a log-Mel spectrogram of pitch over time.
+5. An encoder turns the spectrogram into an internal representation.
+6. A decoder predicts the text, language and timestamps.
+7. The model can invent text and is less accurate for some languages and accents.
+8. Checklist: speak close, reduce noise, one voice at a time, check names and numbers, re-listen before quoting.
+9. Send this to someone who dictates their messages.

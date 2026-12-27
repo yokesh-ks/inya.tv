@@ -1,0 +1,114 @@
+- title:
+  - How your voice
+  - becomes
+  - '*words.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - mic: {}
+  - paper:
+      text: text
+      lines:
+      - hello
+      - there
+  alt: 'Cover: a microphone and a page of text. How your voice becomes words.'
+- title:
+  - Sound is
+  - '*a wave.*'
+  body: Your phone records changes in air pressure as a long list of numbers.
+  props:
+  - person: {}
+  - wave:
+      text: audio
+  alt: Speech is recorded as a sound wave stored as numbers.
+- title:
+  - Cut into
+  - '*30 seconds.*'
+  body: OpenAI’s Whisper model splits audio into 30-second chunks.
+  props:
+  - wave:
+      heights:
+      - 0.3
+      - 0.7
+      - 0.5
+      - 0.9
+  - calendar:
+      count: 30
+      unit: SECONDS
+      top: CHUNK
+  alt: Whisper splits audio into 30-second chunks.
+- title:
+  - Turned into
+  - '*a picture.*'
+  body: 'Each chunk becomes a log-Mel spectrogram: a map of which pitches are loud at each moment.'
+  props:
+  - wave: {}
+  - photo:
+      grid: true
+      tag: pitch × time
+  alt: Audio becomes a log-Mel spectrogram of pitch over time.
+- title:
+  - An encoder
+  - '*listens.*'
+  body: One part of the network turns that picture into an internal summary of the sounds.
+  props:
+  - funnel:
+      items:
+      - pitch
+      - time
+      out: summary
+  - robot: {}
+  alt: An encoder turns the spectrogram into an internal representation.
+- title:
+  - A decoder
+  - '*writes.*'
+  body: Another part predicts the text piece by piece, and can also pick the language and add timings.
+  props:
+  - blocks:
+      items:
+      - how
+      - are
+      - you
+  - robot: {}
+  alt: A decoder predicts the text, language and timestamps.
+- title:
+  - It can write
+  - '*unsaid words.*'
+  body: Whisper’s makers warn it may add text that was never spoken, and does worse on some languages
+    and accents.
+  props:
+  - bubble:
+      text: never said
+      bad: true
+  - person:
+      mood: sad
+  alt: The model can invent text and is less accurate for some languages and accents.
+- title:
+  - For *cleaner*
+  - transcripts
+  items:
+  - Speak close to the mic
+  - Cut background noise
+  - One voice at a time
+  - Check names and numbers
+  - Re-listen before quoting
+  gap: 0.8
+  props:
+  - person
+  - mic
+  alt: 'Checklist: speak close, reduce noise, one voice at a time, check names and numbers, re-listen
+    before quoting.'
+- title:
+  - Send this to
+  - someone who sends
+  - '*voice notes.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: read it back
+  - person:
+      shirt: green
+      reach: left
+  alt: Send this to someone who dictates their messages.
