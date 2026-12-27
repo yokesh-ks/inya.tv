@@ -1,0 +1,128 @@
+- title:
+  - Your child has
+  - an AI chatbot.
+  - '*Check 6 things.*'
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - person:
+      shirt: green
+      scale: 0.8
+  - robot: {}
+  - person: {}
+  alt: 'Cover: a child, a robot and a parent. Your child has an AI chatbot. Check 6 things.'
+- title:
+  - First, *link*
+  - the accounts.
+  body: 'In ChatGPT: Settings, Parental controls, invite your teen. They must accept. The minimum age
+    is 13.'
+  props:
+  - phone:
+      title: Parental controls
+      lines:
+      - Invite
+      - Accept
+  - person:
+      shirt: green
+  alt: Link parent and teen accounts under Parental controls; the minimum age is 13.
+- title:
+  - 1. *Quiet*
+  - hours
+  body: Off until you set them. Choose a start and end time, such as bedtime to breakfast.
+  props:
+  - calendar:
+      count: 0
+      unit: CHATS
+      top: NIGHT
+  - toggles:
+      rows:
+      - text: Quiet hours
+  alt: 1. Quiet hours block ChatGPT at set times.
+- title:
+  - 2. *Study*
+  - mode
+  body: New chats start by asking questions and giving hints instead of only the answer.
+  props:
+  - toggles:
+      rows:
+      - text: Study mode
+  - desk:
+      screen: hint first
+  alt: 2. Study mode starts chats with hints and questions.
+- title:
+  - 3. Saved
+  - '*memories*'
+  body: Turn off if you don’t want ChatGPT saving details about your child and using them later.
+  props:
+  - shelf:
+      title: MEMORIES
+      items:
+      - school
+      - friends
+  - toggles:
+      rows:
+      - text: Memory
+        'on': false
+  alt: 3. Turn off saved memories.
+- title:
+  - 4. Model
+  - '*training*'
+  body: “Improve the model for everyone” starts on. Turn it off to keep their chats out of training.
+  props:
+  - toggles:
+      rows:
+      - text: Training
+        'on': false
+  - lock: {}
+  alt: 4. Turn off model training for your child's chats.
+- title:
+  - 5 and 6.
+  - '*Voice, images*'
+  body: Voice mode and image generation start on. Turn off what your child does not need.
+  props:
+  - mic: {}
+  - photo: {}
+  alt: 5 and 6. Voice mode and image generation can be turned off.
+- title:
+  - Settings are
+  - not a *parent.*
+  body: Teens can unlink, and you are told. Parents don’t see chats. Keep talking about what they ask
+    it.
+  props:
+  - person:
+      shirt: green
+  - bubble:
+      text: show me?
+  - person: {}
+  alt: Controls do not replace conversation; parents do not see chats.
+- title:
+  - Tonight’s
+  - '*checklist*'
+  items:
+  - Link the accounts
+  - Set quiet hours
+  - Turn on study mode
+  - Memory and training off
+  - 'Voice and images: decide'
+  gap: 0.8
+  props:
+  - person: {}
+  - person:
+      shirt: green
+      scale: 0.8
+  alt: 'Checklist: link accounts, set quiet hours and study mode, turn off memory and training, decide
+    on voice and images.'
+- title:
+  - Send this to
+  - a parent in your
+  - '*group chat.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: 6 settings
+  - person:
+      shirt: green
+      reach: left
+  alt: Send this to a parent in your group chat.
