@@ -1,0 +1,116 @@
+- title:
+  - AI says no.
+  - People try to
+  - '*talk it round.*'
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - robot: {}
+  - stopsign:
+      text: 'NO'
+  - person:
+      mood: sly
+  alt: 'Cover: a robot, a stop sign and a person trying to get past. AI says no. People try to talk it
+    round.'
+- title:
+  - Safety has
+  - '*layers.*'
+  body: The model is trained to refuse. Some systems add separate filters that check what goes in and
+    what comes out.
+  props:
+  - blocks:
+      items:
+      - input filter
+      - trained model
+      - output filter
+  - robot: {}
+  alt: 'Layers: an input filter, a safety-trained model and an output filter.'
+- title:
+  - A filter is
+  - '*a model too.*'
+  body: A classifier learns from examples of allowed and blocked content, then flags what looks harmful.
+  props:
+  - funnel:
+      items:
+      - ok
+      - harmful?
+      - ok
+      out: flag
+  - magnifier: {}
+  alt: A safety classifier learns from examples and flags harmful content.
+- title:
+  - 'Trick 1:'
+  - '*a costume.*'
+  body: A jailbreak asks the model to play a role or imagine a story, so the rule seems not to apply.
+  props:
+  - person:
+      mood: sly
+  - bubble:
+      text: pretend you…
+  - robot: {}
+  alt: 'Trick 1: role-play or a hypothetical story.'
+- title:
+  - 'Trick 2:'
+  - '*disguise.*'
+  body: Odd CaPiTaLs, codes and ciphers can slip text past a check that expects plain words.
+  props:
+  - paper:
+      text: note
+      lines:
+      - uSiNg CaPs
+      - 01101…
+      - cipher
+  - magnifier:
+      text: ??
+  alt: 'Trick 2: unusual capitals, encodings and ciphers.'
+- title:
+  - 'Trick 3:'
+  - '*bury it.*'
+  body: Very long prompts, or instructions hidden inside an image, make the bad request harder to spot.
+  props:
+  - stack:
+      text: text…
+      tag: VERY LONG
+  - photo:
+      tag: hidden words
+  alt: 'Trick 3: very long prompts or instructions hidden in images.'
+- title:
+  - No filter is
+  - '*perfect.*'
+  body: Anthropic said of its own classifiers that they may not stop every universal jailbreak. Stricter
+    filters can also refuse harmless questions.
+  props:
+  - lock:
+      open: true
+      text: not foolproof
+  - robot: {}
+  alt: No filter is perfect, and strict ones can refuse harmless requests.
+- title:
+  - So use AI
+  - '*with care*'
+  items:
+  - A refusal is not a bug to beat
+  - A yes does not mean it is safe
+  - Check advice that could hurt
+  - Report harmful answers in the app
+  - Keep children’s controls on
+  gap: 0.8
+  props:
+  - person
+  - robot
+  alt: 'Checklist: do not treat an answer as safe just because it got through; check risky advice and
+    report harmful answers.'
+- title:
+  - Save this for
+  - when someone says
+  - '*it’s foolproof.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: layers, not walls
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for when someone says an AI filter is foolproof.

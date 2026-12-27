@@ -1,0 +1,19 @@
+How AI safety filters work, and why jailbreaks still slip through sometimes.
+
+A trained model plus input and output checks. Each layer helps. None is perfect.
+
+Save this for the next time someone says a chatbot cannot be fooled.
+
+#aisafety #chatbots #cybersecurity
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a robot, a stop sign and a person trying to get past. AI says no. People try to talk it round.
+2. Layers: an input filter, a safety-trained model and an output filter.
+3. A safety classifier learns from examples and flags harmful content.
+4. Trick 1: role-play or a hypothetical story.
+5. Trick 2: unusual capitals, encodings and ciphers.
+6. Trick 3: very long prompts or instructions hidden in images.
+7. No filter is perfect, and strict ones can refuse harmless requests.
+8. Checklist: do not treat an answer as safe just because it got through; check risky advice and report harmful answers.
+9. Save this for when someone says an AI filter is foolproof.
