@@ -5,11 +5,13 @@ you can judge a slide the script can't judge.
 
 ## Canvas
 
-- **1080x1080 (1:1) JPEG.** The house format. The Instagram API accepts it (4:5 to 1.91:1,
-  JPEG only). All slides in a carousel use the size of the first one.
-- **4:5 (1080x1350)** and **3:4 (1080x1440)** only when the user asks. The API rejects 3:4.
-- The profile grid shows a square post cropped to 3:4, losing 135 px on each side. Keep the
-  cover's text and picture inside the middle 810 px.
+- **1080x1350 (4:5) JPEG.** The Instagram API accepts 4:5 to 1.91:1 and JPEG only, so this is
+  the tallest size that posts through the API. All slides in a carousel use the size of the
+  first one.
+- **3:4 (1080x1440)** fills the profile grid without cropping, but only for manual upload in
+  the app. The API rejects it.
+- The profile grid shows a 4:5 post cropped to 3:4, losing about 34 px on each side. Keep cover
+  text inside the side margins and it survives.
 
 ## Margins and safe areas
 

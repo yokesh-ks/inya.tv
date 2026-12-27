@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 119952,
+   "bytes": 148480,
    "alt": "Cover: an essay stamped AI beside an upset writer. You wrote it. The detector says AI did."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 150274,
+   "bytes": 183253,
    "alt": "Seven detectors wrongly flagged 61 percent on average of TOEFL essays by non-native writers."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 143849,
+   "bytes": 173139,
    "alt": "The same detectors were accurate on US eighth-grade essays."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 152274,
+   "bytes": 183501,
    "alt": "Many detectors treat easily predicted words as a sign of AI."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 146444,
+   "bytes": 173637,
    "alt": "Simple, familiar wording can trigger a false flag."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 144207,
+   "bytes": 176310,
    "alt": "OpenAI withdrew its AI text classifier in July 2023 for low accuracy."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 122387,
+   "bytes": 147140,
    "alt": "A detector score is not proof."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 137182,
+   "bytes": 161376,
    "alt": "Checklist: keep version history, drafts and sources, offer to explain your work, ask for evidence."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 126240,
+   "bytes": 137245,
    "alt": "Send this to a friend who writes essays."
   }
  ]

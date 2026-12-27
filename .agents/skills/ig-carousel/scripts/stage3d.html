@@ -10,30 +10,27 @@ The props are fitted into the space the text leaves; nothing is positioned by ha
 <style>
 __FONTS__
 * { margin:0; padding:0; box-sizing:border-box; }
-html, body { width:1080px; height:1080px; overflow:hidden; font-family:P, sans-serif; }
+html, body { width:1080px; height:1350px; overflow:hidden; font-family:P, sans-serif; }
 canvas { position:absolute; inset:0; }
-.who { position:absolute; left:72px; top:44px; display:flex; align-items:center; gap:16px; font-weight:700; font-size:34px; color:#1b2333; }
+.who { position:absolute; left:72px; top:56px; display:flex; align-items:center; gap:16px; font-weight:700; font-size:34px; color:#1b2333; }
 .who img { width:64px; height:64px; border-radius:50%; }
-h1 { position:absolute; left:72px; right:56px; top:132px; font-weight:800; font-size:84px; line-height:1.08; color:#1b2333; letter-spacing:-2px; }
+h1 { position:absolute; left:72px; right:56px; top:164px; font-weight:800; font-size:100px; line-height:1.08; color:#1b2333; letter-spacing:-2px; }
 h1 em { font-style:normal; color:#fff; -webkit-text-stroke:16px #1b2333; paint-order:stroke fill; }
-p { position:absolute; left:72px; right:72px; bottom:52px; background:#fffdf4; border:7px solid #1d1a1f; border-radius:32px; box-shadow:0 10px 0 #1d1a1f; padding:20px 32px; font-weight:700; font-size:34px; line-height:1.35; color:#1b2333; }
+p { position:absolute; left:72px; right:72px; bottom:64px; background:#fffdf4; border:7px solid #1d1a1f; border-radius:32px; box-shadow:0 10px 0 #1d1a1f; padding:26px 36px; font-weight:700; font-size:38px; line-height:1.4; color:#1b2333; }
 .swipe { position:absolute; right:64px; bottom:56px; background:#ffb52e; border:7px solid #1d1a1f; border-radius:60px; box-shadow:0 8px 0 #1d1a1f; padding:14px 40px; font-weight:800; font-size:40px; color:#1b2333; }
 .series { position:absolute; left:64px; bottom:56px; background:#1b2333; border-radius:60px; padding:20px 38px; font-weight:700; font-size:34px; color:#fff; }
-ul { position:absolute; left:72px; right:72px; top:340px; list-style:none; background:#fffdf4; border:7px solid #1d1a1f; border-radius:32px; box-shadow:0 10px 0 #1d1a1f; padding:10px 32px; font-weight:700; font-size:34px; line-height:1.35; color:#1b2333; }
-li { display:flex; gap:22px; padding:12px 0; } li::before { content:"\2713"; color:#d63a1e; font-weight:800; }
-h1.big { top:150px; font-size:80px; }
-/* the profile grid crops a square cover to 3:4, losing 135px on each side */
-.cover .who, .cover h1, .cover p, .cover .series { left:150px; }
-.cover h1, .cover p, .cover .swipe { right:150px; }
+ul { position:absolute; left:72px; right:72px; top:440px; list-style:none; background:#fffdf4; border:7px solid #1d1a1f; border-radius:32px; box-shadow:0 10px 0 #1d1a1f; padding:14px 36px; font-weight:700; font-size:37px; line-height:1.35; color:#1b2333; }
+li { display:flex; gap:22px; padding:16px 0; } li::before { content:"\2713"; color:#d63a1e; font-weight:800; }
+h1.big { top:190px; font-size:92px; }
 </style>
 </head>
 <body>
-<canvas id="world" width="1080" height="1080"></canvas>
+<canvas id="world" width="1080" height="1350"></canvas>
 <div class="who"><img src="__LOGO__">@inya.tv</div>
 <div id="text"></div>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
-const RW = 1080, RH = 1080, PI = Math.PI;
+const RW = 1080, RH = 1350, PI = Math.PI;
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("world"), antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(RW, RH, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
@@ -126,7 +123,6 @@ const fail = m => { throw new Error(`slide ${N}: ${m}`); };
 const rich = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*(.+?)\*/g, "<em>$1</em>");
 
 const T = document.getElementById("text");
-if (N === 1) document.body.classList.add("cover");
 T.innerHTML = `<h1>${[].concat(S.title).map(rich).join("<br>")}</h1>`
   + (S.items ? `<ul>${S.items.map(i => `<li>${rich(i)}</li>`).join("")}</ul>` : "")
   + (S.body ? `<p>${rich(S.body)}</p>` : "")
@@ -175,8 +171,7 @@ if (row.length || loose.length) {
   const cx = (s.x0 + s.x1) / 2, floor = Math.min(topOf - 30, RH - 90);
   const fits = k => at.every(([x, y]) => {
     const px = RW / 2 + (x - cx) * k, py = floor - (s.y1 - y) * k;
-    const side = N === 1 ? 150 : 50;
-    return px > side && px < RW - side && boxes.every(r => px < r.left - 24 || px > r.right + 24 || py < r.top - 24 || py > r.bottom + 24);
+    return px > 50 && px < RW - 50 && boxes.every(r => px < r.left - 24 || px > r.right + 24 || py < r.top - 24 || py > r.bottom + 24);
   });
   let lo = .45, hi = 1.8;
   if (!fits(lo)) fail("no room for the props; shorten the title, body or list, or use fewer props");

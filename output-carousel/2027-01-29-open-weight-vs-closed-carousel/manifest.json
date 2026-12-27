@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 123500,
+   "bytes": 145874,
    "alt": "Cover: an open lock, a robot and a closed lock. Open AI model, what do you get?"
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 153213,
+   "bytes": 182127,
    "alt": "Weights are a model's learned numbers, which open-weight releases let you download."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 135475,
+   "bytes": 155698,
    "alt": "Closed models are used through the maker's app or API."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 139171,
+   "bytes": 159407,
    "alt": "An open-weight model such as gpt-oss-20b can run on a device with 16 GB of memory."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 145717,
+   "bytes": 159038,
    "alt": "Permissive licences let you adapt and deploy the model."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 151541,
+   "bytes": 186772,
    "alt": "Open weights may not include training code or data."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 138405,
+   "bytes": 156208,
    "alt": "Running a model yourself has its own costs and duties."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 124741,
+   "bytes": 145914,
    "alt": "Checklist: read the licence, check hardware, data flow, test on your tasks, support."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 122993,
+   "bytes": 133466,
    "alt": "Save this for the next time a model is called open."
   }
  ]

@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 122511,
+   "bytes": 162196,
    "alt": "Cover: hello in Tamil, Hindi and English. Same hello, Tamil costs more tokens."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 147317,
+   "bytes": 164851,
    "alt": "On GPT-4o, OpenAI's sample greeting took 24 tokens in English, 31 in Hindi and 35 in Tamil."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 150028,
+   "bytes": 161135,
    "alt": "Text is split into tokens before the model reads it."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 139223,
+   "bytes": 168514,
    "alt": "Languages that appear less in tokenizer data split into more pieces."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 151972,
+   "bytes": 172716,
    "alt": "APIs charge and limit by tokens."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 150427,
+   "bytes": 177931,
    "alt": "The previous tokenizer used 116 tokens for Tamil, 90 for Hindi and 27 for English."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 137354,
+   "bytes": 164523,
    "alt": "A 2023 study of 22 languages found many were charged more."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 137963,
+   "bytes": 158758,
    "alt": "Checklist: count tokens in your language, compare models and prices, test quality, re-check after updates."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 130313,
+   "bytes": 142684,
    "alt": "Send this to a friend who chats with AI in Tamil or Hindi."
   }
  ]

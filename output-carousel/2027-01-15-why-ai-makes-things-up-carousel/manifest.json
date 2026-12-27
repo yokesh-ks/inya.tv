@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 121867,
+   "bytes": 147216,
    "alt": "Cover: a robot confidently states a date. Why your AI makes things up."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 152748,
+   "bytes": 186155,
    "alt": "A hallucination is a plausible but false statement."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 152458,
+   "bytes": 185460,
    "alt": "Pretraining teaches next-word prediction without true or false labels."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 137934,
+   "bytes": 160729,
    "alt": "Patterns are learnable; rare individual facts are not predictable."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 137190,
+   "bytes": 161839,
    "alt": "Accuracy-only tests reward guessing over admitting uncertainty."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 119937,
+   "bytes": 144484,
    "alt": "Scoring should penalise confident errors more than uncertainty."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 131144,
+   "bytes": 157924,
    "alt": "Check names, dates, numbers, quotes and links."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 139000,
+   "bytes": 162851,
    "alt": "Checklist: invite uncertainty, open sources, verify names, numbers and quotes, use a second source."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 121735,
+   "bytes": 131364,
    "alt": "Save this for the next very confident answer."
   }
  ]

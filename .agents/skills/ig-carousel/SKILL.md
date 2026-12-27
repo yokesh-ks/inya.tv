@@ -4,7 +4,7 @@ description: >-
   Instagram carousel skill: plan, write, design and post Instagram carousels that people save and
   send, for an app, SaaS, product or personal brand. Picks a proven format (step-by-step,
   listicle, myth vs fact, framework, case study, tweet-card thread, photo story), writes the
-  cover and a slide 2 that works on its own, renders 3D square (1:1, 1080x1080) JPEG slides locally in the
+  cover and a slide 2 that works on its own, renders 3D 1080x1350 JPEG slides locally in the
   inya.tv reel style (local Chrome + three.js, no paid API, no posting service),
   writes alt text and a keyword-first caption, and delivers the finished carousel to
   `output-carousel/<date>-<slug>/` for you to post yourself. Use when someone says "instagram
@@ -148,8 +148,7 @@ and a network connection for three.js. It writes the slides, `contact-sheet.png`
   shelf, a stop sign), not decoration.
 - **A recurring cast.** The person in yellow is the viewer and the robot is the AI.
 - **Layout:** handle top left, headline with one `<em>` phrase, scene in the middle, body in a
-  `<p>` card at the bottom. The cover has the series pill and "Swipe", and keeps everything 150 px
-  in from each side, because the 3:4 profile grid cuts 135 px off both sides of a square.
+  `<p>` card at the bottom. The cover has the series pill and "Swipe".
 - **No logos of other companies** and no real people: name them in the text.
 
 The render stops on an unknown prop, on text that runs off the slide and when the props have no
@@ -171,7 +170,7 @@ in `references/design-rules.md`. Fix every warning it prints.
 
 ### Either way
 
-**1080x1080 (1:1) JPEG.** No emoji on slides; put them in the caption. Then check:
+**1080x1350 JPEG.** No emoji on slides; put them in the caption. Then check:
 
 - Does the cover stop you at grid size? Judge it from `cover-grid.png`.
 - Does slide 2 make sense if it's the first slide someone sees?

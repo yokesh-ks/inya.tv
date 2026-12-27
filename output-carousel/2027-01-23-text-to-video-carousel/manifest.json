@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 123154,
+   "bytes": 150429,
    "alt": "Cover: three film frames. AI video is not drawn one frame at a time."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 138579,
+   "bytes": 159493,
    "alt": "A text prompt steers a diffusion model."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 124092,
+   "bytes": 149398,
    "alt": "Video is first compressed in space and time."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 159873,
+   "bytes": 183011,
    "alt": "The compressed video is split into spacetime patches."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 143310,
+   "bytes": 172997,
    "alt": "Generation starts from noisy patches that are cleaned step by step."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 141971,
+   "bytes": 160062,
    "alt": "The whole clip is refined together."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 128322,
+   "bytes": 155282,
    "alt": "Generated video can get physical interactions wrong."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 141695,
+   "bytes": 163682,
    "alt": "Checklist: find the source, look for errors, find another source, check labels, do not share if unsure."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 128853,
+   "bytes": 141349,
    "alt": "Save this for the next video that looks too good to be true."
   }
  ]

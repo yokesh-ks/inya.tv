@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 123409,
+   "bytes": 149689,
    "alt": "Cover: a robot, a stop sign and a person trying to get past. AI says no. People try to talk it round."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 172187,
+   "bytes": 191859,
    "alt": "Layers: an input filter, a safety-trained model and an output filter."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 130888,
+   "bytes": 153451,
    "alt": "A safety classifier learns from examples and flags harmful content."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 148056,
+   "bytes": 160578,
    "alt": "Trick 1: role-play or a hypothetical story."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 134527,
+   "bytes": 167466,
    "alt": "Trick 2: unusual capitals, encodings and ciphers."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 147798,
+   "bytes": 175171,
    "alt": "Trick 3: very long prompts or instructions hidden in images."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 146801,
+   "bytes": 170054,
    "alt": "No filter is perfect, and strict ones can refuse harmless requests."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 136920,
+   "bytes": 158775,
    "alt": "Checklist: do not treat an answer as safe just because it got through; check risky advice and report harmful answers."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 131386,
+   "bytes": 143789,
    "alt": "Save this for when someone says an AI filter is foolproof."
   }
  ]

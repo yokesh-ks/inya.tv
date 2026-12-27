@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 118026,
+   "bytes": 146336,
    "alt": "Cover: a microphone and a page of text. How your voice becomes words."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 137073,
+   "bytes": 158548,
    "alt": "Speech is recorded as a sound wave stored as numbers."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 126474,
+   "bytes": 152459,
    "alt": "Whisper splits audio into 30-second chunks."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 159055,
+   "bytes": 172528,
    "alt": "Audio becomes a log-Mel spectrogram of pitch over time."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 133695,
+   "bytes": 161279,
    "alt": "An encoder turns the spectrogram into an internal representation."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 157567,
+   "bytes": 175151,
    "alt": "A decoder predicts the text, language and timestamps."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 146075,
+   "bytes": 173600,
    "alt": "The model can invent text and is less accurate for some languages and accents."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 132095,
+   "bytes": 153870,
    "alt": "Checklist: speak close, reduce noise, one voice at a time, check names and numbers, re-listen before quoting."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 129891,
+   "bytes": 141125,
    "alt": "Send this to someone who dictates their messages."
   }
  ]

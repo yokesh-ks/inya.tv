@@ -3,7 +3,7 @@
 
     python3 scripts/render_carousel.py carousel.json --out carousel/
 
-Writes carousel/slide-01.jpg ... (1080x1080 sRGB JPEG by default),
+Writes carousel/slide-01.jpg ... (1080x1350 sRGB JPEG, the size the Instagram API accepts),
 contact-sheet.png, cover-grid.png (the cover as it shows in the profile grid) and manifest.json
 (byte sizes, alt text and warnings per slide).
 
@@ -15,7 +15,7 @@ Spec:
     "accent": "#C2410C",                         # *starred* words, numbers, labels
     "headline_font": "serif" | "sans",           # editorial only
     "name": "Plodd", "handle": "@plodd.app", "avatar": "avatar.png",
-    "ratio": "1:1" | "4:5" | "3:4",              # 1:1 is the default; 3:4 is manual upload only
+    "ratio": "4:5" | "3:4",                      # 3:4 is for manual upload only
     "arrow": true                                # small arrow on the cover
   },
   "slides": [
@@ -44,7 +44,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 S = 2  # render at 2x, downscale at the end for crisp text
 W = 1080
-HEIGHTS = {"1:1": 1080, "4:5": 1350, "3:4": 1440}
+HEIGHTS = {"4:5": 1350, "3:4": 1440}
 SIDE, TOP, BOTTOM = 88, 100, 120          # margins at 1x
 ANCHOR = 300                               # every text slide starts here, so nothing jumps
 MAX_ANCHORED = 870                         # taller blocks are centred instead
@@ -772,10 +772,10 @@ TYPES = {"cover": slide_cover, "text": slide_text, "list": slide_list, "myth": s
 
 def render(spec, base, out):
     theme = spec.get("theme", {})
-    ratio = theme.get("ratio", "1:1")
+    ratio = theme.get("ratio", "4:5")
     if ratio not in HEIGHTS:
-        warn(f"ratio '{ratio}' unknown, using 1:1")
-        ratio = "1:1"
+        warn(f"ratio '{ratio}' unknown, using 4:5")
+        ratio = "4:5"
     if ratio == "3:4":
         warn("3:4 (1080x1440) is for manual upload in the app; the Instagram API only accepts 4:5 to 1.91:1")
     ctx = Ctx(theme, base, HEIGHTS[ratio])
