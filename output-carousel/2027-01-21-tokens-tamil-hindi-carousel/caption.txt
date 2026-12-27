@@ -1,0 +1,19 @@
+Tokens: why Tamil and Hindi can cost more to send to AI than English.
+
+In OpenAI's own GPT-4o example, one greeting was 24 tokens in English, 31 in Hindi and 35 in Tamil. It depends on the model.
+
+Send this to a friend who builds apps in an Indian language.
+
+#aiexplained #tamil #hindi
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: hello in Tamil, Hindi and English. Same hello, Tamil costs more tokens.
+2. On GPT-4o, OpenAI's sample greeting took 24 tokens in English, 31 in Hindi and 35 in Tamil.
+3. Text is split into tokens before the model reads it.
+4. Languages that appear less in tokenizer data split into more pieces.
+5. APIs charge and limit by tokens.
+6. The previous tokenizer used 116 tokens for Tamil, 90 for Hindi and 27 for English.
+7. A 2023 study of 22 languages found many were charged more.
+8. Checklist: count tokens in your language, compare models and prices, test quality, re-check after updates.
+9. Send this to a friend who chats with AI in Tamil or Hindi.

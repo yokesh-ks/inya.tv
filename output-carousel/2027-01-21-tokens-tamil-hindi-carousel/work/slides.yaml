@@ -1,0 +1,121 @@
+- title:
+  - Same hello.
+  - Tamil costs
+  - '*more tokens.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - blocks:
+      items:
+      - வணக்கம்
+      - नमस्ते
+      - Hello
+  - robot: {}
+  alt: 'Cover: hello in Tamil, Hindi and English. Same hello, Tamil costs more tokens.'
+- title:
+  - '*35* vs *24*'
+  - tokens.
+  body: 'OpenAI’s own example, one greeting on GPT-4o: English 24 tokens, Hindi 31, Tamil 35.'
+  props:
+  - blocks:
+      items:
+      - Tamil 35
+      - Hindi 31
+      - English 24
+  - magnifier: {}
+  alt: On GPT-4o, OpenAI's sample greeting took 24 tokens in English, 31 in Hindi and 35 in Tamil.
+- title:
+  - AI reads in
+  - '*pieces.*'
+  body: A token can be a character, part of a word, a whole word or punctuation.
+  props:
+  - blocks:
+      items:
+      - un
+      - believ
+      - able
+  - robot: {}
+  alt: Text is split into tokens before the model reads it.
+- title:
+  - Pieces come
+  - '*from data.*'
+  body: A tokenizer learns common chunks from its training text. Scripts seen less tend to split into
+    more pieces.
+  props:
+  - funnel:
+      items:
+      - English
+      - English
+      - Tamil
+      out: pieces
+  - stack:
+      text: text
+  alt: Languages that appear less in tokenizer data split into more pieces.
+- title:
+  - Tokens are
+  - '*the meter.*'
+  body: APIs bill by token, and limits are counted in tokens. More pieces can mean a higher bill and less
+    room.
+  props:
+  - money:
+      tag: per token
+  - calendar:
+      count: 35
+      unit: TOKENS
+      top: TAMIL
+  alt: APIs charge and limit by tokens.
+- title:
+  - It has been
+  - '*worse.*'
+  body: In the same example, the older tokenizer needed 116 tokens for Tamil and 90 for Hindi.
+  props:
+  - blocks:
+      items:
+      - Tamil 116
+      - Hindi 90
+      - English 27
+      title: BEFORE
+  - mark:
+      ok: true
+      text: better now
+  alt: The previous tokenizer used 116 tokens for Tamil, 90 for Hindi and 27 for English.
+- title:
+  - Not just
+  - '*one company.*'
+  body: A 2023 study of 22 languages found that users of many languages paid more for the same content.
+  props:
+  - paper:
+      text: study
+      lines:
+      - 22 languages
+  - money: {}
+  alt: A 2023 study of 22 languages found many were charged more.
+- title:
+  - If you *build*
+  - with it
+  items:
+  - Count tokens in your language
+  - Compare models on your own text
+  - Check the price per token too
+  - Test quality, not just cost
+  - Re-check after model updates
+  gap: 0.8
+  props:
+  - person
+  - money: {}
+  alt: 'Checklist: count tokens in your language, compare models and prices, test quality, re-check after
+    updates.'
+- title:
+  - Send this to
+  - a friend who types
+  - '*in Tamil or Hindi.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: tokens
+  - person:
+      shirt: green
+      reach: left
+  alt: Send this to a friend who chats with AI in Tamil or Hindi.
