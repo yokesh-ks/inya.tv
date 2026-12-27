@@ -1,0 +1,116 @@
+- title:
+  - That support
+  - number may be
+  - '*a trap.*'
+  series: Stay Safe with AI
+  swipe: true
+  props:
+  - phone:
+      title: Support
+      lines:
+      - 1-800-…
+      - Call now
+      alert: true
+  - magnifier:
+      text: real?
+  alt: 'Cover: a phone shows a support number under a magnifying glass. That support number may be a trap.'
+- title:
+  - Scammers plant
+  - '*fake helplines.*'
+  body: 'Google warned in December 2026: they put made-up numbers on hacked websites and forums, hoping
+    people or search tools trust them.'
+  props:
+  - paper:
+      text: forum
+      lines:
+      - Airline help
+      - 1-800-…
+      stamp: FAKE
+  - robot: {}
+  alt: Fake helpline numbers are planted on hacked websites and public forums.
+- title:
+  - They wait for
+  - '*your bad day.*'
+  body: A cancelled flight, a locked bank account, a late parcel. You search for help in a hurry.
+  props:
+  - phone:
+      title: Flight
+      lines:
+      - CANCELLED
+      alert: true
+  - person:
+      mood: sad
+  alt: Scammers target moments like cancelled flights, bank lockouts and delayed parcels.
+- title:
+  - Ads can sit
+  - '*on top.*'
+  body: The first results may be paid ads, sometimes using a trusted company’s name next to a scammer’s
+    number.
+  props:
+  - stack:
+      text: Ad
+      tag: SPONSORED
+  - magnifier:
+      text: ad?
+  alt: The first search results may be paid ads with a scammer's number.
+- title:
+  - Don’t trust the
+  - '*number you see.*'
+  body: A number in a search result or an AI summary is a lead, not proof. Confirm it at the source.
+  props:
+  - bubble:
+      text: Call 1-800-…
+      bad: true
+  - robot: {}
+  alt: A number in search or an AI summary still needs checking.
+- title:
+  - Go to the
+  - '*source.*'
+  body: Type the company’s web address yourself, open its app, or use the number on your bill or bank
+    card.
+  props:
+  - phone:
+      title: Official app
+      lines:
+      - Contact us
+  - card:
+      text: your bill
+  alt: Find the number in the official app, website, bill or bank card.
+- title:
+  - Stop if they
+  - '*ask for this.*'
+  body: Real support does not need your OTP, PIN or password, or payment in gift cards.
+  props:
+  - lock:
+      text: OTP · PIN
+  - stopsign: {}
+  alt: Never give an OTP, PIN or password, or pay with gift cards, to a support caller.
+- title:
+  - Before you
+  - '*dial*'
+  items:
+  - Skip results marked as ads
+  - Open the official app or site
+  - Match the number there
+  - Never share an OTP or PIN
+  - Called a fake? Ring your bank
+  gap: 0.8
+  props:
+  - person
+  - phone
+  alt: 'Checklist before calling support: skip ads, use official sources, never share OTPs, ring your
+    bank if you called a fake.'
+- title:
+  - Save this for
+  - the next time
+  - '*you need help.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: check first
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for the next time you look for a support number.
