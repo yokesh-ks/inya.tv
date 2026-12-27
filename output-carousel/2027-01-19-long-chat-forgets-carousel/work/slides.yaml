@@ -1,0 +1,120 @@
+- title:
+  - Why your AI
+  - forgets the start
+  - '*of a long chat.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - stack:
+      text: message
+      tag: LONG CHAT
+  - robot: {}
+  alt: 'Cover: a tall pile of messages beside a robot. Why your AI forgets the start of a long chat.'
+- title:
+  - It has a
+  - '*working memory.*'
+  body: The context window is all the text the model can look at while writing a reply. It has a size
+    limit.
+  props:
+  - shelf:
+      title: CONTEXT WINDOW
+      items:
+      - you
+      - AI
+      - you
+      - AI
+  - robot: {}
+  alt: The context window is the model's limited working memory.
+- title:
+  - Every turn
+  - '*takes room.*'
+  body: Your messages, its replies and attached text all pile up in the same window.
+  props:
+  - blocks:
+      items:
+      - reply 2
+      - you 2
+      - reply 1
+      - you 1
+  - paper:
+      text: PDF
+  alt: Messages, replies and files all fill the window.
+- title:
+  - When full,
+  - '*old can drop.*'
+  body: Some chat apps drop the oldest messages first. Others summarise them. Either way, detail is lost.
+  props:
+  - bin:
+      text: first message
+      tag: DROPPED
+  - funnel:
+      items:
+      - old
+      - old
+      out: summary
+  alt: Apps may drop or summarise the oldest messages.
+- title:
+  - More text,
+  - '*weaker recall.*'
+  body: Even before the limit, accuracy and recall can fall as the window grows. Anthropic calls it context
+    rot.
+  props:
+  - stack:
+      text: text
+      tag: FILLING UP
+  - robot: {}
+  alt: Recall can degrade as the context grows.
+- title:
+  - The middle
+  - '*gets missed.*'
+  body: A 2023 study found models did best with facts at the start or end of a long input, and much worse
+    in the middle.
+  props:
+  - mark:
+      ok: true
+      text: start
+  - mark:
+      ok: false
+      text: middle
+  - mark:
+      ok: true
+      text: end
+  alt: Models in a 2023 study used information at the start and end better than in the middle.
+- title:
+  - 'Fix it:'
+  - '*restate.*'
+  body: Paste the key facts and rules again, near your question. Don’t rely on message one.
+  props:
+  - card:
+      text: key facts
+  - person: {}
+  alt: Repeat the key facts near your question.
+- title:
+  - For *long*
+  - work
+  items:
+  - One chat per task
+  - Ask for a summary, then check it
+  - Start fresh with that summary
+  - Put the question after the material
+  - Keep your own notes
+  gap: 0.8
+  props:
+  - person
+  - robot
+  alt: 'Checklist for long chats: one task per chat, summarise and restart, ask after the material, keep
+    notes.'
+- title:
+  - Save this for
+  - your next *giant*
+  - '*chat.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: new chat
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for your next very long chat.

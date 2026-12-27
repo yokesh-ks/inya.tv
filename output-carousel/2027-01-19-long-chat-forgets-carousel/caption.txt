@@ -1,0 +1,19 @@
+Why your AI forgets the start of a long chat: it has a limited working memory called the context window.
+
+Old messages can be dropped or summarised, and facts buried in the middle are easy to miss. Restate what matters.
+
+Save this for your next marathon chat.
+
+#aiexplained #chatgpt #productivity
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a tall pile of messages beside a robot. Why your AI forgets the start of a long chat.
+2. The context window is the model's limited working memory.
+3. Messages, replies and files all fill the window.
+4. Apps may drop or summarise the oldest messages.
+5. Recall can degrade as the context grows.
+6. Models in a 2023 study used information at the start and end better than in the middle.
+7. Repeat the key facts near your question.
+8. Checklist for long chats: one task per chat, summarise and restart, ask after the material, keep notes.
+9. Save this for your next very long chat.

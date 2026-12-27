@@ -1,0 +1,49 @@
+{
+ "slides": [
+  {
+   "file": "slide-01.jpg",
+   "bytes": 160758,
+   "alt": "Cover: a tall pile of messages beside a robot. Why your AI forgets the start of a long chat."
+  },
+  {
+   "file": "slide-02.jpg",
+   "bytes": 194609,
+   "alt": "The context window is the model's limited working memory."
+  },
+  {
+   "file": "slide-03.jpg",
+   "bytes": 173313,
+   "alt": "Messages, replies and files all fill the window."
+  },
+  {
+   "file": "slide-04.jpg",
+   "bytes": 170095,
+   "alt": "Apps may drop or summarise the oldest messages."
+  },
+  {
+   "file": "slide-05.jpg",
+   "bytes": 168732,
+   "alt": "Recall can degrade as the context grows."
+  },
+  {
+   "file": "slide-06.jpg",
+   "bytes": 174418,
+   "alt": "Models in a 2023 study used information at the start and end better than in the middle."
+  },
+  {
+   "file": "slide-07.jpg",
+   "bytes": 149504,
+   "alt": "Repeat the key facts near your question."
+  },
+  {
+   "file": "slide-08.jpg",
+   "bytes": 146299,
+   "alt": "Checklist for long chats: one task per chat, summarise and restart, ask after the material, keep notes."
+  },
+  {
+   "file": "slide-09.jpg",
+   "bytes": 127172,
+   "alt": "Save this for your next very long chat."
+  }
+ ]
+}
