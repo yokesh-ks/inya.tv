@@ -1,0 +1,18 @@
+10 AI words you will hear in 2027, one line each: token, context window, prompt, hallucination, agent, MCP and more.
+
+No jargon to explain the jargon.
+
+Save this for the next meeting where someone says "RAG".
+
+#aiterms #aiexplained #techwords
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: word blocks and a robot. 10 AI words you will hear in 2027.
+2. Token: a piece of text. Context window: how much the model can look at.
+3. Prompt: your input. Hallucination: plausible but false output.
+4. Agent: AI that takes actions. MCP: a standard connecting AI apps to tools.
+5. Fine-tuning: further training. RAG: retrieval before answering.
+6. Inference: running the model. Multimodal: text plus images or audio.
+7. Recap of the ten AI words.
+8. Save this for your next AI meeting.

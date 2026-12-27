@@ -1,0 +1,99 @@
+- title:
+  - 10 AI words
+  - you’ll hear
+  - '*in 2027.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - blocks:
+      items:
+      - token
+      - agent
+      - MCP
+  - robot: {}
+  alt: 'Cover: word blocks and a robot. 10 AI words you will hear in 2027.'
+- title:
+  - '*Token*'
+  - and *context*
+  body: 'Token: a piece of text the model reads. Context window: how many tokens it can look at at once.'
+  props:
+  - blocks:
+      items:
+      - to
+      - ken
+  - shelf:
+      title: CONTEXT
+      items:
+      - you
+      - AI
+  alt: 'Token: a piece of text. Context window: how much the model can look at.'
+- title:
+  - '*Prompt* and'
+  - '*hallucination*'
+  body: 'Prompt: what you give the model. Hallucination: an answer that sounds right and is false.'
+  props:
+  - bubble:
+      text: prompt
+  - robot: {}
+  alt: 'Prompt: your input. Hallucination: plausible but false output.'
+- title:
+  - '*Agent* and'
+  - '*MCP*'
+  body: 'Agent: software that plans and takes actions for you. MCP: an open standard that connects AI
+    apps to tools and data.'
+  props:
+  - robot: {}
+  - toggles:
+      rows:
+      - text: Email
+      - text: Files
+      - text: Calendar
+  alt: 'Agent: AI that takes actions. MCP: a standard connecting AI apps to tools.'
+- title:
+  - '*Fine-tuning*'
+  - and *RAG*
+  body: 'Fine-tuning: extra training for a task. RAG: looking up documents first, then answering from
+    them.'
+  props:
+  - stack:
+      text: docs
+      tag: LOOK UP
+  - magnifier: {}
+  alt: 'Fine-tuning: further training. RAG: retrieval before answering.'
+- title:
+  - '*Inference* and'
+  - '*multimodal*'
+  body: 'Inference: running a trained model to get an answer. Multimodal: handles more than text, such
+    as images or audio.'
+  props:
+  - photo: {}
+  - mic: {}
+  alt: 'Inference: running the model. Multimodal: text plus images or audio.'
+- title:
+  - All *10*,
+  - one line
+  items:
+  - Token · context window
+  - Prompt · hallucination
+  - Agent · MCP
+  - Fine-tuning · RAG
+  - Inference · multimodal
+  gap: 0.8
+  props:
+  - person
+  - robot
+  alt: Recap of the ten AI words.
+- title:
+  - Save this for
+  - your next *AI*
+  - '*meeting.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: 10 words
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for your next AI meeting.

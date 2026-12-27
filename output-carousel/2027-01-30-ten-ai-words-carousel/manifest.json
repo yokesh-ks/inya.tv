@@ -1,0 +1,44 @@
+{
+ "slides": [
+  {
+   "file": "slide-01.jpg",
+   "bytes": 153533,
+   "alt": "Cover: word blocks and a robot. 10 AI words you will hear in 2027."
+  },
+  {
+   "file": "slide-02.jpg",
+   "bytes": 169422,
+   "alt": "Token: a piece of text. Context window: how much the model can look at."
+  },
+  {
+   "file": "slide-03.jpg",
+   "bytes": 169467,
+   "alt": "Prompt: your input. Hallucination: plausible but false output."
+  },
+  {
+   "file": "slide-04.jpg",
+   "bytes": 170717,
+   "alt": "Agent: AI that takes actions. MCP: a standard connecting AI apps to tools."
+  },
+  {
+   "file": "slide-05.jpg",
+   "bytes": 176538,
+   "alt": "Fine-tuning: further training. RAG: retrieval before answering."
+  },
+  {
+   "file": "slide-06.jpg",
+   "bytes": 174464,
+   "alt": "Inference: running the model. Multimodal: text plus images or audio."
+  },
+  {
+   "file": "slide-07.jpg",
+   "bytes": 131303,
+   "alt": "Recap of the ten AI words."
+  },
+  {
+   "file": "slide-08.jpg",
+   "bytes": 128827,
+   "alt": "Save this for your next AI meeting."
+  }
+ ]
+}
