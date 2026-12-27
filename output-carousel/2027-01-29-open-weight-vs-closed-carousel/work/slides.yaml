@@ -1,0 +1,109 @@
+- title:
+  - “Open” AI
+  - model. What do
+  - '*you get?*'
+  series: Part by Part
+  swipe: true
+  props:
+  - lock:
+      open: true
+      text: open?
+  - robot: {}
+  - lock:
+      text: closed
+  alt: 'Cover: an open lock, a robot and a closed lock. Open AI model, what do you get?'
+- title:
+  - Weights are
+  - '*the numbers.*'
+  body: Weights are the values a model learned in training. Open-weight means you can download them.
+  props:
+  - blocks:
+      items:
+      - '0.12'
+      - '-0.87'
+      - '0.45'
+      title: WEIGHTS
+  - robot: {}
+  alt: Weights are a model's learned numbers, which open-weight releases let you download.
+- title:
+  - Closed means
+  - '*you rent it.*'
+  body: You use the model through an app or API on the maker’s servers. The weights stay with them.
+  props:
+  - lock:
+      text: their server
+  - phone:
+      title: API
+  alt: Closed models are used through the maker's app or API.
+- title:
+  - 'Open: run it'
+  - '*yourself.*'
+  body: OpenAI says its gpt-oss-20b open-weight model can run on devices with 16 GB of memory.
+  props:
+  - desk:
+      screen: local model
+  - calendar:
+      count: 16
+      unit: GB
+      top: MEMORY
+  alt: An open-weight model such as gpt-oss-20b can run on a device with 16 GB of memory.
+- title:
+  - You can also
+  - '*tune it.*'
+  body: With a permissive licence such as Apache 2.0, you can adapt and deploy it.
+  props:
+  - toggles:
+      rows:
+      - text: Fine-tune
+      - text: Deploy
+  - person: {}
+  alt: Permissive licences let you adapt and deploy the model.
+- title:
+  - Open weights
+  - '*isn’t open source.*'
+  body: The Open Source Initiative notes you may not get the training code or training data.
+  props:
+  - paper:
+      text: recipe
+      stamp: MISSING
+  - magnifier:
+      text: data?
+  alt: Open weights may not include training code or data.
+- title:
+  - Running it is
+  - '*your job.*'
+  body: Your hardware, your electricity, your security, your updates. Free to download is not free to
+    run.
+  props:
+  - money:
+      tag: your bill
+  - desk: {}
+  alt: Running a model yourself has its own costs and duties.
+- title:
+  - Before you
+  - '*choose*'
+  items:
+  - Read the licence
+  - Can your hardware run it?
+  - Where does your data go?
+  - Test on your own tasks
+  - Who fixes problems?
+  gap: 0.8
+  props:
+  - person
+  - robot
+  alt: 'Checklist: read the licence, check hardware, data flow, test on your tasks, support.'
+- title:
+  - Save this for
+  - the next *“it’s*
+  - '*open”* claim.'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: read licence
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for the next time a model is called open.

@@ -26,5 +26,5 @@ each publish date below is the next slot in that schedule, in list order.
 | 16 | Part by Part | How text-to-video AI builds a clip (and why not one frame at a time) | Ready | Sat 23 Jan 2027, 14:00 |
 | 17 | Part by Part | How speech-to-text turns your voice into words | Ready | Tue 26 Jan 2027, 15:00 |
 | 18 | Part by Part | How Instagram's AI picks your next reel | Ready | Thu 28 Jan 2027, 14:00 |
-| 19 | Part by Part | Open-weight vs closed AI models: what you actually get | Not Started | Fri 29 Jan 2027, 14:00 |
+| 19 | Part by Part | Open-weight vs closed AI models: what you actually get | Ready | Fri 29 Jan 2027, 14:00 |
 | 20 | Part by Part | 10 AI words you'll hear in 2027, one line each | Not Started | Sat 30 Jan 2027, 14:00 |

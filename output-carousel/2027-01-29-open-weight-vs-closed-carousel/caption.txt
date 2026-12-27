@@ -1,0 +1,19 @@
+Open-weight vs closed AI models: what you actually get.
+
+Open-weight gives you the trained numbers to download. It may not give you the training data or code.
+
+Save this for the next time a model is called "open".
+
+#openweights #aiexplained #opensource
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: an open lock, a robot and a closed lock. Open AI model, what do you get?
+2. Weights are a model's learned numbers, which open-weight releases let you download.
+3. Closed models are used through the maker's app or API.
+4. An open-weight model such as gpt-oss-20b can run on a device with 16 GB of memory.
+5. Permissive licences let you adapt and deploy the model.
+6. Open weights may not include training code or data.
+7. Running a model yourself has its own costs and duties.
+8. Checklist: read the licence, check hardware, data flow, test on your tasks, support.
+9. Save this for the next time a model is called open.
