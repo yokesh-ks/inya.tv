@@ -41,7 +41,7 @@ for n in only:
     png.unlink(missing_ok=True)
     run = subprocess.run(
         [CHROME, "--headless=new", "--hide-scrollbars", "--allow-file-access-from-files",
-         "--enable-logging=stderr", "--force-device-scale-factor=1", "--window-size=1080,1350",
+         "--enable-logging=stderr", "--force-device-scale-factor=1", "--window-size=1080,1080",
          "--virtual-time-budget=10000", f"--screenshot={png}", f"{page.as_uri()}?s={n}"],
         capture_output=True, text=True, timeout=90)
     errors = [l for l in run.stderr.splitlines() if "CONSOLE" in l and "Uncaught" in l]
@@ -56,11 +56,11 @@ if not all(f.exists() for f in files):
 slides = [Image.open(f) for f in files]
 
 cols = 5
-sheet = Image.new("RGB", (cols * 376 + 16, -(-len(slides) // cols) * 466 + 16), "#dddddd")
+sheet = Image.new("RGB", (cols * 376 + 16, -(-len(slides) // cols) * 376 + 16), "#dddddd")
 for i, im in enumerate(slides):
-    sheet.paste(im.resize((360, 450)), (16 + i % cols * 376, 16 + i // cols * 466))
+    sheet.paste(im.resize((360, 360)), (16 + i % cols * 376, 16 + i // cols * 376))
 sheet.save(out / "contact-sheet.png")
-slides[0].resize((270, 338)).save(out / "cover-grid.png")
+slides[0].crop((135, 0, 945, 1080)).resize((270, 360)).save(out / "cover-grid.png")
 (out / "manifest.json").write_text(json.dumps(
     {"slides": [{"file": f"slide-{n:02}.jpg", "bytes": (out / f"slide-{n:02}.jpg").stat().st_size, "alt": a}
                 for n, a in enumerate(alts, 1)]}, indent=1) + "\n")

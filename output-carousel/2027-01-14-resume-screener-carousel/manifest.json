@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 155630,
+   "bytes": 127817,
    "alt": "Cover: a robot reading a resume. Software reads your resume before anyone."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 159620,
+   "bytes": 134349,
    "alt": "A parser turns the resume into fields."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 177725,
+   "bytes": 147783,
    "alt": "Tables, headers, text boxes and graphics can stop a resume being read."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 160134,
+   "bytes": 135761,
    "alt": "Do not upload your resume as an image."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 161570,
+   "bytes": 141992,
    "alt": "Knockout questions can filter applicants out."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 188271,
+   "bytes": 153587,
    "alt": "Tools rank on keywords and qualifications."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 169252,
+   "bytes": 144074,
    "alt": "Some applicants are rejected with no human review."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 148882,
+   "bytes": 128688,
    "alt": "Checklist: one column, contact in the body, no graphics, a real document file, honest keywords."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 134669,
+   "bytes": 123640,
    "alt": "Send this to a friend who is job hunting."
   }
  ]

@@ -2,52 +2,52 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 162288,
+   "bytes": 128481,
    "alt": "Cover: five stacked blocks and a robot. How a chatbot is trained, in 5 stages."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 173566,
+   "bytes": 143343,
    "alt": "Stage 1: pretraining by predicting the next word."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 162755,
+   "bytes": 135083,
    "alt": "A pretrained model may not follow what the user intends."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 168297,
+   "bytes": 149410,
    "alt": "Stage 2: fine-tuning on human demonstrations."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 184667,
+   "bytes": 151452,
    "alt": "Stage 3: people rank several answers."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 155157,
+   "bytes": 131420,
    "alt": "Stage 4: a reward model learns human preferences."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 164104,
+   "bytes": 137484,
    "alt": "Stage 5: reinforcement learning from human feedback."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 161743,
+   "bytes": 139903,
    "alt": "Feedback training improves answers but mistakes remain."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 141719,
+   "bytes": 121396,
    "alt": "Recap of the five stages of training a chatbot."
   },
   {
    "file": "slide-10.jpg",
-   "bytes": 138177,
+   "bytes": 126179,
    "alt": "Save this for the next time someone asks how AI learns."
   }
  ]

@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 141130,
+   "bytes": 116876,
    "alt": "Cover: a video call of colleagues. The boss was on video. He was fake."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 189633,
+   "bytes": 151894,
    "alt": "A finance worker sent HK$200 million in 15 transfers after a deepfake video call."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 175503,
+   "bytes": 143570,
    "alt": "The scam began with a message asking for a secret transaction, and the worker was suspicious."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 152533,
+   "bytes": 131292,
    "alt": "On the video call the people looked and sounded like colleagues, but they were deepfakes."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 145285,
+   "bytes": 121510,
    "alt": "The fraud was discovered when the employee checked with head office."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 160638,
+   "bytes": 134060,
    "alt": "Arup confirmed in May 2024 that fake voices and images were used."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 147515,
+   "bytes": 126630,
    "alt": "Do not trust a face on video alone; verify on a second channel."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 162926,
+   "bytes": 138140,
    "alt": "Checklist: slow down on secret urgent requests, call back on a saved number, require two approvers, never punish checking."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 132356,
+   "bytes": 122436,
    "alt": "Send this to whoever pays the bills at your work."
   }
  ]

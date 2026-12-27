@@ -2,52 +2,52 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 158464,
+   "bytes": 130561,
    "alt": "Cover: a child, a robot and a parent. Your child has an AI chatbot. Check 6 things."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 152746,
+   "bytes": 129116,
    "alt": "Link parent and teen accounts under Parental controls; the minimum age is 13."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 139303,
+   "bytes": 128328,
    "alt": "1. Quiet hours block ChatGPT at set times."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 135318,
+   "bytes": 125844,
    "alt": "2. Study mode starts chats with hints and questions."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 161123,
+   "bytes": 139084,
    "alt": "3. Turn off saved memories."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 143041,
+   "bytes": 128334,
    "alt": "4. Turn off model training for your child's chats."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 154868,
+   "bytes": 137230,
    "alt": "5 and 6. Voice mode and image generation can be turned off."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 166145,
+   "bytes": 149610,
    "alt": "Controls do not replace conversation; parents do not see chats."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 141971,
+   "bytes": 121709,
    "alt": "Checklist: link accounts, set quiet hours and study mode, turn off memory and training, decide on voice and images."
   },
   {
    "file": "slide-10.jpg",
-   "bytes": 133885,
+   "bytes": 122860,
    "alt": "Send this to a parent in your group chat."
   }
  ]

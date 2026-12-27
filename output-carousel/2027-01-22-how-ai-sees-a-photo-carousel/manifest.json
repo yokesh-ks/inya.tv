@@ -2,47 +2,47 @@
  "slides": [
   {
    "file": "slide-01.jpg",
-   "bytes": 140493,
+   "bytes": 118489,
    "alt": "Cover: a photo cut into squares beside a robot. How AI sees a photo."
   },
   {
    "file": "slide-02.jpg",
-   "bytes": 156930,
+   "bytes": 132185,
    "alt": "The image is split into small square patches."
   },
   {
    "file": "slide-03.jpg",
-   "bytes": 166048,
+   "bytes": 149507,
    "alt": "In Claude, each 28 by 28 pixel patch is one visual token."
   },
   {
    "file": "slide-04.jpg",
-   "bytes": 163476,
+   "bytes": 149422,
    "alt": "A transformer can treat image patches as a sequence, like words."
   },
   {
    "file": "slide-05.jpg",
-   "bytes": 170017,
+   "bytes": 148812,
    "alt": "Larger images use more tokens and may be resized."
   },
   {
    "file": "slide-06.jpg",
-   "bytes": 164190,
+   "bytes": 139441,
    "alt": "Low-quality, rotated or small images and exact positions can cause errors."
   },
   {
    "file": "slide-07.jpg",
-   "bytes": 158602,
+   "bytes": 138161,
    "alt": "Object counts are approximate."
   },
   {
    "file": "slide-08.jpg",
-   "bytes": 157339,
+   "bytes": 135628,
    "alt": "Checklist: sharp upright image, crop, readable text, verify numbers, remove private details."
   },
   {
    "file": "slide-09.jpg",
-   "bytes": 133169,
+   "bytes": 122512,
    "alt": "Save this for the next photo you upload to an AI."
   }
  ]

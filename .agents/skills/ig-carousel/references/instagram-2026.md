@@ -10,7 +10,7 @@ quarter.*
 - **API images:** JPEG only, aspect ratio between 4:5 and 1.91:1, up to 8 MB, sRGB. Every slide
   is cropped to the first slide's ratio. 3:4 images are accepted in the app (since May 2025) but
   rejected by the API.
-- **The profile grid shows 3:4** (since January 2025), so 4:5 posts lose a thin strip on each
+- **The profile grid shows 3:4** (since January 2025), so square posts lose 135 px on each
   side in the grid.
 - **Hashtags:** at most 5 per post (Instagram's @creators account, December 2025).
 - **Through the API you can't add music** to a carousel. This skill has no posting path of any
