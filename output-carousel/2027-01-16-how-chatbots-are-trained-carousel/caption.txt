@@ -1,0 +1,20 @@
+How a chatbot is trained, in 5 stages: predict words, copy good examples, get ranked, build a judge, practise.
+
+This follows the method OpenAI published in 2022. Today's chatbots add more steps.
+
+Save this for the next time someone asks how AI learns.
+
+#aiexplained #machinelearning #chatgpt
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: five stacked blocks and a robot. How a chatbot is trained, in 5 stages.
+2. Stage 1: pretraining by predicting the next word.
+3. A pretrained model may not follow what the user intends.
+4. Stage 2: fine-tuning on human demonstrations.
+5. Stage 3: people rank several answers.
+6. Stage 4: a reward model learns human preferences.
+7. Stage 5: reinforcement learning from human feedback.
+8. Feedback training improves answers but mistakes remain.
+9. Recap of the five stages of training a chatbot.
+10. Save this for the next time someone asks how AI learns.

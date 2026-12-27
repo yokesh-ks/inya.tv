@@ -1,0 +1,121 @@
+- title:
+  - How a chatbot
+  - is trained, in
+  - '*5 stages.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - blocks:
+      items:
+      - '5'
+      - '4'
+      - '3'
+      - '2'
+      - '1'
+  - robot: {}
+  alt: 'Cover: five stacked blocks and a robot. How a chatbot is trained, in 5 stages.'
+- title:
+  - 1. *Read* and
+  - predict
+  body: 'Pretraining: the model learns from huge amounts of text by predicting the next word.'
+  props:
+  - stack:
+      text: web text
+      tag: LOTS OF IT
+  - robot: {}
+  alt: 'Stage 1: pretraining by predicting the next word.'
+- title:
+  - It can write.
+  - '*Not yet help.*'
+  body: A pretrained model continues text. It may not do what you meant by your question.
+  props:
+  - bubble:
+      text: …and then
+  - person:
+      mood: sad
+  alt: A pretrained model may not follow what the user intends.
+- title:
+  - 2. *Show* it
+  - good answers
+  body: People write examples of the behaviour they want, and the model is fine-tuned on them.
+  props:
+  - person: {}
+  - paper:
+      text: good answer
+  - robot: {}
+  alt: 'Stage 2: fine-tuning on human demonstrations.'
+- title:
+  - 3. People
+  - '*rank* answers'
+  body: Labellers compare several answers to the same prompt and order them from better to worse.
+  props:
+  - blocks:
+      items:
+      - answer A
+      - answer B
+      - answer C
+      title: RANKED
+  - person: {}
+  alt: 'Stage 3: people rank several answers.'
+- title:
+  - 4. Build a
+  - '*judge*'
+  body: Those rankings train a second model, the reward model, that predicts which answer people would
+    prefer.
+  props:
+  - gavel:
+      text: REWARD
+  - robot: {}
+  alt: 'Stage 4: a reward model learns human preferences.'
+- title:
+  - 5. *Practise*
+  - for points
+  body: The chatbot model writes answers, the judge scores them, and it is tuned to score higher. This
+    is RLHF.
+  props:
+  - robot: {}
+  - paper:
+      text: score
+      stamp: '+1'
+  - gavel: {}
+  alt: 'Stage 5: reinforcement learning from human feedback.'
+- title:
+  - Better, not
+  - '*perfect.*'
+  body: In 2022 OpenAI reported its InstructGPT models followed instructions better and made things up
+    less, but still made simple mistakes.
+  props:
+  - mark:
+      ok: true
+      text: follows
+  - mark:
+      ok: false
+      text: mistakes
+  alt: Feedback training improves answers but mistakes remain.
+- title:
+  - The *5 stages*
+  items:
+  - Predict the next word
+  - Learn from example answers
+  - People rank answers
+  - Train a reward model
+  - Practise to score higher
+  gap: 0.8
+  props:
+  - person
+  - robot
+  alt: Recap of the five stages of training a chatbot.
+- title:
+  - Save this for
+  - the next *how*
+  - '*does it learn?*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: 5 stages
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for the next time someone asks how AI learns.
