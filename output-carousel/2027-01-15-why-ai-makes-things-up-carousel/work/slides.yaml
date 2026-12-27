@@ -1,0 +1,109 @@
+- title:
+  - Why your AI
+  - '*makes things up.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - robot: {}
+  - bubble:
+      text: Born 3 May!
+  alt: 'Cover: a robot confidently states a date. Why your AI makes things up.'
+- title:
+  - Sounds sure.
+  - '*Is wrong.*'
+  body: A hallucination is a plausible but false statement. OpenAI researchers saw a chatbot give three
+    different birthdays for one person, all wrong.
+  props:
+  - bubble:
+      text: 3 answers
+      bad: true
+  - robot: {}
+  alt: A hallucination is a plausible but false statement.
+- title:
+  - 'Part 1:'
+  - '*next word.*'
+  body: A model first learns by predicting the next word in huge amounts of text. Nothing there is marked
+    true or false.
+  props:
+  - blocks:
+      items:
+      - The
+      - sky
+      - is
+      - …
+  - robot: {}
+  alt: Pretraining teaches next-word prediction without true or false labels.
+- title:
+  - 'Part 2:'
+  - '*patterns vs facts.*'
+  body: Spelling follows patterns, so models learn it well. One person’s birthday follows no pattern.
+  props:
+  - mark:
+      ok: true
+      text: spelling
+  - mark:
+      ok: false
+      text: birthday
+  alt: Patterns are learnable; rare individual facts are not predictable.
+- title:
+  - 'Part 3:'
+  - '*guessing pays.*'
+  body: Many tests score only right answers. “I don’t know” scores zero; a lucky guess can score.
+  props:
+  - paper:
+      text: test
+      lines:
+      - 'guess: 1'
+      - 'don’t know: 0'
+  - robot: {}
+  alt: Accuracy-only tests reward guessing over admitting uncertainty.
+- title:
+  - The proposed
+  - '*fix*'
+  body: Researchers argue tests should punish confident errors more than “not sure”.
+  props:
+  - gavel:
+      text: FAIR SCORE
+  - bubble:
+      text: not sure
+  alt: Scoring should penalise confident errors more than uncertainty.
+- title:
+  - Where it
+  - '*bites*'
+  body: Names, dates, numbers, quotes, sources and links. Be most careful where one exact answer matters.
+  props:
+  - calendar:
+      count: '?'
+      unit: DATE
+      top: WHICH
+  - magnifier:
+      text: source?
+  alt: Check names, dates, numbers, quotes and links.
+- title:
+  - Check before
+  - '*you copy*'
+  items:
+  - Ask it to say when unsure
+  - Ask for sources, then open them
+  - Search names and numbers
+  - Verify quotes word for word
+  - A second source for big calls
+  gap: 0.8
+  props:
+  - person
+  - robot
+  alt: 'Checklist: invite uncertainty, open sources, verify names, numbers and quotes, use a second source.'
+- title:
+  - Save this for
+  - the next *very sure*
+  - ' answer.'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: check it
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for the next very confident answer.

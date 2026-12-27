@@ -1,0 +1,19 @@
+Why your AI makes things up, part by part.
+
+It learns to predict words, rare facts have no pattern, and many tests reward a guess over "I don't know".
+
+Save this and check names, dates and links before you copy them.
+
+#aiexplained #hallucination #chatgpt
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a robot confidently states a date. Why your AI makes things up.
+2. A hallucination is a plausible but false statement.
+3. Pretraining teaches next-word prediction without true or false labels.
+4. Patterns are learnable; rare individual facts are not predictable.
+5. Accuracy-only tests reward guessing over admitting uncertainty.
+6. Scoring should penalise confident errors more than uncertainty.
+7. Check names, dates, numbers, quotes and links.
+8. Checklist: invite uncertainty, open sources, verify names, numbers and quotes, use a second source.
+9. Save this for the next very confident answer.
