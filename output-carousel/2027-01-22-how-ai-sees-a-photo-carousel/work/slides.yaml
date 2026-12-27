@@ -1,0 +1,108 @@
+- title:
+  - How AI
+  - '*“sees”*'
+  - a photo.
+  series: Part by Part
+  swipe: true
+  props:
+  - photo:
+      grid: true
+  - robot: {}
+  alt: 'Cover: a photo cut into squares beside a robot. How AI sees a photo.'
+- title:
+  - First it cuts
+  - '*it into squares.*'
+  body: The model does not take in your photo as one picture. It processes small patches.
+  props:
+  - photo:
+      grid: true
+      tag: patches
+  alt: The image is split into small square patches.
+- title:
+  - Each square
+  - is a *token.*
+  body: In Claude’s documentation, each 28×28 pixel patch is one visual token.
+  props:
+  - blocks:
+      items:
+      - patch 1
+      - patch 2
+      - patch 3
+  - magnifier:
+      text: 28px
+  alt: In Claude, each 28 by 28 pixel patch is one visual token.
+- title:
+  - Like words
+  - '*in a line.*'
+  body: A 2020 research paper showed a text-style network, a transformer, can classify images from a sequence
+    of patches.
+  props:
+  - film:
+      frames:
+      - '1'
+      - '2'
+      - '3'
+  - robot: {}
+  alt: A transformer can treat image patches as a sequence, like words.
+- title:
+  - Bigger photo,
+  - '*more tokens.*'
+  body: Width and height set the number of patches, so large images cost more, and very large ones are
+    scaled down.
+  props:
+  - photo:
+      scale: 0.7
+  - photo:
+      tag: big
+  - money: {}
+  alt: Larger images use more tokens and may be resized.
+- title:
+  - Small details
+  - '*can slip.*'
+  body: Anthropic warns Claude may make mistakes with low-quality, rotated or tiny images, and with precise
+    positions.
+  props:
+  - magnifier:
+      text: tiny?
+  - photo:
+      turn: 0.3
+  alt: Low-quality, rotated or small images and exact positions can cause errors.
+- title:
+  - Counting is
+  - '*approximate.*'
+  body: Ask it to count many small objects and treat the number as an estimate.
+  props:
+  - calendar:
+      count: ~50
+      unit: ITEMS
+      top: ABOUT
+  - robot: {}
+  alt: Object counts are approximate.
+- title:
+  - Better *photo*
+  - answers
+  items:
+  - Send a sharp, upright image
+  - Crop to the part you mean
+  - Make small text readable
+  - Verify numbers you will use
+  - Remove private details first
+  gap: 0.8
+  props:
+  - person
+  - photo: {}
+  alt: 'Checklist: sharp upright image, crop, readable text, verify numbers, remove private details.'
+- title:
+  - Save this for
+  - the next photo
+  - '*you upload.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: crop it
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for the next photo you upload to an AI.

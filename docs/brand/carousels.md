@@ -22,7 +22,7 @@ each publish date below is the next slot in that schedule, in list order.
 | 12 | Part by Part | How a chatbot is trained, in 5 stages | Ready | Sat 16 Jan 2027, 14:00 |
 | 13 | Part by Part | Why your AI forgets the start of a long chat | Ready | Tue 19 Jan 2027, 15:00 |
 | 14 | Part by Part | Tokens: why Tamil and Hindi can cost more to send to AI | Ready | Thu 21 Jan 2027, 14:00 |
-| 15 | Part by Part | How AI "sees" a photo | Not Started | Fri 22 Jan 2027, 14:00 |
+| 15 | Part by Part | How AI "sees" a photo | Ready | Fri 22 Jan 2027, 14:00 |
 | 16 | Part by Part | How text-to-video AI builds a clip (and why not one frame at a time) | Not Started | Sat 23 Jan 2027, 14:00 |
 | 17 | Part by Part | How speech-to-text turns your voice into words | Not Started | Tue 26 Jan 2027, 15:00 |
 | 18 | Part by Part | How Instagram's AI picks your next reel | Not Started | Thu 28 Jan 2027, 14:00 |

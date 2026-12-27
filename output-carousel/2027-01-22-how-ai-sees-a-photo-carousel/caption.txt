@@ -1,0 +1,19 @@
+How AI "sees" a photo: it cuts the picture into patches and reads them as a sequence.
+
+Crop to what matters, keep it sharp and upright, and check any numbers it reads.
+
+Save this for the next screenshot you upload.
+
+#aiexplained #computervision #chatgpt
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: a photo cut into squares beside a robot. How AI sees a photo.
+2. The image is split into small square patches.
+3. In Claude, each 28 by 28 pixel patch is one visual token.
+4. A transformer can treat image patches as a sequence, like words.
+5. Larger images use more tokens and may be resized.
+6. Low-quality, rotated or small images and exact positions can cause errors.
+7. Object counts are approximate.
+8. Checklist: sharp upright image, crop, readable text, verify numbers, remove private details.
+9. Save this for the next photo you upload to an AI.
