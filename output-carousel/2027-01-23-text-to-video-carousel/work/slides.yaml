@@ -1,0 +1,111 @@
+- title:
+  - AI video is
+  - not drawn one
+  - '*frame at a time.*'
+  series: Part by Part
+  swipe: true
+  props:
+  - film:
+      frames:
+      - '1'
+      - '2'
+      - '3'
+      title: TEXT → VIDEO
+  alt: 'Cover: three film frames. AI video is not drawn one frame at a time.'
+- title:
+  - You type
+  - '*a sentence.*'
+  body: 'The model is a text-conditional diffusion model: your words steer what it makes.'
+  props:
+  - bubble:
+      text: a red ball
+  - robot: {}
+  alt: A text prompt steers a diffusion model.
+- title:
+  - Video is
+  - '*squeezed small.*'
+  body: 'OpenAI’s Sora report: a network first compresses video in both space and time.'
+  props:
+  - funnel:
+      items:
+      - pixels
+      - pixels
+      - pixels
+      out: compact code
+  alt: Video is first compressed in space and time.
+- title:
+  - Then cut into
+  - '*3D patches.*'
+  body: The compact version is split into “spacetime patches”, little blocks covering an area over a short
+    time.
+  props:
+  - blocks:
+      items:
+      - patch
+      - patch
+      - patch
+  - photo:
+      grid: true
+  alt: The compressed video is split into spacetime patches.
+- title:
+  - It starts
+  - '*from noise.*'
+  body: The model is trained to turn noisy patches back into clean ones, guided by your text.
+  props:
+  - photo:
+      grid: true
+      tag: noise
+  - robot: {}
+  alt: Generation starts from noisy patches that are cleaned step by step.
+- title:
+  - The clip forms
+  - '*together.*'
+  body: Patches across the whole clip are refined together, which helps keep objects consistent as they
+    move.
+  props:
+  - film:
+      frames:
+      - rough
+      - better
+      - clear
+  alt: The whole clip is refined together.
+- title:
+  - It can still
+  - '*break physics.*'
+  body: OpenAI’s report listed failures such as glass not shattering properly.
+  props:
+  - mark:
+      ok: false
+      text: physics
+  - magnifier:
+      text: look
+  alt: Generated video can get physical interactions wrong.
+- title:
+  - Before you
+  - '*believe a clip*'
+  items:
+  - Look for who posted it first
+  - Watch hands, text and collisions
+  - Search for another source
+  - Check for AI labels
+  - Don’t share if unsure
+  gap: 0.8
+  props:
+  - person
+  - film: {}
+  alt: 'Checklist: find the source, look for errors, find another source, check labels, do not share if
+    unsure.'
+- title:
+  - Save this for
+  - the next clip that
+  - '*looks too good.*'
+  gap: 0.1
+  props:
+  - person:
+      reach: right
+  - card:
+      text: real?
+  - person:
+      shirt: green
+      reach: left
+  alt: Save this for the next video that looks too good to be true.

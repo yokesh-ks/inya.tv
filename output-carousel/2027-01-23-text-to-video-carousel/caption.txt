@@ -1,0 +1,19 @@
+How text-to-video AI builds a clip: compress, cut into spacetime patches, then clean up noise into a video.
+
+It is not drawn one frame after another, at least in the design OpenAI described for Sora.
+
+Save this for the next clip that looks too good.
+
+#aivideo #aiexplained #deepfake
+
+---
+Alt text (not part of the caption; add under Edit > Edit alt text)
+1. Cover: three film frames. AI video is not drawn one frame at a time.
+2. A text prompt steers a diffusion model.
+3. Video is first compressed in space and time.
+4. The compressed video is split into spacetime patches.
+5. Generation starts from noisy patches that are cleaned step by step.
+6. The whole clip is refined together.
+7. Generated video can get physical interactions wrong.
+8. Checklist: find the source, look for errors, find another source, check labels, do not share if unsure.
+9. Save this for the next video that looks too good to be true.
