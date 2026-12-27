@@ -4,19 +4,10 @@ Every video and video idea, one row each. Add new ones here.
 
 - **Status:** `Posted` (Instagram link recorded in the article's `reelUrl`),
   `Created` (video rendered in `productions/`, no link recorded), `Not Started`.
-- **Publish date:** for #6 onwards, the planned reel date and time (IST) from the
-  posting schedule below. For #1-5, copied from the article date, so it may
-  differ from the day the reel went out.
+- **Publish date:** for #6 onwards, the planned reel date and time (IST),
+  taken in list order from the slots in `schedule/ig-reels.md`. For #1-5, the
+  article date.
 - **Score:** against `scoring.md` (0-2 each, target >= 9/12). `-` means not scored.
-
-## Posting schedule (IST)
-
-From 26 December 2026. #6 onwards go out in list order (#8 and #9 are not made yet).
-On 26 December there is one more reel at 6 PM. After that, each week is:
-
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|---|---|---|---|---|---|---|
-| 12:00, 18:00 | 12:00, 18:00 | 09:00, 12:00, 18:00 | 09:00, 18:00 | 18:00 | 18:00 | 12:00, 18:00 |
 
 | # | Title | Status | Publish date | Score | Sub-format | Naive start (line 1) | Title / danger beat |
 |---|---|---|---|---|---|---|---|

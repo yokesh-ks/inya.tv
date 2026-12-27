@@ -7,6 +7,8 @@ a person checks before planning or research, not research scratch output.
 - `formats.md` - the 10 build-up sub-formats for the software-industry track.
 - `posts.md` - every video and video idea in one table, scored against the
   adapted rubric (see `scoring.md`).
+- `schedule/ig-reels.md` - the weekly reel posting slots (IST).
+- `schedule/carousel.md` - the weekly carousel posting slots (IST).
 
 Research notes, reel breakdowns and format reverse-engineering stay under
 `docs/research/build-up-shorts/`. This folder is the settled reference those
