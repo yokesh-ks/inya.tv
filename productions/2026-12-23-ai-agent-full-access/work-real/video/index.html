@@ -582,15 +582,36 @@ const laptop = (await new GLTFLoader().setDRACOLoader(draco).loadAsync("assets/l
 laptop.traverse(o => { if (!o.isMesh) return; Object.assign(o.material, { roughness: .42, metalness: .45, envMap: REALENV, envMapIntensity: .8 }); o.castShadow = o.receiveShadow = true; });
 const lb = new THREE.Box3().setFromObject(laptop);
 TERM.children.forEach(o => { if (o !== termScreen && o !== cursor && o !== dbRing) o.visible = false; });
-laptop.position.y += -.07 - lb.min.y; TERM.add(laptop);
+laptop.removeFromParent();
 dbRing.position.y = -.066;
-const cmdTex = ctex(640, 400, (g, w, h) => { g.fillStyle = "#0b1017"; g.fillRect(0, 0, w, h); g.fillStyle = "#1b222d"; g.fillRect(0, 0, w, 44);
+// find the display on the model: the frontmost large face of the lid, then lay the terminal exactly on it
+const faces = new Map();
+laptop.position.y = 0; laptop.updateMatrixWorld(true);
+laptop.traverse(o => { if (!o.isMesh) return;
+  const g = o.geometry, pos = g.attributes.position, idx = g.index;
+  for (let i = 0; i < (idx ? idx.count : pos.count); i += 3) {
+    const [a, b, c] = [0, 1, 2].map(k => new THREE.Vector3().fromBufferAttribute(pos, idx ? idx.getX(i + k) : i + k).applyMatrix4(o.matrixWorld));
+    const n = b.clone().sub(a).cross(c.clone().sub(a)), area = n.length() / 2; n.normalize();
+    if (n.z < .8 || (a.y + b.y + c.y) / 3 < lb.min.y + .04) continue;
+    const d = n.dot(a), key = Math.round(d * 2000);
+    const f = faces.get(key) || { area: 0, d, n, pts: [] }; f.area += area; f.pts.push(a, b, c); faces.set(key, f);
+  } });
+const big = Math.max(...[...faces.values()].map(f => f.area));
+const scr = [...faces.values()].filter(f => f.area > big * .5).sort((a, b) => b.d - a.d)[0];
+const U = V(1, 0, 0), Vv = scr.n.clone().cross(U).normalize(), us = scr.pts.map(q => q.dot(U)), vs = scr.pts.map(q => q.dot(Vv));
+const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs), sw = u1 - u0, sh = v1 - v0;
+const onScreen = (u, v, lift) => U.clone().multiplyScalar(u).addScaledVector(Vv, v).addScaledVector(scr.n, scr.d + lift);
+const cmdTex = ctex(640, Math.round(640 * sh / sw), (g, w, h) => { g.fillStyle = "#0b1017"; g.fillRect(0, 0, w, h); g.fillStyle = "#1b222d"; g.fillRect(0, 0, w, 44);
   ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(28 + i * 32, 22, 9, 0, 7); g.fill(); });
   g.font = "700 62px monospace"; g.fillStyle = "#5ee6ee"; g.fillText("$ run_task()", 36, 140); g.fillStyle = "#9ef2a8"; g.fillText("> ok", 36, 228); });
-termScreen.material = new THREE.MeshBasicMaterial({ map: cmdTex, toneMapped: false });
-termScreen.scale.set(1.42, 1.45, 1); termScreen.position.set(0, .067, -.02); cursor.position.set(.07, .022, -.004);
+const panel = (w, h, material, u, v, lift) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
+  o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(U, Vv, scr.n)); o.position.copy(onScreen(u, v, lift)); laptop.add(o); return o; };
+const glass = panel(sw, sh, new THREE.MeshBasicMaterial({ map: cmdTex, toneMapped: false }), (u0 + u1) / 2, (v0 + v1) / 2, .0012);
+termScreen.visible = false;
+cursor.removeFromParent(); laptop.add(cursor); cursor.quaternion.copy(glass.quaternion); cursor.position.copy(onScreen(u0 + sw * .09, v0 + sh * .24, .0024));
+laptop.position.y = -.07 - lb.min.y;
 const lapG = group(TERM, 0, -.07, 0); lapG.scale.setScalar(.72);  // fit the close shot
-for (const o of [laptop, termScreen, cursor]) { o.position.y += .07; lapG.add(o); }
+laptop.position.y += .07; lapG.add(laptop);  // group origin is at desk height
 
 // ---------- timing windows (fix lifespans; "once added, stays for the rest of the reel")
 const T_TERM_IN = E.write - .15, T_TERM_OUT = E.takeshell + 1.1, T_ALLOW_IN = E.takeshell + 1.15;
