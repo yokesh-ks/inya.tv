@@ -526,6 +526,23 @@ scene.traverse(o => { if (!o.isMesh || !o.material.isMeshStandardMaterial) retur
   if (!o.material.envMap) { o.material.envMap = REALENV; o.material.envMapIntensity = o.material.userData.env ?? .35; }
   o.receiveShadow = true; o.castShadow = !o.material.transparent && o !== floor; });
 
+const { GLTFLoader } = await import("https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/loaders/GLTFLoader.js/+esm");
+const { DRACOLoader } = await import("https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/loaders/DRACOLoader.js/+esm");
+const draco = new DRACOLoader().setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/libs/draco/");
+const laptop = (await new GLTFLoader().setDRACOLoader(draco).loadAsync("assets/laptop.glb")).scene;
+laptop.traverse(o => { if (!o.isMesh) return; Object.assign(o.material, { roughness: .42, metalness: .45, envMap: REALENV, envMapIntensity: .8 }); o.castShadow = o.receiveShadow = true; });
+const lb = new THREE.Box3().setFromObject(laptop);
+TERM.children.forEach(o => { if (o !== termScreen && o !== cursor && o !== dbRing) o.visible = false; });
+laptop.position.y += -.07 - lb.min.y; TERM.add(laptop);
+dbRing.position.y = -.066;
+const cmdTex = ctex(640, 400, (g, w, h) => { g.fillStyle = "#0b1017"; g.fillRect(0, 0, w, h); g.fillStyle = "#1b222d"; g.fillRect(0, 0, w, 44);
+  ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(28 + i * 32, 22, 9, 0, 7); g.fill(); });
+  g.font = "700 62px monospace"; g.fillStyle = "#5ee6ee"; g.fillText("$ run_task()", 36, 140); g.fillStyle = "#9ef2a8"; g.fillText("> ok", 36, 228); });
+termScreen.material = new THREE.MeshBasicMaterial({ map: cmdTex, toneMapped: false });
+termScreen.scale.set(1.42, 1.45, 1); termScreen.position.set(0, .067, -.02); cursor.position.set(.07, .022, -.004);
+const lapG = group(TERM, 0, -.07, 0); lapG.scale.setScalar(.72);  // fit the close shot
+for (const o of [laptop, termScreen, cursor]) { o.position.y += .07; lapG.add(o); }
+
 // ---------- timing windows (fix lifespans; "once added, stays for the rest of the reel")
 const T_TERM_IN = E.write - .15, T_TERM_OUT = E.takeshell + 1.1, T_ALLOW_IN = E.takeshell + 1.15;
 const T_CARD_IN = E.until - .2, T_CARD_OUT = E.removecard + .75, T_SPEND_IN = E.removecard + .8;
@@ -711,7 +728,7 @@ O(mk("ALL 6 PERMISSIONS GRANTED", "green"), E.check, E.full + 1.6, FX(540, 300))
 // beat 3: file badge reads everything
 O(lab("READS EVERY FILE", "cyan"), E.reads, E.reads_end + .9, A(() => wpos(FILEBADGE), -420));
 // beat 4: write access
-O(mx("WRITE ACCESS TOO", "red"), E.write, E.overnight - .05, A(() => wpos(TERM.position ? TERM : TERM), -150, 0));
+O(mx("WRITE ACCESS TOO", "red"), E.write, E.overnight - .05, A(() => wpos(TERM), -430, 0));
 // beat 5: overnight mistake
 O(tag("\u23E9 OVERNIGHT"), E.overnight, E.actjudg - .1, FX(220, 170));
 O(`<div class="stamp">UNASKED EDIT</div>`, E.rewrites, E.actjudg - .15, FX(600, 540), { slam: 1, rot: -6 });
