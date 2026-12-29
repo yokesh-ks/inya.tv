@@ -430,6 +430,100 @@ const real = {
   },
 };
 
+// Detailed robot on an existing rig of groups: hips > chest > head, two arms {sh, el, hand}.
+// `accent` is the trim colour material, so a scene can still recolour the robot. `keep` stays visible.
+// Returns the eyes, so a scene can blink them.
+function dressRobot({ hips, chest, head, arms, accent, keep }) {
+  hips.traverse(o => { if (o.isMesh) o.visible = false; });
+  if (keep) keep.traverse(o => { o.visible = true; });
+  const shell = new THREE.MeshPhysicalMaterial({ color: 0xe4ebf2, roughness: .3, metalness: .12, clearcoat: 1, clearcoatRoughness: .06, envMap: REALENV, envMapIntensity: .55 });
+  const dark = PBR(0x171c25, .42, .75), steel = PBR(0xaab4c2, .24, 1, grainTex("#d8d8d8", .06, 30)), glass = PBR(0x03060b, .04, .6);
+  const glow = new THREE.MeshBasicMaterial({ color: 0x8ffaff });
+  steel.envMapIntensity = .8; glass.envMapIntensity = 1;
+  const HALF = Math.PI / 2;
+  const ball = (r, m, x, y, z, p, s) => { const o = mesh(new THREE.SphereGeometry(r, 48, 32), m, x, y, z, p); if (s) o.scale.set(...s); return o; };
+  const tube = (r0, r1, h, m, x, y, z, p) => mesh(new THREE.CylinderGeometry(r0, r1, h, 40), m, x, y, z, p);
+  const cap = (r, len, m, x, y, z, p) => mesh(new THREE.CapsuleGeometry(r, len, 10, 28), m, x, y, z, p);
+  const ring = (r, th, m, x, y, z, p, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, th, 12, 64, arc), m, x, y, z, p);
+  const flat = (r, th, m, y, p, sz = 1) => { const o = ring(r, th, m, 0, y, 0, p); o.rotation.x = HALF; o.scale.y = sz; return o; };
+  const lathe = (pts, m, p, sz, from = 0, len = Math.PI * 2) => {
+    const o = mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(...q)), 64, from, len), m, 0, 0, 0, p); o.scale.z = sz; return o; };
+
+  // torso
+  const body = [[0, .24], [.105, .245], [.14, .3], [.19, .43], [.212, .55], [.196, .64], [.14, .695], [.06, .72], [0, .722]];
+  lathe(body, shell, hips, .74);
+  const front = body.slice(2, 7), grow = d => front.map(([r, y]) => [r + d, y]);
+  lathe(grow(.003), dark, hips, .74, -.66, 1.32);      // chest plate: dark gap, then accent panel
+  lathe(grow(.007), accent, hips, .74, -.6, 1.2);
+  flat(.146, .0028, dark, .315, hips, .74);
+  flat(.098, .012, steel, .715, hips, .74);              // collar
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) part(.006, .012, .075, dark, s * .2, .5 - i * .03, 0, hips, .002);
+  // chest light
+  ball(.056, dark, 0, .52, .156, hips, [1, 1, .34]);
+  ring(.05, .007, steel, 0, .52, .173, hips);
+  for (let i = 0; i < 3; i++) ring(.031, .0042, glow, 0, .52, .178, hips, 1.55).rotation.z = i * 2.094 + .3;
+  ball(.014, glow, 0, .52, .176, hips, [1, 1, .5]);
+  for (const sx of [-1, 1]) for (const [y, x] of [[.645, .105], [.37, .082]]) ball(.0065, steel, sx * x, y, y > .5 ? .149 : .122, hips);
+  // waist and pelvis
+  lathe([[0, .15], [.082, .155], [.082, .25], [0, .255]], dark, hips, .8);
+  for (const y of [.17, .192, .214, .236]) flat(.086, .0075, steel, y, hips, .8);
+  lathe([[0, -.03], [.11, -.015], [.14, .06], [.125, .13], [.08, .16], [0, .162]], shell, hips, .76);
+  flat(.135, .009, accent, .095, hips, .76);
+  // neck and head
+  for (let i = 0; i < 3; i++) flat(.043, .011, steel, -.165 + i * .024, head);
+  tube(.035, .04, .09, dark, 0, -.14, 0, head);
+  for (const s of [-1, 1]) tube(.006, .006, .09, dark, s * .058, -.135, -.02, head).rotation.z = s * .25;
+  ball(.16, shell, 0, .015, 0, head, [1.12, 1, .98]);
+  const crown = ring(.1585, .011, accent, 0, .015, 0, head, 1.85); crown.rotation.set(0, -HALF, .72); crown.scale.set(.98, 1.01, 1.3);
+  const visor = (r, m, phi, th0, th) => { const o = mesh(new THREE.SphereGeometry(r, 64, 32, HALF - phi, phi * 2, th0, th), m, 0, .015, 0, head); o.scale.set(1.12, 1, .99); };
+  visor(.1615, steel, 1.09, .97, 1.13);
+  visor(.1632, glass, 1.02, 1.02, 1.03);
+  const eyes = [-1, 1].map(s => {
+    const g = group(head, s * .056, .03, .1605); g.rotation.y = s * .35;
+    cap(.017, .016, glow, 0, 0, 0, g).scale.z = .3; return g;
+  });
+  const smile = ring(.024, .0036, glow, 0, -.018, .1645, head, 1.7); smile.rotation.z = Math.PI * 1.5 - .85;
+  for (const s of [-1, 1]) {
+    tube(.056, .056, .03, steel, s * .178, .015, 0, head).rotation.z = HALF;
+    tube(.043, .043, .03, dark, s * .197, .015, 0, head).rotation.z = HALF;
+    ring(.027, .0055, glow, s * .213, .015, 0, head).rotation.y = HALF;
+  }
+  tube(.012, .018, .025, steel, 0, .177, 0, head);
+  tube(.004, .005, .065, steel, 0, .215, 0, head);
+  ball(.017, glow, 0, .255, 0, head);
+  // arms
+  arms.forEach((a, i) => {
+    const s = i ? 1 : -1;
+    ball(.05, dark, 0, 0, 0, a.sh);
+    const pad = mesh(new THREE.SphereGeometry(.082, 48, 24, 0, Math.PI * 2, 0, Math.PI * .62), shell, s * .016, 0, 0, a.sh); pad.rotation.z = -s * .75;
+    tube(.038, .038, .02, steel, s * .083, .012, 0, a.sh).rotation.z = HALF;
+    tube(.022, .022, .022, accent, s * .09, .012, 0, a.sh).rotation.z = HALF;
+    tube(.026, .024, .24, dark, 0, -.16, 0, a.sh);
+    cap(.045, .075, shell, 0, -.16, 0, a.sh);
+    flat(.045, .004, accent, -.125, a.sh);
+    // elbow axle
+    tube(.033, .033, .098, dark, 0, 0, 0, a.el).rotation.z = HALF;
+    for (const e of [-1, 1]) tube(.02, .02, .012, steel, e * .054, 0, 0, a.el).rotation.z = HALF;
+    tube(.052, .036, .17, shell, 0, -.125, 0, a.el);
+    flat(.051, .005, accent, -.045, a.el);
+    part(.024, .1, .008, accent, 0, -.12, .044, a.el, .003);
+    tube(.03, .03, .055, dark, 0, -.235, 0, a.el);
+    for (const y of [-.222, -.248]) flat(.031, .0045, steel, y, a.el);
+    // hand: palm, three two-part fingers and a thumb
+    part(.07, .052, .036, shell, 0, -.012, 0, a.hand, .014);
+    part(.04, .024, .006, accent, 0, -.008, .019, a.hand, .002);
+    for (let f = -1; f <= 1; f++) {
+      ball(.0105, steel, f * .023, -.043, .003, a.hand);
+      cap(.0095, .018, dark, f * .023, -.06, .005, a.hand);
+      ball(.0085, steel, f * .023, -.076, .007, a.hand);
+      cap(.0085, .014, dark, f * .023, -.089, .012, a.hand).rotation.x = -.35;
+    }
+    ball(.012, steel, -s * .038, -.016, .01, a.hand);
+    cap(.0105, .028, dark, -s * .052, -.038, .016, a.hand).rotation.z = -s * .65;
+  });
+  return { eyes };
+}
+
 // plank desktop: broad boards with a soft, seeded grain
 const wood = ctex(1024, 256, (g, w, h) => {
   ["#8a5f3e", "#815737", "#916644", "#855b3a"].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * 64, w, 64); g.fillStyle = "#4a2f1d"; g.fillRect(0, i * 64, w, 2); });
@@ -474,6 +568,8 @@ SPEND.children.slice(0, 2).forEach(o => o.visible = false);
 real.padlock({ y: .03, z: -.02, to: SPEND }).scale.setScalar(.45);
 AGENT.traverse(o => { if (o.isMesh && o.material === cyanM) o.material = cyanM; });
 cyanM.roughness = .3; cyanM.metalness = .55; cyanM.emissive = new THREE.Color(0x052a32); cyanM.userData.env = .6;
+const rob = dressRobot({ hips: aHips, chest: aChest, head: aHead, arms: aArms, accent: cyanM, keep: aSash });
+aSash.position.set(.135, -.19, .135); aSash.rotation.y = .5;
 // reflections and soft shadows on every lit surface
 scene.traverse(o => { if (!o.isMesh || !o.material.isMeshStandardMaterial) return;
   if (!o.material.envMap) { o.material.envMap = REALENV; o.material.envMapIntensity = o.material.userData.env ?? .35; }
@@ -488,7 +584,7 @@ const T_GLOBE_FULL_END = E.cutnetwork + 1.0, T_EXT_OUT = E.cutnetwork + 1.0;
 // ---------- the agent rig: idle, chest-reach, flicker on breach, look direction
 function expr(t) {
   aHips.rotation.set(0, 0, 0); aChest.rotation.set(0, 0, 0); aHead.rotation.set(0, 0, 0);
-  aArms.forEach((a, i) => { const s = i ? 1 : -1; a.sh.rotation.set(0, 0, s * .06); a.el.rotation.set(-.1, 0, 0); });
+  aArms.forEach((a, i) => { const s = i ? 1 : -1; a.sh.rotation.set(0, 0, s * .06); a.el.rotation.set(-1.42, 0, 0); });
   const breathe = Math.sin(t * 1.8) * .012; aChest.scale.setScalar(1 + breathe);
   aHead.rotation.y = Math.sin(t * .5) * .05;
   // reach toward chest badge for the file-read beat
@@ -695,7 +791,7 @@ O(lab("UNTIL\u2026", "yel"), E.everythingneed + .6, E.until + .1, FX(540, 400));
 O(mx("SAVED CARD ON FILE", "red"), E.until, E.realagents - .1, A(() => CARD.position.clone().add(V(0, .2, 0)), -20));
 O(mx("BOUGHT GROCERIES", "red"), E.boughtgroceries, E.stat31 - .1, A(() => BAG.position, -90));
 O(`<div class="badge"><b>$31</b><span>NO CONFIRMATION</span></div>`, E.stat31, E.oneunapproved - .05, FX(540, 300));
-O(lab("ACROSS EVERY TOOL = A PATTERN", "red wide"), E.oneunapproved, E.removecard - .1, FX(540, 420));
+O(lab("ACROSS EVERY TOOL = A PATTERN", "red wide"), E.oneunapproved, E.removecard - .1, FX(540, 1010));
 O(mk("TYPED APPROVAL NEEDED", "green"), E.typedapproval, E.spendinggate + .1, FX(540, 460));
 O(`<div class="lab big"><small>THAT'S THE</small>SPENDING GATE</div>`, E.spendinggate + .1, E.stillrem - .1, A(() => SPEND.position.clone().add(V(0, .55, 0)), -20));
 // beat 29-30: memory
@@ -738,6 +834,7 @@ host.render = (t) => {
   renderer.setClearColor(scene.fog.color);
   rim.intensity = 1.1 + Math.sin(t * 2) * .12;
   expr(t);
+  rob.eyes.forEach(e => e.scale.y = (t + 1.2) % 3.7 < .13 ? .12 : 1);
   scene.updateMatrixWorld(true);
   updateBoard(t); updateSandbox(t); updateTerminal(t); updateDB(t); updateGlobe(t); updateEnvAndExt(t); updateCardLine(t); updateMemory(t); updateChainVault(t);
   scene.updateMatrixWorld(true);
