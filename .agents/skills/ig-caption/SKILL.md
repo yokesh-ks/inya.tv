@@ -104,10 +104,8 @@ Read `docs/seo/instagram/writing.md` and `docs/seo/keywords.md` before drafting.
   monetise engagement bait, and Meta's spam rules ban gating content behind
   engagement (`docs/policies/`). A real question that invites an opinion is
   fine. `scripts/caption.py` fails the common forms.
-- **Build-up reels pin their ending prompt.** The pinned comment is the
-  two-choice question on the video's last frame, word for word from the
-  `Ending prompt:` line of `narration.md`. It goes in the production's
-  `comment.txt`, not in `caption.txt`.
+- **The pinned comment is not part of the caption.** It goes in the
+  production's `comment.txt`, written by the `first-comment` skill.
 - **Write the first comment separately** if there is a link. Say so in the
   receipt.
 - **Emoji as punctuation, not decoration.** The linter flags anything over

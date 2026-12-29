@@ -1,0 +1,1 @@
+Wrap it first, then replace it in small parts. Old code: rewrite it or wrap it? Search "strangler fig pattern" and "parallel run". For what a single big switch can do, read about TSB's 2018 migration.

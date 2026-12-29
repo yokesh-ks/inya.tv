@@ -63,6 +63,8 @@ A two-choice question about the video, on screen for the last 2.5 s and saved to
 - It asks about the subject. No "comment", "vote", "like if" or reward: Instagram treats those as engagement bait (`docs/policies/`).
 - It is not narrated, so the script, the length and the ending stay as they are.
 
+The pinned comment that goes with it is written by the **`first-comment`** skill.
+
 ## 6. Template and targets
 ```
 0–5 s    HOOK       If you [naive setup], [it] already has a [home]. But [visual failure #1].

@@ -1,0 +1,1 @@
+Test it. A summary from the agent that did the work proves nothing. "All fixed": do you test it or trust it? Before you merge: run the tests, read the diff, try the change in the running app, and keep a version you can roll back to.

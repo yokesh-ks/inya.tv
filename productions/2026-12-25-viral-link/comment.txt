@@ -1,0 +1,1 @@
+Only if readers get a saved copy of the page. Would your site survive a viral link: yes or no? Checklist: cache the finished page, put a CDN in front, clear the cache after edits, and limit how often one visitor can ask.

@@ -5,5 +5,3 @@ Your assistant reads every word in your inbox, including a stranger's. A message
 Three habits lower the damage: give it only the access the job needs, block the exits such as remote links and pictures, and make it ask before it sends anything.
 
 #promptinjection #aiagents #emailsecurity #cybersecurity
-
-Pinned comment: What is one thing you would never let an assistant send without asking you?

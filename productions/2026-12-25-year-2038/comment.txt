@@ -1,0 +1,1 @@
+Yours, if it handles dates that far ahead. Is 2038 your problem or someone else's? The exact moment for signed 32-bit time: 03:14:07 UTC on 19 January 2038. Test with a date after it.

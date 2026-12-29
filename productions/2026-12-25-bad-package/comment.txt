@@ -1,0 +1,1 @@
+Off by default. Turn them on only for packages that need them. Install scripts on your machine: on or off? For npm: npm config set ignore-scripts true. Some packages will then need their build step run by hand, and code that runs on import still gets through.

@@ -1,0 +1,1 @@
+Not risky ones. Deletes, deploys and payments need a yes. Should an agent run commands without asking: yes or no? Checklist for any agent: what can it read, what can it change, what needs approval, and which test says it's done?

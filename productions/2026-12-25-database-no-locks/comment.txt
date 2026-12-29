@@ -1,0 +1,1 @@
+Do it before launch. It takes two accounts and a few minutes. Tried your app with a second account: yes or no? In Postgres or Supabase: alter table your_table enable row level security; then add rules for read, insert, update and delete.

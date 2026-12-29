@@ -5,6 +5,3 @@ The test results, the list of changed files and the live page. Then a person app
 Save this for your next agent-written pull request.
 
 #aiagents #aicoding #codereview
-
-Pinned comment:
-Have you ever had an agent say it was fixed when it was not? What gave it away?

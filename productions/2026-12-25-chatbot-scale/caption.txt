@@ -3,5 +3,3 @@ One chip per person would cost far too much. So how does a chatbot serve million
 Batch, cache, route and stream.
 
 #ai #systemdesign #programming #technology
-
-Pinned comment: Which of the four surprised you?

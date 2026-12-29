@@ -5,5 +5,3 @@ Stanford payroll data shows employment for developers aged 22 to 25 about 17 per
 Read code, test what AI writes, ship something real, and teams: keep training people.
 
 #developers #careers #ai #tech
-
-Pinned comment: How did you learn your first real lesson at work?

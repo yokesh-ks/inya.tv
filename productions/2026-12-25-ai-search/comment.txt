@@ -1,0 +1,1 @@
+AI search, as long as it shows me the page it used. Finding old notes: AI search or your own folders? Building your own? Cut the text into pieces, turn each into numbers, search for the nearest, then rerank the top few before the model answers.

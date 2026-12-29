@@ -1,0 +1,1 @@
+I'd wait if words start appearing. A blank box, I'd leave. A slow chatbot: would you wait or leave? Terms to search: continuous batching, prompt caching, model routing, token streaming.

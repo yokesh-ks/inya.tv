@@ -1,0 +1,1 @@
+It should, and it's easier to build on day one. Can your app delete one user everywhere: yes or no? Make a list of copies: database, email tool, analytics, logs, backups, spreadsheets. In the EU a pre-ticked box doesn't count as consent. Not legal advice.

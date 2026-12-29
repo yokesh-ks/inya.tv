@@ -5,5 +5,3 @@ The key to your database often sits in the page. That is normal, but only if eve
 Lock read, write, change and delete. Keep the secret key on your server. Then make a second account and try to read the first.
 
 #vibecoding #supabase #cybersecurity #webdevelopment
-
-Pinned comment: Have you ever tested your app with a second account?

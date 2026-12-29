@@ -1,0 +1,1 @@
+Yes, before anything opens it. Treat those settings like code. Do you read agent settings before opening: yes or no? Source: CSO Online reported in December 2026 that a worm had reached more than 400 GitHub repositories. If you were hit, deleting files isn't enough: replace every token and key.

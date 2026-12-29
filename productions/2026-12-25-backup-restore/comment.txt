@@ -1,0 +1,1 @@
+A restore test is the only answer I'd trust. Have you ever tested a restore: yes or no? Rule of thumb, 3-2-1: three copies, on two kinds of storage, one kept elsewhere. Make one copy unchangeable, and time a restore.

@@ -1,0 +1,1 @@
+Yes, with speed limits and a stop button within reach. Work next to a robot arm: yes or no? Picking system checklist: camera, grip sensors, a grasp model, practice in simulation, and safety rules for people nearby.

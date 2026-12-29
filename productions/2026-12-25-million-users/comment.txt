@@ -1,0 +1,1 @@
+Wait, and measure. Fix the part that's full. Plan for scale on day one, or wait until it hurts? Usual order: more app servers behind a load balancer, a cache, a queue, read replicas, and sharding last.

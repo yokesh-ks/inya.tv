@@ -5,6 +5,3 @@ A loop, a test, a second checker and a hard limit get you most of the way. The l
 Save this before your next overnight run.
 
 #aiagents #aicoding #softwareengineering
-
-Pinned comment:
-What is the longest you have let an agent run without checking on it?

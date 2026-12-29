@@ -1,0 +1,1 @@
+It shouldn't need one. Does your pipeline use a long-lived key: yes or no? Search your CI provider's docs for "OpenID Connect" (OIDC) to your cloud. Each run then gets a short-lived, narrow credential.

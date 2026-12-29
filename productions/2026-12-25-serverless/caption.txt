@@ -3,5 +3,3 @@
 Hardware, system, sealed box, runtime, router.
 
 #cloud #programming #devops #webdev
-
-Pinned comment: How slow is your slowest cold start?

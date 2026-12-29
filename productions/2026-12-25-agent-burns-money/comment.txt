@@ -1,0 +1,1 @@
+It should, before it runs unattended. Does your agent have a money limit: yes or no? Set up four things: a step limit, a spend limit, prompt caching for the part that repeats, and shorter tool output.

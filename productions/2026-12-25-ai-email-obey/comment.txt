@@ -1,0 +1,1 @@
+Read it, yes. Send without asking me, no. Would you let an AI read your inbox: yes or no? Source: EchoLeak (CVE-2025-32711), a Microsoft 365 Copilot flaw found in 2025 and since fixed. Limit what the assistant can reach, ask before sending, and keep a log.

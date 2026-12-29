@@ -1,0 +1,1 @@
+On-device first, cloud only for the hard cases. Your doorbell camera: on-device or cloud? Before buying, check what still works offline. Detection may run on the device while phone alerts still need the internet.

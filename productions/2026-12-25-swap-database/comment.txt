@@ -1,0 +1,1 @@
+Live, if the shop can't close. If it can, take the downtime. Database move: live or with downtime? Extra catch with writing to both: one write can fail or arrive out of order. Decide which database wins, and keep comparing.

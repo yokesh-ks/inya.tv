@@ -1,0 +1,1 @@
+I'd try the lighter blocker first, then switch browser if it misses too much. Lighter blocker, or a different browser? Your options: uBlock Origin Lite in Chrome, or the full uBlock Origin in Firefox. ublockorigin.com explains the difference.

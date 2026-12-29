@@ -1,0 +1,1 @@
+Medical, legal and ID records could well be on that list. Any messages that must stay secret for years: yes or no? Source: NIST published its post-quantum standards (FIPS 203, 204 and 205) in August 2024. Start by listing where you use encryption.

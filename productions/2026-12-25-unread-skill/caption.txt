@@ -5,5 +5,3 @@ ESET analysed about 900,000 skills and found more than 3,000 that were clearly m
 Read every line, pin the version, give the agent only what the job needs, and read updates again.
 
 #aiagents #cybersecurity #devtools #tech
-
-Pinned comment: Have you ever read a skill before installing it?

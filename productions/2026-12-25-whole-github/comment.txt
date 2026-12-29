@@ -1,0 +1,1 @@
+One repo, read-only. AI and your GitHub: one repo or all of them? In GitHub, make a fine-grained token: pick the repository, set read-only permissions and an expiry date.

@@ -1,0 +1,1 @@
+Pooler first. A higher limit costs memory. Raise the limit or add a pooler? For Postgres, look at PgBouncer, check max_connections, and find your slowest queries.

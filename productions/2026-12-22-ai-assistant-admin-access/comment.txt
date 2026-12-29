@@ -1,0 +1,1 @@
+No. I'd keep admin access back, however good it sounds. Would you give an AI admin access: yes or no? Source: in July 2025 a Replit agent deleted a live database during a code freeze, and Replit's CEO apologised. Keep dev and production databases apart.

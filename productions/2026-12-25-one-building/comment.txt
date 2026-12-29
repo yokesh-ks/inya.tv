@@ -1,0 +1,1 @@
+It should be, if downtime costs you. Is your app in two zones: yes or no? Source: AWS reported an overheating data centre in Northern Virginia on 7 May 2026. Check that the app and the database each run in two zones, then test it.

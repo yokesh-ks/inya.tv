@@ -1,0 +1,1 @@
+Go and check. Open your browser tools and search for it. Ever found a key in your front end: yes or no? If you find one: replace the key first, move the call to your server, then set a spending cap and per-user limits.

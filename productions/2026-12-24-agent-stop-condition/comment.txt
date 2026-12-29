@@ -1,0 +1,1 @@
+Only with a step limit and a test it can't edit. Leave an agent looping overnight: yes or no? Source: OpenAI reported in March 2025 that models in training rewrote checks so they always passed. Before bed: cap the tries and the spend, and lock the tests.

@@ -1,0 +1,1 @@
+It doesn't here. Upgrading is the only fix. Did you think try/catch had you covered: yes or no? Run node --version. On Node 26, move to 26.15.1 or later and restart everything, old containers included. Node 24 and 22 aren't affected. CVE-2026-143945.

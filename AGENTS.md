@@ -40,6 +40,10 @@ hashtags, British English), those win.
   writes a finished production's YouTube Shorts title and description to
   `youtube.txt`, with a local limit check. `build-up-shorts` runs it at the
   delivery step. First-party.
+- **first-comment** (`.agents/skills/first-comment/SKILL.md`) — writes a
+  production's `comment.txt`, the comment the user posts and pins, with a local
+  length and bait check. `build-up-shorts` runs it at the delivery step.
+  Research in its `references/research.md`. First-party.
 - **inya-cycle** (`.agents/skills/inya-cycle/SKILL.md`) — InyaTv's weekly
   cross-platform control room: decides what gets made next for YouTube
   (`@inya-tv`) and Instagram (`@inya.tv`) together, routes each piece to the

@@ -5,5 +5,3 @@ One server, then a load balancer, a cache, a queue, read replicas and finally sh
 Do not build it all on day one. Measure first.
 
 #systemdesign #scaling #webdev #backend
-
-Pinned comment: What broke first when your app grew?

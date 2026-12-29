@@ -1,0 +1,1 @@
+Yes. A release should never go out on a stolen login alone. Should a person approve every release: yes or no? Source: StepSecurity's timeline of the December 2026 Redis account attack. Protect branches, require reviewers, and keep the signing key in a vault.

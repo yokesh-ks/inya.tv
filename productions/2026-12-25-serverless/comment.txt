@@ -1,0 +1,1 @@
+Serverless for uneven traffic, my own server for steady work. Serverless or your own server? Slow first request? Make the package smaller before you pay to keep instances warm.

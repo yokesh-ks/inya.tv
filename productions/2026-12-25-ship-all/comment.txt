@@ -1,0 +1,1 @@
+Only with a small first rollout and a quick way back. Friday deploys: yes or no? Source: Cloudflare's post-mortem on its 20 February 2026 outage, about six hours, set off by an empty value read as "all".

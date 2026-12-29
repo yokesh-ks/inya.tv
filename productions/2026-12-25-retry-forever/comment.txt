@@ -1,0 +1,1 @@
+It should stop. A few tries is plenty. Does your app ever stop retrying: yes or no? Recipe: wait longer each time, add a random delay, cap the tries, and open a circuit breaker if failures continue.

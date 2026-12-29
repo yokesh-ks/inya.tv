@@ -5,5 +5,3 @@ AI data centres want huge amounts of memory, and their stacked memory takes more
 Check what you need, compare an upgrade with a new machine, and watch out for soldered memory.
 
 #ramprices #laptop #aihardware #tech
-
-Pinned comment: How much memory does your machine have, and is it enough?

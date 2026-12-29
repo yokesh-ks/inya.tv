@@ -5,5 +5,3 @@ A large enough quantum computer could break many of the locks we use. Nobody kno
 List where you use encryption, move to hybrid keys, and make each lock easy to swap.
 
 #postquantum #encryption #cybersecurity #tech
-
-Pinned comment: What do you have that must still be secret in ten years?

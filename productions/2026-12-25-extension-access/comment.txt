@@ -1,0 +1,1 @@
+Not fine for a coupon tool. Extensions reading every site: fine or not? In Chrome or Edge, open the extension's settings and set site access to "on click" or "on specific sites". Names differ a little.
