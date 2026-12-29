@@ -26,6 +26,8 @@ O(html, startT, endT, posFn, {slam, rot, wob, upd})
 | **"!!" / "?" bubbles** | reactions over heads (projected, wob) | parents screaming |
 | **White flash** (`#flash`, 0.3–0.55 for 0.4 s) | under every stamp | |
 
+**Ending prompt (required):** `ask(question, a, b)`, the last overlay in every reel. It runs from `D.end - 2.5` to `D.end` at `FX(540, 420)`, above the captions. Every other overlay in that area ends by `D.end - 2.5`. The text is the `Ending prompt:` line of `narration.md`.
+
 ## 3. 3D graphics (inside the world, not overlays)
 These make it feel premium. Use at least 6 per reel:
 - **Prop pops on its word**: back-out scale 0→1 (bread, milk, dropper, pencil, heating pad, basket).

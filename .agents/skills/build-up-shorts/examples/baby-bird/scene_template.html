@@ -703,6 +703,7 @@ const mx = (txt, cls = "") => `<div class="r2"><div class="mk x">✕</div>${lab(
 const mk = (txt, cls = "") => `<div class="r2"><div class="mk ok">✓</div>${lab(txt, cls)}</div>`;
 const card = (title, rows) => `<div class="card">${title ? `<h4>${title}</h4>` : ""}${rows.map(r => `<div class="row" data-t="${r[0]}"><div class="tk ${r[2] ? "xx" : ""}">${r[2] ? "✕" : "✓"}</div>${r[1]}</div>`).join("")}</div>`;
 const tag = txt => `<div class="pill tag">${txt}</div>`;
+const ask = (q, a, b) => `<div class="card" style="width:900px;text-align:center"><div style="font-size:58px;line-height:1.15;margin-bottom:26px">${q}</div><div class="r2" style="justify-content:center;gap:36px;margin-bottom:14px"><div class="pill">${a}</div><div class="pill">${b}</div></div></div>`;
 const flHead = () => wpos(FL.hd), boxTop = () => BOX.localToWorld(V(0, .2, 0)), momHead = () => wpos(MOM.hd), dadHead = () => wpos(DAD.hd);
 // opening + food mistakes
 O(mx("WON'T EAT", "red"), E.eat, E.crumble - .15, A(flHead, -130));
@@ -778,7 +779,9 @@ O(lab("EMPTY", "yel"), E.empty + .1, E.fence - .35, A(() => PERCH, -110));
 O(lab("FLAPPING…", "yel"), E.flapping, E.flying - .05, A(flHead, -130));
 O(mk("FLYING!"), E.flying + .1, E.spring - .15, FX(540, 330));
 O(tag("🌸 NEXT SPRING"), E.spring - .05, E.newbaby + 1.0, FX(540, 250));
-O(`<div class="lab big" style="font-size:78px"><small>THIS TIME</small>LEAVE IT RIGHT THERE</div>`, E.leave - .2, D.end, FX(540, 380));
+O(`<div class="lab big" style="font-size:78px"><small>THIS TIME</small>LEAVE IT RIGHT THERE</div>`, E.leave - .2, D.end - 2.5, FX(540, 380));
+// two-choice ending prompt (same text as the pinned comment)
+O(ask("Would you have picked it up?", "YES", "NO"), D.end - 2.5, D.end, FX(540, 420));
 
 let T = 0;
 function updateOverlays(t) {

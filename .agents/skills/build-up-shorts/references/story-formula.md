@@ -56,6 +56,13 @@ Openers that work: naive setup (most reels) · wrong move ("the worst thing you 
   3. **Closed system**: "…all of it feeds the ducks… all from one hole in the ground."
   4. **Title recap + loop cut**: "If you're ever [X], [title rule]. And that's how—", where the cut lands back on line 1.
 
+### Ending prompt (every reel)
+A two-choice question about the video, on screen for the last 2.5 s and saved to `comment.txt` for the user to post and pin.
+- Write it with the script, as its own line in `narration.md`: `Ending prompt: Would you have picked it up: yes or no?`
+- Two real choices joined by "or" ("yes or no?", "tabs or spaces?"), where a reasonable viewer could pick either. Under 60 characters.
+- It asks about the subject. No "comment", "vote", "like if" or reward: Instagram treats those as engagement bait (`docs/policies/`).
+- It is not narrated, so the script, the length and the ending stay as they are.
+
 ## 6. Template and targets
 ```
 0–5 s    HOOK       If you [naive setup], [it] already has a [home]. But [visual failure #1].
