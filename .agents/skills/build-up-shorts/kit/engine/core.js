@@ -87,7 +87,7 @@ function pop(obj, t, a, b = 1e9) {
 }
 
 // ---------- camera: each preset frames a whole subject, so nothing is cropped
-const FRAMING = { wide: [.55, 36], medium: [.72, 34], closeup: [.9, 30] }; // [share of the frame width, fov]
+const FRAMING = { wide: [.75, 36], medium: [.85, 34], closeup: [.9, 30] }; // [share of the frame width, fov]
 function shot(kind, subject, { dir = [.35, .4, 1], lift = 0 } = {}) {
   const [fill, fov] = FRAMING[kind], bounds = new THREE.Box3().setFromObject(subject);
   if (bounds.isEmpty()) throw new Error("shot(): subject has no size. Set shots up before pop() hides it.");

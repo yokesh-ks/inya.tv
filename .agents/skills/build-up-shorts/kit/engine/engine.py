@@ -13,7 +13,7 @@
 
 python3 build.py            final size 1080x1920
 python3 build.py --draft    810x1440
-python3 build.py --preview  also writes video/preview.html, which plays in an ordinary browser
+python3 build.py --preview  also writes preview.html beside build.py, which plays in an ordinary browser
 """
 import json
 import pathlib
@@ -96,7 +96,7 @@ def captions(words):
 <style>
 #croot {{ position:absolute; inset:0; }}
 .cap {{ position:absolute; left:0; width:{W}px; top:1130px; padding:0 80px; box-sizing:border-box; text-align:center;
-  font-family:'Nunito','Fredoka',sans-serif; font-weight:900; font-size:62px; line-height:1.1; color:#fff;
+  font-family:'Nunito',sans-serif; font-weight:900; font-size:62px; line-height:1.1; color:#fff;
   -webkit-text-stroke:11px #1d1a1f; paint-order:stroke fill; text-shadow:0 6px 0 rgba(29,26,31,.9); }}
 </style>
 <div id="croot" data-composition-id="captions" data-width="{W}" data-height="{H}" data-layout-allow-overlap>
@@ -169,7 +169,7 @@ def build(here, anchors, props=(), sfx=(), tail=2.2, argv=None):
     (video / "compositions/captions.html").write_text(captions(words), encoding="utf-8")
     if "--preview" in argv:
         preview = html.replace("</body>", PREVIEW.replace("__END__", f"{end:.3f}") + "\n</body>")
-        (video / "preview.html").write_text(preview, encoding="utf-8")
+        (here / "preview.html").write_text(preview, encoding="utf-8")
 
     print(f"built {end:.1f}s, 3D {rw}x{rh}")
     if end >= 80:

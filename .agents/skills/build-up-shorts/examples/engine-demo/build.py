@@ -1,6 +1,6 @@
 """Smallest production on the shared engine, with a made-up transcript and no audio.
 
-python3 build.py <out-folder>   writes <out-folder>/video/preview.html
+python3 build.py <out-folder>   writes <out-folder>/preview.html
 """
 import json
 import pathlib
