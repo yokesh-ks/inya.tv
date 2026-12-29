@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#232a3a; }
+#root { width:1080px; height:1920px; position:relative; font-family:'Nunito','Fredoka','Arial Rounded MT Bold','Segoe UI',Arial,sans-serif; }
+#world, #ovl { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#ovl { z-index:3; overflow:hidden; }
+.ov { position:absolute; left:0; top:0; pointer-events:none; opacity:0; }
+.lab { font-weight:900; font-size:60px; color:#fff; -webkit-text-stroke:12px #1d1a1f; paint-order:stroke fill; white-space:nowrap; text-align:center; line-height:1.05; text-shadow:0 7px 0 #1d1a1f; }
+.red { color:#ff6161; } .blue { color:#8fdcff; } .green { color:#86ea7c; } .yel { color:#ffd84a; }
+.mk { width:104px; height:104px; border-radius:50%; border:9px solid #1d1a1f; display:flex; align-items:center; justify-content:center; font-size:64px; font-weight:900; color:#fff; box-shadow:0 8px 0 #1d1a1f; flex:none; }
+.x { background:#ff4b4b; } .ok { background:#38c172; }
+.r2 { display:flex; align-items:center; justify-content:center; gap:16px; }
+.pill { padding:14px 38px; border-radius:60px; border:8px solid #1d1a1f; background:#fff; color:#1d1a1f; font-weight:900; font-size:54px; white-space:nowrap; box-shadow:0 10px 0 #1d1a1f; }
+.tag { background:#2b2733; color:#fff; }
+.card { background:#fffdf4; border:8px solid #1d1a1f; border-radius:38px; box-shadow:0 12px 0 #1d1a1f; padding:22px 34px; color:#1d1a1f; font-weight:900; min-width:520px; }
+.card h4 { font-size:46px; margin-bottom:6px; color:#6b5a4a; }
+.stat { text-align:center; } .stat b { display:block; font-size:110px; color:#ff4b4b; } .stat span { font-size:40px; }
+.ask { width:900px; text-align:center; } .ask .q { font-size:58px; line-height:1.15; margin-bottom:26px; } .ask .r2 { gap:36px; margin-bottom:14px; }
+.row { display:flex; align-items:center; gap:22px; font-size:50px; margin:12px 0; white-space:nowrap; opacity:.35; }
+.row.on { opacity:1; }
+.tk { width:66px; height:66px; border-radius:50%; border:6px solid #1d1a1f; display:flex; align-items:center; justify-content:center; font-size:40px; color:#fff; background:#d9d4ca; flex:none; }
+.row.on .tk { background:#38c172; }
+.stamp { font-weight:900; font-size:110px; color:#ff3b3b; border:16px solid #ff3b3b; border-radius:28px; padding:0 40px; background:rgba(255,253,244,.92); white-space:nowrap; box-shadow:0 12px 0 rgba(29,26,31,.85); }
+#grain { position:absolute; inset:-40px; pointer-events:none; opacity:.1; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .18  0 0 0 0 .15  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+#vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(130% 85% at 50% 45%, transparent 60%, rgba(40,30,60,.28) 100%); }
+#flash { position:absolute; inset:0; pointer-events:none; background:#fff; opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">
+<canvas id="world" class="clip" data-start="0" data-duration="__END__" data-track-index="1" width="1080" height="1920"></canvas>
+<div id="ovl" class="clip" data-start="0" data-duration="__END__" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+  <div id="vig"></div><div id="grain"></div><div id="flash"></div>
+</div>
+<div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="__END__" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:6"></div>
+__AUDIO__
+</div>
+<script>
+(function(){
+  var D = __DATA__; var clock = { t: 0 }, host = { render: null, D: D }; window.__scene = host;
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__hf.buildReady["scene"] = new Promise(function(r){ host.ready = r; });
+  var tl = gsap.timeline({ paused: true });
+  tl.to(clock, { t: D.end, duration: D.end, ease: "none", onUpdate: function(){ if (host.render) host.render(clock.t); } }, 0);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+})();
+</script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
+const host = window.__scene, D = host.D, RW = __RW__, RH = __RH__;
+__MODULE__
+</script>
+</body>
+</html>
