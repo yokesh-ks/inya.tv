@@ -345,8 +345,15 @@ function drawGhost(off) { const c = ghostTex.userData.c, g = c.getContext("2d");
 
 // ---------- prop: firewall gate (fix #3), slides up in front of the globe at (0,1.35,-1.55)
 const GATE = new THREE.Group(); GATE.position.set(0, 1.35, -1.55); scene.add(GATE);
-box(.34, .5, .04, M(0x5a6478), 0, 0, 0, GATE, .02);
-for (let i = -1; i <= 1; i++) for (let j = -2; j <= 2; j++) box(.1, .08, .042, M(0x4a5468), i * .11, j * .09, .001, GATE, .006, false);
+const mortar = M(0xd8cbb8), brickM = [M(0xb83a2a), M(0xa83022), M(0xc44a32)];
+box(.45, .52, .034, mortar, 0, 0, 0, GATE, .004);
+for (let r = 0; r < 8; r++) {  // every other course is shifted by half a brick
+  const edges = r % 2 ? [-.225, -.1688, -.0563, .0563, .1688, .225] : [-.225, -.1125, 0, .1125, .225];
+  for (let i = 0; i + 1 < edges.length; i++) {
+    const w = edges[i + 1] - edges[i] - .008;
+    box(w, .057, .05, brickM[(r * 2 + i) % 3], (edges[i] + edges[i + 1]) / 2, -.2275 + r * .065, 0, GATE, .005);
+  }
+}
 
 // ---------- prop: card (payment) at (0.3,0.9,-0.75); replaced by spending gate at fix #4
 const CARD = new THREE.Group(); CARD.position.set(0.3, 0.9, -0.75); scene.add(CARD);
