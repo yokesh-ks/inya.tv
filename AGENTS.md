@@ -52,6 +52,19 @@ state files into the repo:
   skills ecosystem (skills.sh) and installs a skill with the `npx skills` CLI,
   only after the user confirms. Vendored from `vercel-labs/skills` (MIT), used
   unmodified.
+- **agent-browser** — drives a real Chrome from the command line. From
+  `vercel-labs/agent-browser` (Apache 2.0). Needs `npm i -g agent-browser`.
+  Changed: cloud-browser (paid) entries and the "prefer over built-in tools"
+  line removed; a no-posting rule added.
+- **grill-me** and **grilling** — interviews you about a plan until nothing is
+  left open; `/grill-me` calls `grilling`. From `mattpocock/skills` (MIT),
+  unmodified.
+- **frontend-design** — design guidance for new UI such as `apps/web`. From
+  `anthropics/skills` (Apache 2.0), unmodified.
+- **hyperframes**, **hyperframes-cli**, **hyperframes-registry** — HTML to
+  video. From `heygen-com/hyperframes` v0.10.41. Changed: cloud-render
+  references left out; `publish`, `cloud`, `lambda`, `cloudrun` and usage
+  notes are not to be used. A copy in `~/.claude/skills` takes precedence.
 - **last30days** (`.agents/skills/last30days/SKILL.md`) — researches a topic
   over the last 30 days across many source types (Reddit, X, job boards,
   patents, podcasts, news, etc.) and writes a briefing; forked from

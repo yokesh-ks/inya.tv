@@ -76,7 +76,8 @@ Then decide, across both platforms together, in this order:
 
 Write the plan to `state/social/week.md`: each piece, its platform, its format, why (one line
 back to the evidence in step 1), and which skill makes it. Show it to the user before routing
-anything — this is the one decision in the cycle that's worth a pause.
+anything — this is the one decision in the cycle that's worth a pause. If the user doubts the plan
+or asks to be grilled on it, use the `grilling` skill before routing.
 
 ## Step 3: Route
 

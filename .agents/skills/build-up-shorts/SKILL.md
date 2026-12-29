@@ -26,7 +26,7 @@ A creature (or machine) starts with the **dumbest possible setup**, each **speci
 - **Zero cuts.** 14 of 18 reels are one continuous camera move. The weakest reel had 3 cuts.
 
 ## Requirements
-Node + `npx hyperframes`, Python 3, ffmpeg, a music/SFX source — **`scripts/find_music.py` + `scripts/find_sound.py`** (free, scriptable, no account, default) or the **Epidemic Sound** connector if connected — and a voice source — **Chatterbox** (local, open-source TTS, default; Claude makes the voice itself) or the **ElevenLabs connector** or Google AI Studio (the user makes it) if available. Load the `hyperframes` and `hyperframes-cli` skills for CLI details before the first render.
+Node + `npx hyperframes`, Python 3, ffmpeg, a music/SFX source — **`scripts/find_music.py` + `scripts/find_sound.py`** (free, scriptable, no account, default) or the **Epidemic Sound** connector if connected — and a voice source — **Chatterbox** (local, open-source TTS, default; Claude makes the voice itself) or the **ElevenLabs connector** or Google AI Studio (the user makes it) if available. Load the `hyperframes` and `hyperframes-cli` skills for CLI details before the first render. Check `hyperframes-registry` for a ready-made block before hand-building a named visual. Where the HyperFrames skills and this one differ, this one wins.
 
 Shared repo-root infrastructure (paths relative to the repo root):
 - `.claude/skills/build-up-shorts/examples/baby-bird/`: a complete shipped reel (scene_template.html + build.py + beats/facts/narration). **This is the engine: copy it and replace the scene-specific parts** (`references/engine-map.md`).

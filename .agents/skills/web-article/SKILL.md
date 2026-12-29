@@ -93,6 +93,9 @@ Copy the structure of `StopCondition.astro`:
   labels of one to four words at `font-size` 26 or more. Use the colours in the existing scenes, and
   `Robot.astro` for the AI character.
 
+Follow the `frontend-design` skill (`.agents/skills/frontend-design/SKILL.md`) for layout and type choices. The site's existing colours and the
+cartoon rules above win.
+
 ### 4. Take the pictures and look at them
 
 ```bash
@@ -104,6 +107,9 @@ article into the production folder. Open all three. Fix and retake until:
 - no label spills out of its box, touches another object or is cut off at the picture's edge
 - the drawing reads as its subject without the text beside it
 - the title is whole, and tables fit on the phone
+
+To scroll or click through the page in `npm run dev`, use the `agent-browser` skill
+(`.agents/skills/agent-browser/SKILL.md`).
 
 ### 5. Check the site
 
