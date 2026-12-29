@@ -1,0 +1,7 @@
+TITLE
+Why Your Ad Blocker Got Weaker in Chrome
+
+DESCRIPTION
+Your ad blocker got weaker because Chrome changed the rules for add-ons, known as Manifest V3. See what changed, what happened to uBlock Origin and what you can still use.
+
+#AdBlocker #Chrome #Shorts

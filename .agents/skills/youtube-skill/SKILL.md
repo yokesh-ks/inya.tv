@@ -96,7 +96,8 @@ offline), use the words the speaker uses for it in the transcript.
 
 ## Step 3: Write the package
 
-Rules and the reasons behind them: `references/youtube-seo.md`. Write `upload.json` (format at the
+Rules and the reasons behind them: `references/youtube-seo.md`, and the repo's
+`docs/seo/youtube/` and `docs/seo/keywords.md`. Write `upload.json` (format at the
 top of `scripts/youtube_pack.py`):
 
 - **10 titles,** then pick with the user. The main phrase early (titles are cut at about 40

@@ -1,0 +1,7 @@
+TITLE
+Never Give Your AI Assistant Admin Access
+
+DESCRIPTION
+Should an AI assistant have admin access to your code and database? It guesses, invents files and sounds sure about it. Each time it fails, you'll see which guard rail to add.
+
+#AIAgents #AICoding #Shorts

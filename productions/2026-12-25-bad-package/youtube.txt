@@ -1,0 +1,7 @@
+TITLE
+npm Supply Chain Attacks: Installed Is Not Safe
+
+DESCRIPTION
+An npm supply chain attack can start while a package installs, before you read a line of it. See how a bad package reaches your secrets and the habits that limit the damage.
+
+#npm #CyberSecurity #Shorts

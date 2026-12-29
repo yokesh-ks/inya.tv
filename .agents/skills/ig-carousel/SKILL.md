@@ -180,6 +180,9 @@ in `references/design-rules.md`. Fix every warning it prints.
 
 ## Step 4: Deliver
 
+Write the caption and alt text by the SEO rules in `docs/seo/instagram/writing.md`: the
+search phrase in the first line, related phrases in the body, up to five specific hashtags.
+
 This skill never posts. Write the production folder's top level to exactly what the user needs
 to post it themselves:
 

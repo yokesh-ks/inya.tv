@@ -92,7 +92,7 @@ this here:
 | Any caption, on either platform | `ig-caption` | inside that piece's production folder |
 
 Every draft of visible text — a caption, a pinned comment, a video's on-screen title line —
-gets a pass through `ig-human` before the user sees it as final. Nothing in this repo posts
+gets a pass through `humanizer` before the user sees it as final. Nothing in this repo posts
 anything; every skill above ends at a finished local package. The user posts it, then the
 next cycle starts at Step 1 with their results.
 

@@ -20,6 +20,15 @@ by hand for the next cycle.
 - Plan around the real token and time limits. Don't stop while work is unfinished.
 - Words such as IMPORTANT, MUST or "be extra careful" don't call for extra checks.
 
+## Writing
+
+Everything an agent writes for a person to read goes through the humanizer skill
+before it is delivered: replies, docs, narration, captions, YouTube text,
+articles and facts notes. Agents without the Skill tool read
+`.agents/skills/humanizer/SKILL.md` and apply it. Don't change code, commands,
+quotes, numbers or hedges. Where a skill or format sets its own rules (length,
+hashtags, British English), those win.
+
 ## Skills
 
 - **build-up-shorts** (`.agents/skills/build-up-shorts/SKILL.md`, symlinked
@@ -65,6 +74,9 @@ state files into the repo:
   unmodified.
 - **frontend-design** — design guidance for new UI such as `apps/web`. From
   `anthropics/skills` (Apache 2.0), unmodified.
+- **humanizer** (`.agents/skills/humanizer/SKILL.md`) — rewrites AI-sounding
+  prose without changing what it says. From `blader/humanizer` v5.0.2 (MIT),
+  unmodified. Applies to all writing; see "Writing" above.
 - **hyperframes**, **hyperframes-cli**, **hyperframes-registry** — HTML to
   video. From `heygen-com/hyperframes` v0.10.41. Changed: cloud-render
   references left out; `publish`, `cloud`, `lambda`, `cloudrun` and usage
@@ -101,11 +113,6 @@ state files into the repo:
   account's own median, hook formula named. Reads, never scrapes or logs
   in anywhere. Vendored from `Jakeschincariol/instagram-agent-skill`; same
   state redirect.
-- **ig-human** (`.agents/skills/ig-human/SKILL.md`) — strips AI-slop
-  phrasing and invisible Unicode out of any draft (caption, pinned comment,
-  on-screen line) and scores what's left against a five-check panel, all
-  local heuristics, no network. Vendored from
-  `Jakeschincariol/instagram-agent-skill`, used unmodified.
 - **youtube-skill** (`.agents/skills/youtube-skill/SKILL.md`) — packages a
   finished video for YouTube: transcribes it locally, finds the real search
   phrase, writes titles/description/chapters/tags, renders thumbnail

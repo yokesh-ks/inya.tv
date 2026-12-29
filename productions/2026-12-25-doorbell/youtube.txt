@@ -1,0 +1,7 @@
+TITLE
+What Is Edge AI? Why Your Doorbell Thinks for Itself
+
+DESCRIPTION
+Edge AI means a device such as a smart doorbell decides on its own chip instead of sending every frame to the cloud. See what it handles itself and when it still asks for help.
+
+#EdgeAI #SmartHome #Shorts

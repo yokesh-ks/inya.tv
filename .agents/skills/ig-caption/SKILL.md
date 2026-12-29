@@ -81,6 +81,18 @@ Ask for two or three of those terms, then pass them to the linter:
 python3 scripts/caption.py draft.txt --keywords "client proposals,agency pricing"
 ```
 
+## SEO rules
+
+Read `docs/seo/instagram/writing.md` and `docs/seo/keywords.md` before drafting.
+
+- Pick one main phrase people would type and the piece fully answers, plus two or three
+  related ones. Specific beats broad.
+- Put the main phrase in a normal sentence in the first line, even in Job A, where the ask
+  can follow it. A hook with no searchable words is not enough.
+- Related phrases go in the body, hashtags in the caption (up to five, specific), never in
+  the first comment.
+- Pass the phrases to `scripts/caption.py --keywords`.
+
 ## Rules
 
 - **No link in the caption.** Captions are not clickable. A URL in the body is
@@ -103,7 +115,7 @@ python3 scripts/caption.py draft.txt --keywords "client proposals,agency pricing
 
 1. Decide Job A or Job B and say which.
 2. Draft it.
-3. Run `/ig-human` on it. Captions are short, so slop is louder here than
+3. Run `/humanizer` on it. Captions are short, so slop is louder here than
    anywhere else in the pack.
 4. Run `scripts/caption.py` with the user's search terms. Fix every FAIL. Decide on
    every WARN out loud rather than silently.

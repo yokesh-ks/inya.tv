@@ -1,0 +1,7 @@
+TITLE
+Never Open a Stranger's Code With Your AI Agent
+
+DESCRIPTION
+Opening a stranger's code with an AI agent can run instructions hidden in its settings files. See what to check first and how to keep your passwords and keys out of reach.
+
+#AIAgents #CyberSecurity #Shorts

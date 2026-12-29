@@ -1,0 +1,7 @@
+TITLE
+Never Trust a Database Backup You Haven't Restored
+
+DESCRIPTION
+Your database backup job says done every morning, but can you restore it? See how backups fail quietly, where to keep copies and how to practise a restore.
+
+#DevOps #Database #Shorts

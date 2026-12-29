@@ -47,8 +47,8 @@ what changed in each):
   past Instagram posts, from numbers the user pastes in.
 - **ig-viral** (`.agents/skills/ig-viral/`) — turns reels the user has
   browsed to into a ranked swipe file.
-- **ig-human** (`.agents/skills/ig-human/`) — strips AI-slop phrasing and
-  invisible Unicode out of any draft before it's shown as final.
+- **humanizer** (`.agents/skills/humanizer/`) — rewrites AI-sounding prose
+  without changing what it says; applies to everything agents write.
 - **youtube-skill** (`.agents/skills/youtube-skill/`) — packages a finished
   video for YouTube (title, description, chapters, tags, thumbnails,
   captions) and delivers it locally for the user to upload by hand

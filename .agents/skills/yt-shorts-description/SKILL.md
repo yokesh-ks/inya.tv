@@ -15,6 +15,17 @@ Read the production's `narration.md` (or `work/voice/paragraphs.txt` if the narr
 there) and `facts.md` if present. Every claim comes from these, with their hedges kept.
 Don't paste the Instagram `caption.txt`; a Short is found by search, so write for that.
 
+## SEO rules
+
+Read `docs/seo/youtube/writing.md` and `docs/seo/keywords.md` before writing.
+
+- Find the main phrase first, from the repo root:
+  `python3 .agents/skills/youtube-skill/scripts/suggest.py "topic in 2 to 4 words"`. Use it
+  lightly, never in a loop. If nothing comes back, use the words the narration uses.
+- Put one or two main words from it in both the title (early) and the first sentence.
+- Each description is unique. No tag lists or repeated keywords.
+- Only claim what the video delivers.
+
 ## File shape
 
 ```
@@ -34,6 +45,12 @@ You give a new AI agent full access on day one. It reads your files, writes code
 - **Hashtags:** exactly three on the last line, `#Shorts` last.
 - No links (not clickable in Shorts), no `<` or `>` (YouTube rejects them), no asking for
   likes, comments or follows (`docs/policies/content-rules.md`).
+
+## Humanize
+
+Before checking, run `/humanizer` on the title and description (without the Skill tool, read
+`.agents/skills/humanizer/SKILL.md` and apply it). Keep the search phrase in the first
+sentence, the hedges, the numbers, the hashtags and the file shape above.
 
 ## Check
 

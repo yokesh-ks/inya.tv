@@ -1,0 +1,7 @@
+TITLE
+Row Level Security: Lock Your AI-Built App's Database
+
+DESCRIPTION
+Row level security decides who can read what in your database. If AI built your app, a stranger may be able to read other users' rows with the public key in your page. Here's how to lock it and test it.
+
+#Supabase #CyberSecurity #Shorts

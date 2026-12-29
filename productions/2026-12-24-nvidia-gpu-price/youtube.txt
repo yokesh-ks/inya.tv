@@ -1,0 +1,7 @@
+TITLE
+Why Are Nvidia GPUs So Expensive?
+
+DESCRIPTION
+Why are Nvidia GPUs so expensive when, by one estimate, a B200 costs about $6,400 to make? Follow the chip from silicon to memory, packaging and the software that keeps buyers coming back.
+
+#Nvidia #AIChips #Shorts
