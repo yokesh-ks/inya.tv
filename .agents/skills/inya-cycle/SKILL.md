@@ -29,6 +29,8 @@ the user pasting it in.
 `state/instagram/` (`voice.md`, `swipe.md`, `log.md`, `plan.md`). This skill reads that, it
 doesn't duplicate it.
 
+For each video in `results.md`, record the columns of its table: retention and hold at 3 s as the user reports them, and the second or line where viewers drop. The next plan names one change that answers the biggest drop. Nothing is fetched automatically.
+
 ## Step 1: Gather evidence
 
 Before deciding anything, know what's actually working right now:

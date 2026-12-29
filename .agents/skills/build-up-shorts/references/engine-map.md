@@ -44,6 +44,20 @@ invisible to `--elements`) — size them small (a few px) and color them to blen
 the set so they don't show up in the render. This is optional: skip it and rely on
 the visual review alone if it's not worth the scene-specific wiring for a given reel.
 
+## Shared prop kit (`kit/`)
+Ready-made CC0 models from `assets/models/`, with toon materials and outlines. In `build.py`, replace a `__PROPS__` marker in the module script (after the three.js import) with `props.script([...names])`; see `kit/props.py`. Then:
+
+```js
+const prop = createProps({ gradientMap: GM, parent: scene });
+const chair = await prop("chair_A", { x: .5, z: -.4, ry: Math.PI, height: .9 });
+addOutlines(); // after every prop has loaded
+```
+
+The returned group's origin is the centre of the prop's base, so scale pop-ins grow from the floor; `userData.size` gives its size. Because loading is async, call `host.ready()` only after the props are in. Preview with `python3 kit/demo.py <out.html>`. Not yet used in a rendered reel.
+
+## Shared engine (`kit/engine/`)
+New videos keep only `work/scene.js` (set, shots, overlays) and a short `work/build.py`; `python3 scripts/new_video.py <slug>` creates both. `engine.py` supplies the page, captions, audio (music ducked under the voice) and `--draft` / `--preview`. `core.js` supplies `stage()`, `M()`, `box()`, `sph()`, `pop()`, procedural props `make.folder|envelope|server|padlock|monitor`, camera `shot()/cam()/pushIn()/pullOut()`, overlays `O()` with `mk mx lab tag stamp stat card ask`, `flash()` and `run()`. It warns in the console about overlapping overlays. `examples/engine-demo/` is the smallest example. Not yet used in a rendered reel.
+
 ## Gotchas found in production
 - Call `scene.updateMatrixWorld(true)` between updates that read another object's world position (box → bird → props).
 - Canvas textures must be re-flagged `needsUpdate` on the first frames (`host.__n` trick), or they render blank in the renderer.
