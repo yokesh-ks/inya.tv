@@ -27,6 +27,10 @@ by hand for the next cycle.
   "build-up" 3D explainer Reel/Short in the @codebruh_ format (0 to 85M
   plays in 16 days). See that file for the full pipeline, requirements and
   review checklist. First-party: built in this repo, not vendored.
+- **yt-shorts-description** (`.agents/skills/yt-shorts-description/SKILL.md`) —
+  writes a finished production's YouTube Shorts title and description to
+  `youtube.txt`, with a local limit check. `build-up-shorts` runs it at the
+  delivery step. First-party.
 - **inya-cycle** (`.agents/skills/inya-cycle/SKILL.md`) — InyaTv's weekly
   cross-platform control room: decides what gets made next for YouTube
   (`@inya-tv`) and Instagram (`@inya.tv`) together, routes each piece to the

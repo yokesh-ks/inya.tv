@@ -1,0 +1,7 @@
+TITLE
+Why Your AI Agent Needs a Stop Condition
+
+DESCRIPTION
+An AI agent loop writes code, tests it and tries again, but what tells it to stop? See how tests, a separate checker and a hard limit keep it in line, and the part that's still on you.
+
+#AIAgents #AICoding #Shorts
