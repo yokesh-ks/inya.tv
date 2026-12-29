@@ -52,15 +52,30 @@ function ctex(w, h, draw) {
 function mesh(geo, mat, x = 0, y = 0, z = 0, parent = scene, ol = true) {
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.userData.ol = ol; m.castShadow = ol; m.receiveShadow = true; parent.add(m); return m;
 }
-function rbox(w, h, d, r = .04, s = 3) {
-  const g = new THREE.BoxGeometry(w, h, d, s, s, s), p = g.attributes.position, v = V(0, 0, 0);
+function rbox(w, h, d, r = .04) {
+  r = Math.min(r, w / 2, h / 2, d / 2);
+  const g = new THREE.BoxGeometry(w, h, d, 3, 3, 3), p = g.attributes.position, v = V(0, 0, 0);
+  const row = (a, size) => Math.abs(a) < size / 2 - 1e-6 ? Math.sign(a) * (size / 2 - r) : a;
   for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
+    v.fromBufferAttribute(p, i); v.set(row(v.x, w), row(v.y, h), row(v.z, d));
     const c = V(clamp(v.x, r - w / 2, w / 2 - r), clamp(v.y, r - h / 2, h / 2 - r), clamp(v.z, r - d / 2, d / 2 - r));
-    const n = v.clone().sub(c); if (n.lengthSq() > 1e-9) n.setLength(r);
+    const n = v.clone().sub(c); if (n.lengthSq() > 1e-12) n.setLength(r);
     p.setXYZ(i, c.x + n.x, c.y + n.y, c.z + n.z);
   }
   g.computeVertexNormals(); return g;
+}
+// A flat shape from [x, y] points with rounded corners, given a little thickness.
+function plate(points, depth, color, parent, z = 0, radius = .03) {
+  const s = new THREE.Shape(), n = points.length, pt = i => new THREE.Vector2(...points[(i + n) % n]);
+  for (let i = 0; i < n; i++) {
+    const c = pt(i), towards = o => c.clone().add(o.sub(c).setLength(Math.min(radius, c.distanceTo(pt(i + 1)) / 2, c.distanceTo(pt(i - 1)) / 2)));
+    const a = towards(pt(i - 1)), b = towards(pt(i + 1));
+    i ? s.lineTo(a.x, a.y) : s.moveTo(a.x, a.y);
+    s.quadraticCurveTo(c.x, c.y, b.x, b.y);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelThickness: .006, bevelSize: .006, bevelSegments: 2, curveSegments: 6 });
+  g.translate(0, 0, -depth / 2);
+  return mesh(g, color.isMaterial ? color : M(color), 0, 0, z, parent);
 }
 const box = (w, h, d, color, x, y, z, parent = scene, r = .03) => mesh(rbox(w, h, d, r), M(color), x, y, z, parent);
 const sph = (radius, color, x, y, z, parent = scene) => mesh(new THREE.SphereGeometry(radius, 24, 16), M(color), x, y, z, parent);
@@ -146,8 +161,17 @@ function updateOverlays(t) {
 // ---------- procedural props: origin at the base, so pop() grows them from the floor
 function group(parent, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; }
 const make = {
-  folder({ x = 0, y = 0, z = 0, color = 0xffd84a, to = scene } = {}) {
-    const g = group(to, x, y, z); box(.5, .36, .05, color, 0, .18, -.03, g); box(.2, .07, .05, color, -.14, .39, -.03, g); box(.5, .3, .05, 0xffe58a, 0, .15, .03, g); return g;
+  folder({ x = 0, y = 0, z = 0, color = 0xf2b530, front = 0xffd459, to = scene } = {}) {
+    const g = group(to, x, y, z);
+    plate([[-.3, 0], [.3, 0], [.3, .38], [.01, .38], [-.045, .44], [-.3, .44]], .022, color, g, -.045); // back, with its tab
+    plate([[-.265, .03], [.25, .03], [.25, .41], [-.265, .41]], .006, 0xd9e2ee, g, -.02, .012).rotation.z = .025; // papers
+    const sheet = plate([[-.255, .03], [.265, .03], [.265, .385], [-.255, .385]], .006, 0xfffdf4, g, -.004, .012);
+    for (const [line, width] of [[.352, .3], [.325, .22]]) box(width, .011, .004, 0x8a93a8, -.215 + width / 2, line, .006, sheet, .002);
+    const cover = group(g, 0, .004, .03); cover.rotation.x = .12; // front cover leans open
+    plate([[-.31, 0], [.31, 0], [.31, .3], [-.31, .3]], .022, front, cover);
+    box(.2, .07, .006, 0xfffdf4, 0, .15, .02, cover, .003);
+    box(.13, .012, .004, 0x8a93a8, 0, .15, .026, cover, .002);
+    return g;
   },
   envelope({ x = 0, y = 0, z = 0, color = 0xfffdf4, to = scene } = {}) {
     const g = group(to, x, y, z); box(.56, .36, .05, color, 0, .18, 0, g);

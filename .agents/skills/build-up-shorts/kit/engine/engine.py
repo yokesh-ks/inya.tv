@@ -142,7 +142,7 @@ def audio_tags(video, cues, times, end):
     return "\n".join(tags), missing
 
 
-def build(here, anchors, props=(), sfx=(), tail=2.2, argv=None):
+def build(here, anchors, props=(), sfx=(), tail=2.2, argv=None, real=False):
     argv = sys.argv[1:] if argv is None else argv
     here = pathlib.Path(here)
     video = here / "video"
@@ -156,6 +156,8 @@ def build(here, anchors, props=(), sfx=(), tail=2.2, argv=None):
     rw, rh = (810, 1440) if "--draft" in argv else (W, H)
 
     module = (ENGINE / "core.js").read_text()
+    if real:
+        module += "\n" + (ENGINE / "real.js").read_text()
     if props:
         module += "\n" + prop_kit.script(list(props)) + "\n"
     module += "\n" + (here / "scene.js").read_text(encoding="utf-8")
