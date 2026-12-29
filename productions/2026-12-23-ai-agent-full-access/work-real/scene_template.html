@@ -163,6 +163,11 @@ const SLOT_X = [-1.25, -0.75, -0.25, 0.25, 0.75, 1.25];
 const SLOT_KEY = ["file", "shell", "network", "card", "memory", "token"];
 const slotIconDraw = (g, w, h, key, state) => {
   g.clearRect(0, 0, w, h);
+  if (state === "lim") {
+    g.fillStyle = "#2a2010"; g.fillRect(0, 0, w, h); g.strokeStyle = "#ffb15a"; g.lineWidth = 10; g.strokeRect(6, 6, w - 12, h - 12);
+    g.font = "900 76px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffd39a";
+    g.fillText({ file: "\u{1F4C1}", shell: ">_", network: "\u{1F310}", card: "\u{1F4B3}", memory: "\u{1F9E0}", token: "\u{1F511}" }[key], w / 2, 66);
+    g.fillStyle = "#ffb15a"; g.fillRect(11, 108, w - 22, 41); g.fillStyle = "#231706"; g.font = "900 27px Arial"; g.fillText("LIMITED", w / 2, 130); return; }
   g.fillStyle = state === "red" ? "#241417" : "#0e2420"; g.fillRect(0, 0, w, h);
   g.strokeStyle = state === "red" ? "#ff5a5a" : "#7be08a"; g.lineWidth = 10; g.strokeRect(6, 6, w - 12, h - 12);
   g.fillStyle = state === "red" ? "#ff8a8a" : "#9ef2a8"; g.font = "900 108px Arial"; g.textAlign = "center"; g.textBaseline = "middle";
@@ -171,7 +176,7 @@ const slotIconDraw = (g, w, h, key, state) => {
   if (state === "red") { g.strokeStyle = "#ff3b3b"; g.lineWidth = 14; g.beginPath(); g.moveTo(14, 14); g.lineTo(w - 14, h - 14); g.moveTo(w - 14, 14); g.lineTo(14, h - 14); g.stroke(); }
 };
 const boardSlots = SLOT_KEY.map((k, i) => {
-  const tex = ctex(160, 160, (g, w, h) => slotIconDraw(g, w, h, k, "green"));
+  const tex = ctex(160, 160, (g, w, h, _key, state) => slotIconDraw(g, w, h, k, state || "green"));
   const g3 = new THREE.Group(); g3.position.set(SLOT_X[i], 1.6, -2.59); scene.add(g3);
   const plate = mesh(new THREE.PlaneGeometry(.42, .42), BASIC(0xffffff, { map: tex }), 0, 0, 0, g3, false);
   const frame = box(.46, .46, .03, M(0x12161f), 0, 0, -.02, g3, .02);
@@ -252,6 +257,42 @@ const ghostTex = ctex(256, 128, (g, w, h) => {});
 const globeGhost = mesh(new THREE.SphereGeometry(.165, 20, 14), BASIC(0xffffff, { map: ghostTex, transparent: true, opacity: .7 }), 0, 0, 0, GLOBE, false);
 function drawGhost(off) { const c = ghostTex.userData.c, g = c.getContext("2d"); g.clearRect(0, 0, 256, 128); g.fillStyle = "rgba(230,250,255,.55)"; g.font = "16px monospace";
   for (let i = 0; i < 8; i++) g.fillText("01 10 11 00", (off * 40 + i * 70) % 300 - 40, 10 + i * 16); ghostTex.needsUpdate = true; }
+
+{ // rough coastlines as [lon, lat], drawn as a dot grid
+  const LAND = [
+    [[-168,66],[-140,70],[-95,72],[-80,63],[-55,52],[-66,44],[-76,35],[-81,25],[-97,26],[-97,18],[-87,15],[-83,8],[-105,20],[-117,32],[-125,42],[-132,55],[-152,59],[-165,55]],
+    [[-55,60],[-42,60],[-20,70],[-25,82],[-55,82],[-72,77]],
+    [[-78,8],[-60,10],[-35,-6],[-39,-18],[-48,-27],[-58,-38],[-67,-55],[-74,-50],[-71,-18],[-81,-5]],
+    [[-17,15],[-10,30],[-6,36],[10,37],[32,31],[43,11],[51,11],[40,-5],[40,-16],[32,-29],[18,-35],[12,-18],[9,4],[-8,4]],
+    [[-9,37],[-9,44],[-2,49],[-6,58],[5,62],[25,71],[60,69],[105,77],[140,72],[180,68],[180,65],[160,60],[142,54],[135,43],[122,39],[122,30],[108,20],[109,11],[100,3],[97,16],[88,22],[80,8],[72,20],[66,25],[57,26],[60,22],[52,13],[43,13],[35,28],[35,36],[27,37],[22,37],[13,45],[3,43],[-2,36]],
+    [[130,31],[141,36],[142,45],[140,41],[132,34]],
+    [[96,5],[106,-6],[120,-9],[141,-3],[150,-10],[131,-1],[118,6],[105,1]],
+    [[114,-22],[130,-12],[142,-11],[153,-27],[146,-39],[132,-32],[115,-34]],
+    [[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]]];
+  const tex = ctex(2048, 1024, (g, w, h) => {
+    const sea = g.createLinearGradient(0, 0, 0, h); sea.addColorStop(0, "#0a1730"); sea.addColorStop(.5, "#0f2a55"); sea.addColorStop(1, "#0a1730");
+    g.fillStyle = sea; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(120,190,255,.14)"; g.lineWidth = 2;
+    for (let i = 0; i < 24; i++) { g.beginPath(); g.moveTo(i * w / 24, 0); g.lineTo(i * w / 24, h); g.stroke(); }
+    for (let i = 1; i < 12; i++) { g.beginPath(); g.moveTo(0, i * h / 12); g.lineTo(w, i * h / 12); g.stroke(); }
+    const land = new Path2D();
+    LAND.forEach(poly => { poly.forEach(([lon, lat], i) => { const x = (lon + 180) / 360 * w, y = (90 - lat) / 180 * h; i ? land.lineTo(x, y) : land.moveTo(x, y); }); land.closePath(); });
+    for (let y = 8; y < h; y += 14) for (let x = 8; x < w; x += 14) if (g.isPointInPath(land, x, y)) {
+      g.fillStyle = (x * 7 + y * 13) % 97 < 4 ? "#ffd27a" : "#6fe3ff"; g.beginPath(); g.arc(x, y, 5.2, 0, 7); g.fill(); }
+  });
+  tex.anisotropy = 8;
+  globeSphere.geometry = new THREE.SphereGeometry(.16, 96, 64);
+  globeSphere.material = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: .55, roughness: .3, metalness: .1, clearcoat: 1, clearcoatRoughness: .08 });
+  const air = new THREE.Mesh(new THREE.SphereGeometry(.178, 64, 48), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
+    vertexShader: "varying vec3 n; varying vec3 v; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",
+    fragmentShader: "varying vec3 n; varying vec3 v; void main(){ float a = pow(clamp(-dot(n,v)*2.2, 0.0, 1.0), 2.0); gl_FragColor = vec4(0.35,0.75,1.0, a*0.75); }" }));
+  globeSphere.add(air);
+  for (const [r, tilt] of [[.205, 1.25], [.232, 1.75]]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .0022, 12, 128), new THREE.MeshBasicMaterial({ color: 0x8fdcff, transparent: true, opacity: .55 }));
+    ring.rotation.set(tilt, .25, 0); globeSphere.add(ring);
+    const node = new THREE.Mesh(new THREE.SphereGeometry(.008, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff })); node.position.set(r, 0, 0); ring.add(node);
+  }
+}
 
 // ---------- prop: firewall gate (fix #3), slides up in front of the globe at (0,1.35,-1.55)
 const GATE = new THREE.Group(); GATE.position.set(0, 1.35, -1.55); scene.add(GATE);
@@ -381,96 +422,35 @@ const real = {
   },
 };
 
-// Detailed robot on an existing rig of groups: hips > chest > head, two arms {sh, el, hand}.
-// `accent` is the trim colour material, so a scene can still recolour the robot. `keep` stays visible.
+// Minimal agent on an existing rig of groups: hips > chest > head, two arms {sh, el, hand}.
+// A few smooth shapes only. `accent` is the colour a scene can change. `keep` stays visible.
 // Returns the eyes, so a scene can blink them.
 function dressRobot({ hips, chest, head, arms, accent, keep }) {
   hips.traverse(o => { if (o.isMesh) o.visible = false; });
   if (keep) keep.traverse(o => { o.visible = true; });
-  const shell = new THREE.MeshPhysicalMaterial({ color: 0xe4ebf2, roughness: .3, metalness: .12, clearcoat: 1, clearcoatRoughness: .06, envMap: REALENV, envMapIntensity: .55 });
-  const dark = PBR(0x171c25, .42, .75), steel = PBR(0xaab4c2, .24, 1, grainTex("#d8d8d8", .06, 30)), glass = PBR(0x03060b, .04, .6);
+  const shell = new THREE.MeshPhysicalMaterial({ color: 0xe4ebf2, roughness: .34, metalness: .08, clearcoat: 1, clearcoatRoughness: .1, envMap: REALENV, envMapIntensity: .55 });
+  const glass = PBR(0x05080e, .08, .5);
+  glass.envMapIntensity = .8;
   const glow = new THREE.MeshBasicMaterial({ color: 0x8ffaff });
-  steel.envMapIntensity = .8; glass.envMapIntensity = 1;
   const HALF = Math.PI / 2;
-  const ball = (r, m, x, y, z, p, s) => { const o = mesh(new THREE.SphereGeometry(r, 48, 32), m, x, y, z, p); if (s) o.scale.set(...s); return o; };
-  const tube = (r0, r1, h, m, x, y, z, p) => mesh(new THREE.CylinderGeometry(r0, r1, h, 40), m, x, y, z, p);
-  const cap = (r, len, m, x, y, z, p) => mesh(new THREE.CapsuleGeometry(r, len, 10, 28), m, x, y, z, p);
-  const ring = (r, th, m, x, y, z, p, arc = Math.PI * 2) => mesh(new THREE.TorusGeometry(r, th, 12, 64, arc), m, x, y, z, p);
-  const flat = (r, th, m, y, p, sz = 1) => { const o = ring(r, th, m, 0, y, 0, p); o.rotation.x = HALF; o.scale.y = sz; return o; };
-  const lathe = (pts, m, p, sz, from = 0, len = Math.PI * 2) => {
-    const o = mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(...q)), 64, from, len), m, 0, 0, 0, p); o.scale.z = sz; return o; };
-
-  // torso
-  const body = [[0, .24], [.105, .245], [.14, .3], [.19, .43], [.212, .55], [.196, .64], [.14, .695], [.06, .72], [0, .722]];
-  lathe(body, shell, hips, .74);
-  const front = body.slice(2, 7), grow = d => front.map(([r, y]) => [r + d, y]);
-  lathe(grow(.003), dark, hips, .74, -.66, 1.32);      // chest plate: dark gap, then accent panel
-  lathe(grow(.007), accent, hips, .74, -.6, 1.2);
-  flat(.146, .0028, dark, .315, hips, .74);
-  flat(.098, .012, steel, .715, hips, .74);              // collar
-  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) part(.006, .012, .075, dark, s * .2, .5 - i * .03, 0, hips, .002);
-  // chest light
-  ball(.056, dark, 0, .52, .156, hips, [1, 1, .34]);
-  ring(.05, .007, steel, 0, .52, .173, hips);
-  for (let i = 0; i < 3; i++) ring(.031, .0042, glow, 0, .52, .178, hips, 1.55).rotation.z = i * 2.094 + .3;
-  ball(.014, glow, 0, .52, .176, hips, [1, 1, .5]);
-  for (const sx of [-1, 1]) for (const [y, x] of [[.645, .105], [.37, .082]]) ball(.0065, steel, sx * x, y, y > .5 ? .149 : .122, hips);
-  // waist and pelvis
-  lathe([[0, .15], [.082, .155], [.082, .25], [0, .255]], dark, hips, .8);
-  for (const y of [.17, .192, .214, .236]) flat(.086, .0075, steel, y, hips, .8);
-  lathe([[0, -.03], [.11, -.015], [.14, .06], [.125, .13], [.08, .16], [0, .162]], shell, hips, .76);
-  flat(.135, .009, accent, .095, hips, .76);
-  // neck and head
-  for (let i = 0; i < 3; i++) flat(.043, .011, steel, -.165 + i * .024, head);
-  tube(.035, .04, .09, dark, 0, -.14, 0, head);
-  for (const s of [-1, 1]) tube(.006, .006, .09, dark, s * .058, -.135, -.02, head).rotation.z = s * .25;
-  ball(.16, shell, 0, .015, 0, head, [1.12, 1, .98]);
-  const crown = ring(.1585, .011, accent, 0, .015, 0, head, 1.85); crown.rotation.set(0, -HALF, .72); crown.scale.set(.98, 1.01, 1.3);
-  const visor = (r, m, phi, th0, th) => { const o = mesh(new THREE.SphereGeometry(r, 64, 32, HALF - phi, phi * 2, th0, th), m, 0, .015, 0, head); o.scale.set(1.12, 1, .99); };
-  visor(.1615, steel, 1.09, .97, 1.13);
-  visor(.1632, glass, 1.02, 1.02, 1.03);
+  const soft = (r, len, m, y, p) => mesh(new THREE.CapsuleGeometry(r, len, 16, 40), m, 0, y, 0, p);
+  // body: one smooth egg
+  const body = [[0, -.02], [.09, -.005], [.145, .07], [.176, .2], [.186, .34], [.174, .48], [.142, .6], [.095, .675], [.045, .708], [0, .715]];
+  const egg = mesh(new THREE.LatheGeometry(new THREE.SplineCurve(body.map(q => new THREE.Vector2(...q))).getPoints(64), 72), shell, 0, 0, 0, hips);
+  egg.scale.z = .8;
+  // head: a soft oval with a dark face and two eyes
+  const collar = mesh(new THREE.TorusGeometry(.062, .007, 16, 64), accent, 0, -.128, 0, head); collar.rotation.x = HALF;
+  const skull = mesh(new THREE.SphereGeometry(.162, 64, 48), shell, 0, .012, 0, head); skull.scale.set(1.14, .96, 1);
+  const face = mesh(new THREE.SphereGeometry(.1635, 64, 32, HALF - .9, 1.8, 1.12, .86), glass, 0, .012, 0, head); face.scale.set(1.14, .96, 1);
   const eyes = [-1, 1].map(s => {
-    const g = group(head, s * .056, .03, .1605); g.rotation.y = s * .35;
-    cap(.017, .016, glow, 0, 0, 0, g).scale.z = .3; return g;
+    const g = group(head, s * .05, .022, .162); g.rotation.y = s * .31;
+    mesh(new THREE.CapsuleGeometry(.0135, .016, 8, 20), glow, 0, 0, 0, g).scale.z = .25; return g;
   });
-  const smile = ring(.024, .0036, glow, 0, -.018, .1645, head, 1.7); smile.rotation.z = Math.PI * 1.5 - .85;
-  for (const s of [-1, 1]) {
-    tube(.056, .056, .03, steel, s * .178, .015, 0, head).rotation.z = HALF;
-    tube(.043, .043, .03, dark, s * .197, .015, 0, head).rotation.z = HALF;
-    ring(.027, .0055, glow, s * .213, .015, 0, head).rotation.y = HALF;
-  }
-  tube(.012, .018, .025, steel, 0, .177, 0, head);
-  tube(.004, .005, .065, steel, 0, .215, 0, head);
-  ball(.017, glow, 0, .255, 0, head);
-  // arms
-  arms.forEach((a, i) => {
-    const s = i ? 1 : -1;
-    ball(.05, dark, 0, 0, 0, a.sh);
-    const pad = mesh(new THREE.SphereGeometry(.082, 48, 24, 0, Math.PI * 2, 0, Math.PI * .62), shell, s * .016, 0, 0, a.sh); pad.rotation.z = -s * .75;
-    tube(.038, .038, .02, steel, s * .083, .012, 0, a.sh).rotation.z = HALF;
-    tube(.022, .022, .022, accent, s * .09, .012, 0, a.sh).rotation.z = HALF;
-    tube(.026, .024, .24, dark, 0, -.16, 0, a.sh);
-    cap(.045, .075, shell, 0, -.16, 0, a.sh);
-    flat(.045, .004, accent, -.125, a.sh);
-    // elbow axle
-    tube(.033, .033, .098, dark, 0, 0, 0, a.el).rotation.z = HALF;
-    for (const e of [-1, 1]) tube(.02, .02, .012, steel, e * .054, 0, 0, a.el).rotation.z = HALF;
-    tube(.052, .036, .17, shell, 0, -.125, 0, a.el);
-    flat(.051, .005, accent, -.045, a.el);
-    part(.024, .1, .008, accent, 0, -.12, .044, a.el, .003);
-    tube(.03, .03, .055, dark, 0, -.235, 0, a.el);
-    for (const y of [-.222, -.248]) flat(.031, .0045, steel, y, a.el);
-    // hand: palm, three two-part fingers and a thumb
-    part(.07, .052, .036, shell, 0, -.012, 0, a.hand, .014);
-    part(.04, .024, .006, accent, 0, -.008, .019, a.hand, .002);
-    for (let f = -1; f <= 1; f++) {
-      ball(.0105, steel, f * .023, -.043, .003, a.hand);
-      cap(.0095, .018, dark, f * .023, -.06, .005, a.hand);
-      ball(.0085, steel, f * .023, -.076, .007, a.hand);
-      cap(.0085, .014, dark, f * .023, -.089, .012, a.hand).rotation.x = -.35;
-    }
-    ball(.012, steel, -s * .038, -.016, .01, a.hand);
-    cap(.0105, .028, dark, -s * .052, -.038, .016, a.hand).rotation.z = -s * .65;
+  // arms: two smooth segments and a round hand
+  arms.forEach(a => {
+    soft(.04, .2, shell, -.15, a.sh);
+    soft(.036, .17, shell, -.125, a.el);
+    mesh(new THREE.SphereGeometry(.043, 40, 28), accent, 0, -.012, 0, a.hand);
   });
   return { eyes };
 }
@@ -487,7 +467,53 @@ scene.traverse(o => { if (!o.isMesh) return; const c = o.material.color && o.mat
   if (o.material === deskTopM) o.material = PB(0xffffff, .38, 0, wood, .5);
   if (o.material === deskM) o.material = PB(0x2b2f38, .5, .3, paint);
   if (c === C.wall || c === C.wallBack) o.material = PB(c, .9, 0, paint, .15); });
-floor.material = PB(0xffffff, .28, .25, circuitTex, .5);
+
+const carpetTex = ctex(1024, 1024, (g, w, h) => {
+  const T = w / 4;
+  for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 4; tx++) {
+    const k = hash(tx * 7 + ty * 31), base = 92 + Math.floor(k * 10), across = (tx + ty) % 2;
+    g.fillStyle = `rgb(${base},${base + 3},${base + 8})`; g.fillRect(tx * T, ty * T, T, T);
+    for (let i = 0; i < 1500; i++) {  // pile: short strokes in the tile's direction
+      const x = tx * T + hash(i * 3.1 + tx * 97 + ty * 13) * (T - 8), y = ty * T + hash(i * 5.7 + tx * 11 + ty * 89) * (T - 8);
+      const v = base + (hash(i * 9.3 + tx + ty * 5) - .5) * 46;
+      g.fillStyle = `rgb(${v},${v + 3},${v + 9})`; g.fillRect(x, y, across ? 8 : 3, across ? 3 : 8);
+    }
+    g.strokeStyle = "rgba(20,22,28,.45)"; g.lineWidth = 2; g.strokeRect(tx * T + 1, ty * T + 1, T - 2, T - 2);
+  }
+});
+carpetTex.wrapS = carpetTex.wrapT = THREE.RepeatWrapping; carpetTex.repeat.set(4.5, 4.5); carpetTex.anisotropy = 8;  // tiles about 0.5 wide
+floor.geometry = new THREE.PlaneGeometry(9, 9);
+floor.material = PB(0xffffff, .97, 0, carpetTex, .25);
+floorRing.visible = false;
+for (const wl of [backWall, sideWallL, sideWallR]) { wl.scale.y = 1.5; wl.position.y = 2.4; }  // no gap above in wide shots
+// lively office wall: warm paint, a daylight window, a book shelf, plants, a clock and framed prints
+backWall.material = PB(0xcfc4b0, .92, 0, null, .2);
+sideWallL.material = PB(0x3f8f8a, .9, 0, null, .2); sideWallR.material = PB(0xd9854f, .9, 0, null, .2);
+const flat = hex => new THREE.MeshBasicMaterial({ color: hex, toneMapped: false });
+const white = PB(0xf1eee8, .5, 0, null, .3), oak = PB(0xb98757, .6, 0, null, .3), pot = PB(0xc8643c, .7, 0, null, .3), leaf = PB(0x3f8f4e, .6, 0, null, .3), leaf2 = PB(0x66ad5a, .6, 0, null, .3);
+const sky = ctex(512, 640, (g, w, h) => { const s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, "#6fb6ee"); s.addColorStop(1, "#dff1fb"); g.fillStyle = s; g.fillRect(0, 0, w, h);
+  g.fillStyle = "rgba(255,255,255,.85)"; [[120, 130, 60], [190, 140, 46], [360, 230, 54], [420, 240, 36]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+  for (let i = 0; i < 9; i++) { const bh = 110 + hash(i + 3) * 190; g.fillStyle = i % 2 ? "#8aa3bd" : "#7690ac"; g.fillRect(i * 60 - 8, h - bh, 56, bh);
+    g.fillStyle = "#e8f3ff"; for (let y = h - bh + 16; y < h - 16; y += 34) for (let x = 6; x < 40; x += 18) g.fillRect(i * 60 - 8 + x, y, 9, 15); } });
+const win = (x, y) => { mesh(new THREE.PlaneGeometry(.86, 1.08), new THREE.MeshBasicMaterial({ map: sky, toneMapped: false }), x, y, -2.79, scene, false);
+  for (const sy of [-1, 0, 1]) box(.94, .04, .06, white, x, y + sy * .55, -2.77, scene, .006);
+  for (const sx of [-1, 0, 1]) box(.04, 1.14, .06, white, x + sx * .45, y, -2.77, scene, .006); };
+win(-2.2, 1.85); win(2.2, 1.85);
+const plant = (x, y, z, s) => { const g = group(scene, x, y, z); g.scale.setScalar(s);
+  mesh(new THREE.CylinderGeometry(.11, .085, .2, 32), pot, 0, .1, 0, g);
+  for (let i = 0; i < 16; i++) { const a = i * 2.4, r = .03 + hash(i + 2) * .11, l = mesh(new THREE.SphereGeometry(.075, 20, 14), i % 3 ? leaf : leaf2, Math.cos(a) * r, .26 + hash(i + 9) * .3, Math.sin(a) * r, g);
+    l.scale.set(.55, 1.25, .3); l.rotation.set(Math.sin(a) * .6, a, Math.cos(a) * .6); } };
+plant(-2.45, 0, -2.45, 1.7); plant(2.45, 0, -2.45, 1.7);
+for (const [sx, sy] of [[-1.05, 2.3], [1.05, 2.3]]) {  // shelves above the permission tiles
+  box(.9, .035, .2, oak, sx, sy, -2.7, scene, .008);
+  const cols = [0x3b6fd4, 0xe2574c, 0xf2b134, 0x3fa66b, 0x7a5cc7, 0xf1eee8];
+  for (let i = 0; i < 7; i++) { const h = .17 + hash(i + sx * 5) * .09; box(.045, h, .14, PB(cols[(i + (sx > 0 ? 2 : 0)) % 6], .65, 0, null, .2), sx - .34 + i * .052, sy + .018 + h / 2, -2.69, scene, .006); }
+  plant(sx + .24, sy + .018, -2.69, .55); }
+const clock = group(scene, 0, 2.45, -2.77);
+mesh(new THREE.CylinderGeometry(.2, .2, .04, 48), PB(0x2b2f38, .4, .4, null, .4), 0, 0, 0, clock).rotation.x = PI / 2;
+mesh(new THREE.CircleGeometry(.175, 48), flat(0xf7f5ef), 0, 0, .022, clock, false);
+for (const [len, ang] of [[.09, 1.05], [.135, -1.05]]) { const h = group(clock, 0, 0, .028); h.rotation.z = ang; box(.012, len, .006, flat(0x23262d), 0, len / 2, 0, h, .002); }
+
 // glass cage and hero props
 SANDBOX.children.filter(o => o !== cage).forEach(o => o.visible = false); // flat folder and the solid-triangle outline
 cage.material = new THREE.MeshPhysicalMaterial({ color: 0xbfe9ff, roughness: .04, metalness: 0, transparent: true, opacity: .07, depthWrite: false, envMap: REALENV, envMapIntensity: .5 });
@@ -520,7 +546,7 @@ real.padlock({ y: .03, z: -.02, to: SPEND }).scale.setScalar(.45);
 AGENT.traverse(o => { if (o.isMesh && o.material === cyanM) o.material = cyanM; });
 cyanM.roughness = .3; cyanM.metalness = .55; cyanM.emissive = new THREE.Color(0x052a32); cyanM.userData.env = .6;
 const rob = dressRobot({ hips: aHips, chest: aChest, head: aHead, arms: aArms, accent: cyanM, keep: aSash });
-aSash.position.set(.135, -.19, .135); aSash.rotation.y = .5;
+aSash.position.set(.075, -.17, .14); aSash.rotation.y = .3; aSash.material = new THREE.MeshBasicMaterial({ visible: false });  // only the badge on the body
 // reflections and soft shadows on every lit surface
 scene.traverse(o => { if (!o.isMesh || !o.material.isMeshStandardMaterial) return;
   if (!o.material.envMap) { o.material.envMap = REALENV; o.material.envMapIntensity = o.material.userData.env ?? .35; }
@@ -564,8 +590,17 @@ laptop.position.y = -.07 - lb.min.y;
 const lapG = group(TERM, 0, -.07, 0); lapG.scale.setScalar(.72);  // fit the close shot
 laptop.position.y += .07; lapG.add(laptop);  // group origin is at desk height
 
+ALLOW.position.set(0.665, 1.14, -1.2);
+box(.03, .06, .02, M(0x3a3f4e), 0, -.175, -.004, ALLOW, .004);
+box(.12, .014, .07, M(0x3a3f4e), 0, -.205, 0, ALLOW, .004);
+
+const logoImg = new Image(); logoImg.src = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTU0MCIgaGVpZ2h0PSI0MjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAtNzYgMzg1IDEwNSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJpbnlhLnR2Ij4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCAtNjYpIHNjYWxlKDEuMTMpIj4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0NjNjNCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xNiA1TDMyIDMwTTQ4IDVMMjIgNDciLz4KICAgIDxyZWN0IHg9IjQiIHk9IjE3IiB3aWR0aD0iNTYiIGhlaWdodD0iNDIiIHJ4PSIxMyIgZmlsbD0iIzE0NjNjNCIvPgogICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjciIGQ9Ik0yMy43IDE3TDMyIDMwTTQwLjUgMTdMMjIgNDciLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0zMiAzMEwzMC42IDMyLjJNMjIgNDdMMjIuMSA0Ni45Ii8+CiAgPC9nPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjZjRmN2ZiIiBkPSJNODggLTQ0VjBNODggLTY1Vi02NC45TTExMCAwVi00NE0xMTAgLTI0YTE4IDIwIDAgMCAxIDM2IDBWME0xNjcgLTQ0Vi0yNGExOCAyMCAwIDAgMCAzNiAwVi00NE0yMDMgLTQ0VjRhMTggMTggMCAwIDEtMzIgMTFNMjY1IC00NFYwTTI2NSAtMjJhMjAgMjIgMCAxIDAtNDAgMGEyMCAyMiAwIDEgMCA0MCAwIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiM0ZjlkZmYiIGQ9Ik0yODUgMFYtLjFNMzExIC02MlYtMTRxMCAxNCAxNCAxNGgzTTMwMyAtNDRoMjVNMzQzIC00NEwzNjAgMEwzNzcgLTQ0Ii8+Cjwvc3ZnPgo="; await logoImg.decode();
+const logoTex = ctex(1540, 420, g => g.drawImage(logoImg, 0, 0, 1540, 420)); logoTex.anisotropy = 8;
+const brand = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .3), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, toneMapped: false }));
+brand.position.set(0, .36, -.593); scene.add(brand);
+
 // ---------- timing windows (fix lifespans; "once added, stays for the rest of the reel")
-const T_TERM_IN = E.write - .15, T_TERM_OUT = E.takeshell + 1.1, T_ALLOW_IN = E.takeshell + 1.15;
+const T_TERM_IN = E.write - .15, T_TERM_OUT = E.takeshell + 1.1, T_ALLOW_IN = E.takeshell + 1.42;
 const T_CARD_IN = E.until - .2, T_CARD_OUT = E.removecard + .75, T_SPEND_IN = E.removecard + .8;
 const T_CHAIN_IN = E.onecred - .1, T_CHAIN_OUT = E.swaptoken + .85, T_VAULT_IN = E.swaptoken + .9;
 const T_GLOBE_FULL_END = E.cutnetwork + 1.0, T_EXT_OUT = E.cutnetwork + 1.0;
@@ -592,13 +627,13 @@ function expr(t) {
 }
 
 function updateBoard(t) {
-  setSlot(0, t > E.sofolder + .3 ? "green" : "green");
-  setSlot(3, t > T_CARD_OUT ? "red" : "green");
-  // all six pulse in sequence on "check every box"
-  SLOT_KEY.forEach((k, i) => { const a = E.check + i * .42; const p = bump(t, a, a + .5, .2); boardSlots[i].g.scale.setScalar(1 + p * .22); });
-  const narrow = [[0, E.sofolder + .4], [1, E.takeshell + 1.2], [2, E.cutnetwork + 1.1], [4, E.wipemem + 1.2], [5, E.swaptoken + 1.0]];
-  narrow.forEach(([i, tt]) => { const u = sm(tt, tt + .4, t); boardSlots[i].plate.scale.set(1, lerp(1, .4, u), 1); boardSlots[i].plate.position.y = lerp(0, -.09, u); });
-  const cardU = sm(T_CARD_OUT, T_CARD_OUT + .3, t); if (cardU > 0 && boardSlots[3].drawn !== "red") setSlot(3, "red");
+  const narrow = { 0: E.sofolder + .4, 1: E.takeshell + 1.2, 2: E.cutnetwork + 1.1, 4: E.wipemem + 1.2, 5: E.swaptoken + 1.0 };
+  SLOT_KEY.forEach((k, i) => {
+    const state = i === 3 ? (t > T_CARD_OUT ? "red" : "green") : (t > narrow[i] ? "lim" : "green");
+    setSlot(i, state);
+    const a = E.check + i * .42, change = i === 3 ? T_CARD_OUT : narrow[i];  // pulse on the check, and again when it changes
+    boardSlots[i].g.scale.setScalar(1 + bump(t, a, a + .5, .2) * .22 + bump(t, change - .1, change + .45, .2) * .14);
+  });
 }
 
 function updateSandbox(t) {
@@ -761,7 +796,7 @@ O(lab("STILL HAS A SHELL", "yel"), E.butshell, E.wrongmove - .05, A(() => TERM.p
 O(`<div class="stamp">WRONG MOVE</div>`, E.wrongmove, E.deletes - .05, FX(540, 420), { slam: 1, rot: 7 });
 O(mx("TABLE DELETED", "red"), E.deletes, E.shelldoesnt - .1, A(() => DB.position.clone().add(V(0, .2, 0)), -20));
 // beat 12-13: fix #2 allowlist
-O(mk("5 APPROVED ACTIONS ONLY", "green"), E.noraw, E.allowlist + .1, FX(540, 300));
+O(mk("5 APPROVED ACTIONS ONLY", "green"), E.noraw, E.allowlist + .1, FX(540, 990));
 O(`<div class="lab big"><small>THAT'S THE</small>ALLOWLIST</div>`, E.allowlist + .1, E.bigmistake - .1, A(() => ALLOW.position.clone().add(V(0, .5, 0)), -20));
 // beat 14-15: big mistake, network
 O(`<div class="stamp">BIG MISTAKE</div>`, E.bigmistake, E.leftconnected + 1.0, FX(540, 600), { slam: 1, rot: -7 });
