@@ -10,6 +10,8 @@ a person checks before planning or research, not research scratch output.
 - `carousels.md` - every carousel and carousel idea in one table.
 - `schedule/ig-reels.md` - the weekly reel posting slots (IST).
 - `schedule/carousel.md` - the weekly carousel posting slots (IST).
+- `schedule/youtube-shorts.md` - the weekly YouTube Shorts slots (IST).
+- `youtube-shorts.md` - the Shorts upload queue with publish dates and details.
 
 Research notes, reel breakdowns and format reverse-engineering stay under
 `docs/research/build-up-shorts/`. This folder is the settled reference those
