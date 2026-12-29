@@ -1,0 +1,7 @@
+TITLE
+Why AI Agents Cost So Much to Run
+
+DESCRIPTION
+AI agents cost more than a single question because every step sends the whole history again. See how caching, trimming and limits keep the bill down.
+
+#AIAgents #AICoding #Shorts

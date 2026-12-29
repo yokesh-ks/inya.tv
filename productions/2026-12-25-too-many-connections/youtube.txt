@@ -1,0 +1,7 @@
+TITLE
+Too Many Connections: Why Your Database Says No
+
+DESCRIPTION
+Too many connections is the error your database shows when the crowd uses up every line. See what a pooler does, why slow queries matter and when to add a copy.
+
+#Database #Postgres #Shorts

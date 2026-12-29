@@ -1,0 +1,7 @@
+TITLE
+Why Your Cloud Bill Jumps When Your App Is Free
+
+DESCRIPTION
+A surprise cloud bill can start on a free tier once people use your app. See where downloads, logs and database copies add up and how to cap them.
+
+#CloudComputing #DevOps #Shorts

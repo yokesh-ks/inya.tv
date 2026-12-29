@@ -1,0 +1,7 @@
+TITLE
+AI Agent Skills: Read Them Before You Install
+
+DESCRIPTION
+AI agent skills are pages of instructions that your agent will follow. See why a scanner can miss a bad line and what to check before you install one.
+
+#AIAgents #CyberSecurity #Shorts

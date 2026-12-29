@@ -1,0 +1,7 @@
+TITLE
+Cloud Outage: Don't Run Your App in One Zone
+
+DESCRIPTION
+A cloud outage can take your app down if it lives in only one data centre zone. See what happened in May 2026 and how a second zone and a drill help.
+
+#AWS #DevOps #Shorts

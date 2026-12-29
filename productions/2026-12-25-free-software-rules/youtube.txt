@@ -1,0 +1,7 @@
+TITLE
+Why Open Source Licences Keep Changing
+
+DESCRIPTION
+Open source licences can change between one version and the next. See why some database makers tighten the rules and what to check before you upgrade.
+
+#OpenSource #Database #Shorts

@@ -1,0 +1,7 @@
+TITLE
+Why Banks Still Run COBOL-Era Code
+
+DESCRIPTION
+Some banks still run code written decades ago, so why not rewrite it? See how teams move legacy code across one small proven piece at a time.
+
+#COBOL #LegacyCode #Shorts

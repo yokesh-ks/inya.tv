@@ -1,0 +1,7 @@
+TITLE
+API Key Leaked? Never Put a Secret Key in Your Website
+
+DESCRIPTION
+An API key in your website code can be read by any visitor and used on your bill. See where the key belongs and what to do if it has already leaked.
+
+#WebDevelopment #CyberSecurity #Shorts

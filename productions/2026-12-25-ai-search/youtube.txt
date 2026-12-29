@@ -1,0 +1,7 @@
+TITLE
+How AI Search Finds One Page in a Million
+
+DESCRIPTION
+How does AI search find the right page when your whole library won't fit in the chat? Follow the text as it is cut into pieces, turned into numbers and ranked.
+
+#AISearch #RAG #Shorts

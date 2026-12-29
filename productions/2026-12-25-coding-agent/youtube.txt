@@ -1,0 +1,7 @@
+TITLE
+How Does an AI Coding Agent Actually Work?
+
+DESCRIPTION
+An AI coding agent is built on a model that can only write text. See the tools, loop, memory, tests and limits that let it work on your code.
+
+#AICoding #AIAgents #Shorts

@@ -1,0 +1,7 @@
+TITLE
+Prompt Injection: Your AI Email Assistant's Weak Spot
+
+DESCRIPTION
+Prompt injection is when words in an email look like your orders to an AI assistant. See what a stranger's message can ask it to do and how to limit the damage.
+
+#PromptInjection #CyberSecurity #Shorts

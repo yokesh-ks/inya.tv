@@ -1,0 +1,7 @@
+TITLE
+Supply Chain Attack: Guard Your Signing Key
+
+DESCRIPTION
+A supply chain attack can reach your signing key through the build robot's own job file. See how a vault, approvals and protected branches keep it out of reach.
+
+#DevOps #CyberSecurity #Shorts

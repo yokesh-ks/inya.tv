@@ -1,0 +1,7 @@
+TITLE
+How a Robot Learns to Pick Up a Box
+
+DESCRIPTION
+How does a robot learn to pick up a box without crushing it? Add cameras, touch sensors, a model, practice and safety stops one at a time.
+
+#Robotics #AI #Shorts

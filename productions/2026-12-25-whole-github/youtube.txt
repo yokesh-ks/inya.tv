@@ -1,0 +1,7 @@
+TITLE
+Never Give Your AI Your Whole GitHub Token
+
+DESCRIPTION
+A GitHub token that covers everything lets one poisoned issue lead your AI assistant into private code. See how to shrink what the token can do.
+
+#GitHub #AIAgents #Shorts

@@ -1,0 +1,7 @@
+TITLE
+How AI Chatbots Handle Millions of Users at Once
+
+DESCRIPTION
+An AI chatbot has to handle millions of users when one chip answers one person. See how batching, caching, routing and streaming keep the line moving.
+
+#AI #SystemDesign #Shorts

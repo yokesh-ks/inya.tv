@@ -1,0 +1,7 @@
+TITLE
+What Is Serverless? There Is Still a Server
+
+DESCRIPTION
+What is serverless, if there is still a server underneath? Look through the layers from hardware to sealed box, runtime and router, and see why cold starts happen.
+
+#Serverless #CloudComputing #Shorts

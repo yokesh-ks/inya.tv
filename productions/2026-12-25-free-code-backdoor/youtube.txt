@@ -1,0 +1,7 @@
+TITLE
+The XZ Backdoor: Who Is Checking Free Code?
+
+DESCRIPTION
+The XZ backdoor reached free code that many people assumed someone was checking. Follow how one tired maintainer got a new helper, and what you can do about your own dependencies.
+
+#OpenSource #CyberSecurity #Shorts

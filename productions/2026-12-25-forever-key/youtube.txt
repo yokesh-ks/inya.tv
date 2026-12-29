@@ -1,0 +1,7 @@
+TITLE
+CI/CD Secrets: Never Give a Build a Forever Key
+
+DESCRIPTION
+CI/CD secrets that never expire keep working long after they leak. See how to give your build pipeline a short pass for one job and one place.
+
+#DevOps #CloudSecurity #Shorts

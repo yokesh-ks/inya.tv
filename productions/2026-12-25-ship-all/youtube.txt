@@ -1,0 +1,7 @@
+TITLE
+Cloudflare Outage: Never Deploy to Every Server at Once
+
+DESCRIPTION
+The February 2026 Cloudflare outage shows why you should not deploy a change everywhere at once. See how input checks, small rollouts and rollback help.
+
+#DevOps #Cloudflare #Shorts

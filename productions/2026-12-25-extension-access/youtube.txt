@@ -1,0 +1,7 @@
+TITLE
+Browser Extension Permissions: Read Every Website?
+
+DESCRIPTION
+Browser extension permissions such as reading all your sites can reach your bank page and email. See how to take that access back and what to remove.
+
+#CyberSecurity #Privacy #Shorts

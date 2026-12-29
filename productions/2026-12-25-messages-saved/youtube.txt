@@ -1,0 +1,7 @@
+TITLE
+Harvest Now, Decrypt Later: The Quantum Threat
+
+DESCRIPTION
+Harvest now, decrypt later means someone copies your locked message today and waits. See why quantum computers matter and what developers can start changing.
+
+#QuantumComputing #Encryption #Shorts

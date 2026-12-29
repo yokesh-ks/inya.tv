@@ -1,0 +1,7 @@
+TITLE
+System Design: Your App Just Got a Million Users
+
+DESCRIPTION
+System design gets real when your one-server app has a million users. Add load balancers, caches, queues and database copies only as each part fills up.
+
+#SystemDesign #Programming #Shorts

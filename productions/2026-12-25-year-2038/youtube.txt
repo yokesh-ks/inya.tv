@@ -1,0 +1,7 @@
+TITLE
+The Year 2038 Problem: When Computer Time Runs Out
+
+DESCRIPTION
+The year 2038 problem happens when a small box that counts seconds fills up. See why some dates could jump back to 1901 and what to check now.
+
+#Programming #Year2038 #Shorts

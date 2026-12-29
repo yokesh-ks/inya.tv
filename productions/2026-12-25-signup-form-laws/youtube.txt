@@ -1,0 +1,7 @@
+TITLE
+GDPR Basics: Your Signup Form Comes With Laws
+
+DESCRIPTION
+A signup form that collects email addresses means you hold personal data, and many places have laws about it. See what to tell people, keep and delete.
+
+#GDPR #WebDevelopment #Shorts

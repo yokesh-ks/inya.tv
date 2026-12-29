@@ -1,0 +1,7 @@
+TITLE
+Never Give Your AI Agent Full Access on Day One
+
+DESCRIPTION
+You give a new AI agent full access on day one. It reads your files, writes code and can spend your money. Here's how to cut that access down, one permission at a time.
+
+#AIAgents #CyberSecurity #Shorts

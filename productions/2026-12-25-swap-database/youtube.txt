@@ -1,0 +1,7 @@
+TITLE
+Zero Downtime Database Migration, Step by Step
+
+DESCRIPTION
+A zero downtime database migration keeps orders coming in while you move the data. See how dual writes, backfill, comparison and a way back fit together.
+
+#Database #DevOps #Shorts

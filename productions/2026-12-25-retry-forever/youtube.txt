@@ -1,0 +1,7 @@
+TITLE
+Exponential Backoff: Never Let Your App Retry Forever
+
+DESCRIPTION
+Exponential backoff stops failed requests from piling up on a struggling server. See why retrying at once can keep it down, and how delays and limits help.
+
+#SystemDesign #DevOps #Shorts

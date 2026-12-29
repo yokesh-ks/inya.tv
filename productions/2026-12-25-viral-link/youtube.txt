@@ -1,0 +1,7 @@
+TITLE
+Why Does a Website Crash When It Goes Viral?
+
+DESCRIPTION
+A website can crash from traffic when one viral link sends thousands of people at once. See how saved pages, a content delivery network and limits help.
+
+#WebDevelopment #SystemDesign #Shorts
