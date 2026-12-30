@@ -74,6 +74,23 @@ productions/<date>-<slug>/
     snaps/round1/  snaps/round2/  …              # review contact-sheets per pass
 ```
 
+## Models, labels and framing
+
+- **Real shapes, toon finish.** A laptop has keys, a safe has a door and dial, a character has a face. Keep toon colours and outlines, with real-world object colours. Use `assets/toon3d/` first.
+- **Countable things match the narration** and are all visible: "5 approved actions" shows five ticks.
+- **Nothing sits sunk into a surface** or hidden behind a character.
+- **Labels read on a phone:** about 60 px, 76 px for part names. A short list ("1 task · 1 key · 1 expiry") is separate chips that light up as each is spoken.
+- **The camera and the prop arrive before** the word or stamp they illustrate, so no shot is empty.
+- **Keep the subject above the caption line**, and light it softly enough that bright colours don't blow out.
+
+## Outro
+
+Every finished video ends on the 3 s card: inya.tv logo, "Thanks for watching", "Like & share". After delivery run `python3 scripts/add_outro.py productions/<date>-<slug>`, unless the scene already draws its own outro. It adds 3 s, so keep the video under 77 s. The original is kept in `work/before_outro/`.
+
+## Changing a finished video
+
+Edit its existing files; don't start a second copy. Back up the final `.mp4` and the files you will change first. Check stills of every changed moment before the full render.
+
 ## Review checklist (run on the snapshots before rendering)
 - [ ] Line 1 is a naive setup that's obviously not enough, and the first "But…" lands by ~4 s
 - [ ] Every problem is a *picture* (you can freeze-frame it), and every fix *appears in the world* on its word
@@ -90,4 +107,6 @@ productions/<date>-<slug>/
 - [ ] Every frame has motion (breathing, wiggles, ripples, drifting smoke)
 - [ ] Captions small and one word at ~60% height; labels chunky and on the object; numbers show both units (85°F / 29°C)
 - [ ] Our logo sits where planned (on the table if it fits), readable in at least one shot and clear of captions and labels; no watermark overlay
+- [ ] Props have real shapes and colours; counts match the narration; nothing is sunk or hidden
+- [ ] Labels are phone-sized and overlap no other label, caption or face; no shot waits empty for its prop
 - [ ] Voice from 0.00 s to the last frame; music bed ~16 dB under the voice; SFX on every pop
