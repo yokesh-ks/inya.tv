@@ -1,8 +1,8 @@
 // ================= THE PRICE OF ONE AI CHIP: one workshop world =================
 const SKY = new THREE.Color(0xcfe9f4), DUSK = new THREE.Color(0xf6dcc0);
 scene.fog = new THREE.Fog(SKY.getHex(), 22, 55);
-const hemi = new THREE.HemisphereLight(0xffffff, 0x9a90a8, 1.55); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xfff2d8, 1.45); key.position.set(-3, 7, 5); scene.add(key);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x9a90a8, 1.3); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff6e6, 1.25); key.position.set(-3, 7, 5); scene.add(key);
 
 const grp = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 const cyl = (rt, rb, h, mat, x, y, z, parent = scene, ol = true, s = 18) => mesh(new THREE.CylinderGeometry(rt, rb, h, s), mat, x, y, z, parent, ol);
@@ -24,6 +24,8 @@ const CLOUDS = [[-6, 6.5, -12], [4, 8.6, -13], [8, 5.4, -10]].map(([x, y, z]) =>
 // ---------- hero: the silicon square with a face
 cyl(.95, 1.05, .34, M(0x8d86b8), 0, .17, 0, scene, true, 36);
 cyl(.99, .99, .06, M(0xf4f0ff), 0, .37, 0, scene, true, 36);
+box(.9, .27, .04, M(0x1b1c21), 0, .18, 1.04, scene, .012);
+mesh(new THREE.PlaneGeometry(.82, .224), BASIC(0xffffff, { map: ctex(1540, 420, g => g.drawImage(logo, 0, 0, 1540, 420)), transparent: true }), 0, .18, 1.066, scene, false);
 const BASE = grp(0, .44, 0);
 box(1.75, .09, 1.2, M(0x2f9e6e), 0, 0, 0, BASE, .03);
 for (let i = 0; i < 17; i++) box(.05, .03, .09, M(0xffcf3f), -.8 + i * .1, -.01, .64, BASE, 0, false);
@@ -140,8 +142,7 @@ const SLABS = Array.from({ length: 20 }, (_, i) => { const mat = new THREE.MeshT
 
 // ---------- rented racks
 const RENT = grp(3.1, 0, 1.55);
-box(.62, 1.25, .42, M(0x55607e), 0, .63, 0, RENT, .05);
-const LEDS = []; for (let j = 0; j < 7; j++) { box(.48, .1, .02, M(0x2e344a), 0, .2 + j * .15, .215, RENT, 0, false); LEDS.push(box(.04, .04, .02, BASIC(0x6dff9a), .18, .2 + j * .15, .23, RENT, 0, false)); }
+const rentRack = build("ServerRack", { shadow: false }); rentRack.scale.setScalar(2.5); RENT.add(rentRack);
 const clockTex = ctex(160, 160, (g, w, h, a = 0) => { g.clearRect(0, 0, w, h); g.fillStyle = "#fffdf4"; g.strokeStyle = "#1d1a1f"; g.lineWidth = 10; g.beginPath(); g.arc(80, 80, 70, 0, 7); g.fill(); g.stroke(); g.lineCap = "round"; g.beginPath(); g.moveTo(80, 80); g.lineTo(80 + Math.sin(a) * 52, 80 - Math.cos(a) * 52); g.moveTo(80, 80); g.lineTo(80 + Math.sin(a / 12) * 34, 80 - Math.cos(a / 12) * 34); g.stroke(); });
 mesh(new THREE.PlaneGeometry(.46, .46), BASIC(0xffffff, { map: clockTex, transparent: true }), 0, 1.6, .1, RENT, false);
 const renter = person(2.45, 1.75, 0xb98cff, .5);
@@ -250,7 +251,7 @@ function updateWorld(t) {
   pop(RENT, t, E.rent - .5); pop(renter.g, t, E.rent - .3);
   redraw(clockTex, t * 4); clockTex.needsUpdate = true;
   renter.arms[1].rotation.x = -1.6 + Math.sin(t * 6) * .3;
-  LEDS.forEach((l, j) => l.material.color.setHex(Math.sin(t * 6 + j * 1.7) > -.2 ? 0x6dff9a : 0x2a6a44));
+  
 
   BIG.forEach((b, i) => { pop(b.g, t, E.biggest - .2 + i * .25); pop(b.chip, t, E.own - .2 + i * .25); b.chip.rotation.y = t * .7; });
   pop(SEED, t, E.begins - .5);
@@ -320,7 +321,7 @@ const tag = txt => `<div class="pill tag">${txt}</div>`;
 const name = (top, txt) => `<div class="lab big"><small>${top}</small>${txt}</div>`;
 const stamp = txt => `<div class="stamp" style="color:#c92a2a;border-color:#c92a2a">${txt}</div>`;
 const badge = (b, s) => `<div class="badge"><b>${b}</b><span>${s}</span></div>`;
-const TOP = FX(540, 395), LOW = FX(540, 1305);
+const TOP = FX(540, 395), LOW = FX(540, 1190);
 
 O(mk("AN AI CHIP?", "green"), .15, E.square - .1, TOP);
 O(lab("A SQUARE OF SILICON", "cyan wide"), E.square, E.barely - .6, TOP);
@@ -362,8 +363,8 @@ O(tag("LAST QUARTER \u00B7 $1"), E.lastq - .45, E.cents75 - .2, LOW);
 O(badge("\u2248 75\u00A2", "LEFT AFTER MAKING THE PRODUCTS"), E.cents75, E.running - .2, LOW);
 O(lab("RESEARCH \u00B7 RUNNING \u00B7 TAX", "blue wide"), E.running, E.cents56 - .2, LOW);
 O(badge("\u2248 56\u00A2", "STILL PROFIT"), E.cents56, E.rent - .3, LOW);
-O(lab("SO MANY JUST RENT", "cyan wide"), E.rent - .1, E.byhour - .1, LOW);
-O(badge("\u2248 $3 / HOUR", "OLDER H100 CHIP, TYPICAL RATE"), E.byhour, E.biggest + .3, LOW);
+O(lab("SO MANY JUST RENT", "cyan wide"), E.rent - .1, E.byhour - .1, TOP);
+O(badge("\u2248 $3 / HOUR", "OLDER H100 CHIP, TYPICAL RATE"), E.byhour, E.biggest + .3, TOP);
 O(tag("THE BIGGEST BUYERS"), E.biggest + .4, E.own - .1, TOP);
 O(lab("THEIR OWN CHIPS", "yel wide"), E.own, E.begins - .2, TOP);
 O(lab("IT STARTS WITH\u2026", "cyan wide"), E.begins, E.tiny2 - .2, TOP);
@@ -384,7 +385,7 @@ host.render = (t) => {
   if ((host.__n = (host.__n || 0) + 1) <= 3) for (const tx of TEX) tx.needsUpdate = true;
   updateWorld(t);
   const c = camAt(t); const drift = V(Math.sin(t * .37) * .015, Math.sin(t * .29 + 1) * .012, 0);
-  camera.position.copy(c.p).add(drift); camera.fov = c.f; camera.updateProjectionMatrix(); camera.lookAt(c.l);
+  camera.position.copy(c.l.clone().add(c.p.sub(c.l).multiplyScalar(1.15))).add(drift); camera.fov = c.f; camera.updateProjectionMatrix(); camera.lookAt(c.l);
   scene.updateMatrixWorld(true);
   renderer.render(scene, camera);
   updateOverlays(t);
