@@ -26,6 +26,9 @@ await loadModels();   // before the first frame
 </ToonScene>
 ```
 
+A plain three.js scene (no React) imports `loadModels` and `build` from `@toon3d/core/load.js`:
+`scene.add(build("Robot", { color: 0xff9f43 }))`.
+
 ## The .glb files
 
 `models/*.glb` open in Blender or any glTF viewer. They hold shapes, named parts, colours and textures. glTF has no toon shading, so there they look plain: `core/Model.jsx` adds the toon ramp, highlight band, outlines and redrawable textures when it loads them.
@@ -65,8 +68,12 @@ Change the source and export again. A hand edit to a `.glb` is overwritten by th
 | `Envelope` | cream envelope, flat | `flap` |
 | `ExtensionBadge` | red puzzle piece (origin at its centre) | |
 | `PermissionTile` | wall tile (origin at its centre) | `icon`, `state`; `plate` |
-| `Robot` | the agent | `color`, `badge`; `body`, `chest`, `head`, `shoulderL/R`, `elbowL/R`, `badge` |
+| `Robot` | the agent | `color`, `badge`; `body`, `chest`, `head`, `eyes`, `faceScreen`, `shoulderL/R`, `elbowL/R`, `badge` |
 | `Desk` | wooden desk | `logo` (an `Image`; `core/logo-light.svg` suits its dark panel) |
+| `Monitor` | large screen on a stand | `screen` (redraw with `code`, `ok\|TEXT`, `bad\|TEXT`, `info\|TEXT`) |
+| `TestGate` | walk-through gate with a signal lamp | `lamp` |
+| `CheckerBooth` | wooden booth with a red roof | |
+| `Barrier` | stop barrier (origin at the post) | `boom` |
 | `Room` | dark floor and walls (not in the gallery) | |
 
 Every standing model also takes `shadow={false}`.

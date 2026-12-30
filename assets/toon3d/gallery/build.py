@@ -23,7 +23,7 @@ PAGE = """<!doctype html>
 html, body { width:1080px; height:1920px; overflow:hidden; background:#34353b; }
 #root { width:100%; height:100%; position:relative; font-family:Arial,sans-serif; }
 #world, #ovl { position:absolute; left:0; top:0; width:1080px; height:1920px; }
-.name { position:absolute; width:360px; text-align:center; color:#fff; font-weight:700; font-size:28px; }
+.name { position:absolute; width:270px; text-align:center; color:#fff; font-weight:700; font-size:28px; }
 </style>
 </head>
 <body>

@@ -76,7 +76,7 @@ for gi, g in enumerate(groups):
 open(os.path.join(COMP, "captions.html"), "w", encoding="utf-8").write(f'''<template>
 <style>
 #croot {{ position:absolute; inset:0; }}
-.cap {{ position:absolute; left:0; width:{W}px; top:1130px; padding:0 80px; box-sizing:border-box; text-align:center;
+.cap {{ position:absolute; left:0; width:{W}px; top:1390px; padding:0 80px; box-sizing:border-box; text-align:center;
   font-family:'Nunito',sans-serif; font-weight:900; font-size:62px; line-height:1.1; color:#fff; letter-spacing:.2px;
   -webkit-text-stroke:11px #1d1a1f; paint-order:stroke fill; text-shadow:0 6px 0 rgba(29,26,31,.9); }}
 </style>
@@ -128,6 +128,21 @@ head = src.split("// ================= THE PRICE")[0]
 html = head + open(os.path.join(HERE, "scene_body.js"), encoding="utf-8").read()
 open(os.path.join(HERE, "scene_template.html"), "w", encoding="utf-8").write(html)
 html = html.replace("__END__", f"{END:.3f}").replace("__DATA__", json.dumps(dict(E=E, end=END))).replace("__AUDIO__", "\n".join(aud)).replace("__RW__", str(RW)).replace("__RH__", str(RH))
+# the scene script is bundled so it can use the shared models in assets/toon3d
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "assets", "toon3d"))
+import bundle
+m = re.search(r'<script type="module">\n(.*?)</script>', html, re.S)
+body = re.sub(r'^import \* as THREE from "[^"]+";\n', "", m.group(1), flags=re.M)
+entry = os.path.join(HERE, "scene.entry.js")
+open(entry, "w", encoding="utf-8").write(
+    'import * as THREE from "three";\nimport { loadModels, build } from "@toon3d/core/load.js";\n'
+    'import { redraw } from "@toon3d/core/util.js";\nimport logoUrl from "@toon3d/core/logo-light.svg";\n'
+    '(async () => {\nawait loadModels();\nconst logo = new Image(); logo.src = logoUrl; await logo.decode();\n'
+    + body.replace("function redraw(", "function redrawBoard(").replace("redraw(tex, s)", "redrawBoard(tex, s)") + "\n})();\n")
+bundle.bundle(entry, os.path.join(A, "scene.js"))
+html = html[:m.start()] + '<script src="assets/scene.js"></script>' + html[m.end():]
+html = html.replace("</head>", "<style>.lab { font-size:64px !important; } .lab.big { font-size:80px !important; } "
+    ".lab.big small { font-size:46px !important; } .pill { font-size:50px !important; }</style>\n</head>")
 open(os.path.join(VID, "index.html"), "w", encoding="utf-8").write(html)
 print(f"built {END:.1f}s, {len(groups)} caption groups, {len(aud)} audio clips, 3D {RW}x{RH}")
 if missing: print("MISSING SFX:", sorted(missing))

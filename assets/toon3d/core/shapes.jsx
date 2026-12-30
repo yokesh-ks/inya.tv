@@ -2,7 +2,8 @@
 // and the neutral light set.
 import { createContext, forwardRef, useContext, useMemo } from "react";
 import * as THREE from "three";
-import { onorm, outlineMaterial, shadowTexture, textured } from "./materials.js";
+import { outlineMaterial, shadowTexture, textured } from "./materials.js";
+import { edgeFor } from "./edges.js";
 import { PI, V, clamp } from "./util.js";
 
 const Outlines = createContext(null);
@@ -14,13 +15,6 @@ export function ToonScene({ res, children }) {
 }
 
 export const useOutlines = () => useContext(Outlines);
-/** The outline material for a geometry: thinner on small parts. */
-export function edgeFor(geo, outlines) {
-  onorm(geo);
-  geo.computeBoundingSphere();
-  return geo.boundingSphere.radius < .045 ? outlines.thin : outlines.thick;
-}
-
 export const Part = forwardRef(function Part({ geo, mat, ol = true, children, ...props }, ref) {
   const outline = useContext(Outlines);
   const edge = ol && outline ? edgeFor(geo, outline) : null;

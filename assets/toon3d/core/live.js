@@ -1,11 +1,46 @@
 // Textures a video redraws or a model's options change. A .glb holds a still copy; the
 // loader swaps in the canvas again, so redraw(material.map, ...) keeps working.
 import { textured } from "./materials.js";
-import { ctex } from "./util.js";
+import { ctex, hash } from "./util.js";
 
 export const ICONS = { file: "\u{1F4C1}", shell: ">_", network: "\u{1F310}", card: "\u{1F4B3}", memory: "\u{1F9E0}", token: "\u{1F511}" };
 
 const LIVE = {
+  // the agent's expression, over its visor; draws nothing until given a mood
+  face: {
+    size: [360, 176],
+    draw: () => (g, w, h, mood) => {
+      g.clearRect(0, 0, w, h); if (!mood) return;
+      g.strokeStyle = g.fillStyle = "#eaffff"; g.lineWidth = 13; g.lineCap = "round";
+      [132, 228].forEach(x => {
+        g.beginPath();
+        if (mood === "dizzy") { g.moveTo(x - 17, 42); g.lineTo(x + 17, 76); g.moveTo(x + 17, 42); g.lineTo(x - 17, 76); g.stroke(); }
+        else if (mood === "sly") { g.moveTo(x - 22, 56); g.lineTo(x + 22, 66); g.stroke(); }
+        else { g.ellipse(x, 62, mood === "worry" ? 17 : 14, mood === "worry" ? 21 : 24, 0, 0, 7); g.fill(); }
+      });
+      g.beginPath();
+      if (mood === "smile" || mood === "sly") g.arc(180, 100, 30, .3, Math.PI - .3);
+      else if (mood === "o" || mood === "dizzy") g.arc(180, 126, 15, 0, 7);
+      else g.arc(180, 152, 30, Math.PI + .45, 2 * Math.PI - .45);
+      g.stroke();
+    },
+  },
+  // the big code screen: "code", or "bad|TEXT", "ok|TEXT", "info|TEXT"
+  monitor: {
+    size: [420, 272],
+    draw: () => (g, w, h, s = "code") => {
+      const [mode, label] = String(s).split("|");
+      g.fillStyle = mode === "bad" ? "#3a1518" : mode === "ok" ? "#123524" : "#101a26"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#2b3544"; g.fillRect(0, 0, w, 28);
+      ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(18 + i * 24, 14, 7, 0, 7); g.fill(); });
+      if (label) {
+        g.fillStyle = mode === "bad" ? "#ff7b7b" : mode === "ok" ? "#6dff9a" : "#8fdcff";
+        g.font = "900 " + (label.length > 8 ? 60 : 92) + "px Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(label, w / 2, h / 2 + 14); return;
+      }
+      for (let i = 0; i < 7; i++) { g.fillStyle = ["#6dff9a", "#8fdcff", "#ffd84a"][i % 3]; g.fillRect(24 + (i % 3) * 22, 48 + i * 30, 110 + hash(i) * 210, 14); }
+    },
+  },
   tile: {
     size: [160, 160],
     draw: ({ icon = "file", state = "green" }) => (g, w, h, s = state) => {

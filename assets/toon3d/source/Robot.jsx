@@ -1,9 +1,11 @@
 // The agent: a smooth robot with a dark face and two arms. Origin: bottom of the body.
-// Named parts: "chest", "head", "shoulderL", "elbowL", "shoulderR", "elbowR", "badge".
+// Named parts: "eyes" and "faceScreen" (hide the eyes and redraw the face screen with a
+// mood: smile, o, worry, sly, frown, dizzy), "chest", "head", "shoulderL", "elbowL", "shoulderR", "elbowR", "badge".
 import { forwardRef, useMemo } from "react";
 import * as THREE from "three";
 import { P } from "../core/palette.js";
 import { M, shine, flat, textured } from "../core/materials.js";
+import { live } from "../core/live.js";
 import { Part, Ball, Torus, Capsule, Plane } from "../core/shapes.jsx";
 import { PI, ctex } from "../core/util.js";
 
@@ -11,7 +13,7 @@ const BODY = [[0, -.02], [.09, -.005], [.145, .07], [.176, .2], [.186, .34], [.1
 
 export default forwardRef(function Robot({ color = P.agent, badge = true, ...props }, ref) {
   const m = useMemo(() => ({
-    shell: shine(color, {}, .26), face: flat(P.visor), eye: flat(0xeaffff),
+    shell: shine(color, {}, .26), face: flat(P.visor), eye: flat(0xeaffff), mood: live("face", {}, { transparent: true, depthWrite: false }),
     egg: new THREE.LatheGeometry(new THREE.SplineCurve(BODY.map(q => new THREE.Vector2(...q))).getPoints(64), 72),
     badge: textured(ctex(96, 96, g => {
       g.fillStyle = "#1d2330"; g.beginPath(); g.roundRect(8, 14, 80, 72, 10); g.fill();
@@ -28,11 +30,14 @@ export default forwardRef(function Robot({ color = P.agent, badge = true, ...pro
             <Torus a={[.062, .009, 16, 64]} mat={M(P.agentDark)} position={[0, -.128, 0]} rotation-x={PI / 2} />
             <Ball a={[.162, 64, 48]} mat={m.shell} position={[0, .012, 0]} scale={[1.14, .96, 1]} />
             <Ball a={[.1635, 64, 32, PI / 2 - .9, 1.8, 1.12, .86]} mat={m.face} ol={false} position={[0, .012, 0]} scale={[1.14, .96, 1]} />
-            {[-1, 1].map(s => (
-              <group key={s} position={[s * .05, .022, .162]} rotation-y={s * .31}>
-                <Capsule a={[.017, .02, 8, 20]} mat={m.eye} ol={false} scale={[1, 1, .25]} />
-              </group>
-            ))}
+            <Ball name="faceScreen" a={[.1648, 64, 32, PI / 2 - .9, 1.8, 1.12, .86]} mat={m.mood} ol={false} position={[0, .012, 0]} scale={[1.14, .96, 1]} />
+            <group name="eyes">
+              {[-1, 1].map(s => (
+                <group key={s} position={[s * .05, .022, .162]} rotation-y={s * .31}>
+                  <Capsule a={[.017, .02, 8, 20]} mat={m.eye} ol={false} scale={[1, 1, .25]} />
+                </group>
+              ))}
+            </group>
           </group>
           {[["L", -1], ["R", 1]].map(([side, s]) => (
             <group key={side} name={"shoulder" + side} position={[s * .23, 0, 0]} rotation={[0, 0, s * .06]}>

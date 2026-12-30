@@ -22,13 +22,17 @@ import PermissionTile from "../source/PermissionTile.jsx";
 import Robot from "../source/Robot.jsx";
 import Desk from "../source/Desk.jsx";
 import Room from "../source/Room.jsx";
+import Monitor from "../source/Monitor.jsx";
+import TestGate from "../source/TestGate.jsx";
+import CheckerBooth from "../source/CheckerBooth.jsx";
+import Barrier from "../source/Barrier.jsx";
 import logoUrl from "../core/logo-light.svg";
 
 extend(THREE);
 
 const models = logo => ({
   Folder, GlassCase, Laptop, Checklist, ServerRack, Globe, BrickWall, PaymentCard, GroceryBag, Padlock, MemoryOrb,
-  PasswordChain, Vault, Envelope, ExtensionBadge, PermissionTile, Robot, Desk: p => <Desk {...p} logo={logo} />, Room,
+  PasswordChain, Vault, Envelope, ExtensionBadge, PermissionTile, Robot, Desk: p => <Desk {...p} logo={logo} />, Room, Monitor, TestGate, CheckerBooth, Barrier,
 });
 
 /** A plain glTF material that any viewer can show; the loader turns it back into toon. */

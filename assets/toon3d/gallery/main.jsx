@@ -9,7 +9,7 @@ import logoUrl from "../core/logo-light.svg";
 
 extend(THREE);
 
-const W = 1080, H = 1920, COLS = 3, CW = 360, CH = 320;
+const W = 1080, H = 1920, COLS = 4, CW = 270, CH = 320;
 
 // [name, size the model should fill (in its own units), height of its middle, element, tilt towards us]
 const items = logo => [
@@ -31,6 +31,10 @@ const items = logo => [
   ["PermissionTile", .56, 0, <Model name="PermissionTile" icon="card" />],
   ["Robot", 1.2, .52, <Model name="Robot" />],
   ["Desk", 3.2, .5, <Model name="Desk" logo={logo} />],
+  ["Monitor", 1.5, .68, <Model name="Monitor" />],
+  ["TestGate", 2.2, 1.0, <Model name="TestGate" />],
+  ["CheckerBooth", 1.9, .8, <Model name="CheckerBooth" />],
+  ["Barrier", 1.5, .5, <Model name="Barrier" position={[-.5, 0, 0]} />],
 ];
 
 function Ready({ done }) { useLayoutEffect(done, []); return null; }
@@ -57,7 +61,7 @@ async function start() {
       <ToonScene res={[W, H]}>
         <Lights />
         {list.map(([name, size, middle, element, tilt = .28], i) => {
-          const x = (i % COLS) * CW + CW / 2, y = Math.floor(i / COLS) * CH + CH / 2 - 18, s = 250 / size;
+          const x = (i % COLS) * CW + CW / 2, y = Math.floor(i / COLS) * CH + CH / 2 - 18, s = 210 / size;
           const tag = document.createElement("div");
           tag.className = "name"; tag.textContent = name; tag.style.left = x - CW / 2 + "px"; tag.style.top = y + 140 + "px";
           labels.appendChild(tag);
