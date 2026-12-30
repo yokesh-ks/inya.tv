@@ -33,6 +33,7 @@ function updateWorld(t) {
   sparks(t, [[E.pay, V(0, 1.2, .5)], [E.two, V(.45, .9, .9)], [E.shrink, V(0, 1.2, .3)], [E.hard, V(0, 1.6, .4)], [E.check, V(0, 1.2, .5)]]);
 }
 
+const ZOOM = 1.12;
 const KF = [
   { t: 0, p: push([1.4, 2.6, 6.4], [-.8, 2.0, 5.0], 0, 2.4), l: V(0, .8, 0), f: 39, g: .01 },
   { t: E.download - .4, p: V(0, 3.0, 7.4), l: V(0, .8, .2), f: 41, g: 1.0 },
