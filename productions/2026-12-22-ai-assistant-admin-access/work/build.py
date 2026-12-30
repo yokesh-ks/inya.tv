@@ -86,7 +86,7 @@ for gi, g in enumerate(groups):
 open(os.path.join(COMP, "captions.html"), "w", encoding="utf-8").write(f'''<template>
 <style>
 #croot {{ position:absolute; inset:0; }}
-.cap {{ position:absolute; left:0; width:{W}px; top:1130px; padding:0 80px; box-sizing:border-box; text-align:center;
+.cap {{ position:absolute; left:0; width:{W}px; top:1390px; padding:0 80px; box-sizing:border-box; text-align:center;
   font-family:'Nunito',sans-serif; font-weight:900; font-size:62px; line-height:1.1; color:#fff; letter-spacing:.2px;
   -webkit-text-stroke:11px #1d1a1f; paint-order:stroke fill; text-shadow:0 6px 0 rgba(29,26,31,.9); }}
 </style>
@@ -178,6 +178,9 @@ tr("swell.mp3", e["final_hold"] - .3, END - e["final_hold"] + .3, .3, ms=0, fin=
 DATA = json.dumps(dict(E=E, end=END))
 html = open(os.path.join(HERE, "scene_template.html"), encoding="utf-8").read()
 html = html.replace("__END__", f"{END:.3f}").replace("__DATA__", DATA).replace("__AUDIO__", "\n".join(aud)).replace("__RW__", str(RW)).replace("__RH__", str(RH))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "assets", "toon3d"))
+import bundle
+html = bundle.page(html, HERE)
 open(os.path.join(VID, "index.html"), "w", encoding="utf-8").write(html)
 print(f"built {END:.1f}s, {len(groups)} caption groups, {len(aud)} audio clips, 3D {RW}x{RH}")
 if missing: print("MISSING SFX:", sorted(missing))

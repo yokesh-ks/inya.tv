@@ -123,13 +123,13 @@ const wpos = o => { const v = V(); o.getWorldPosition(v); return v; };
 const blob = (r, x, z, op = .2, sx = 1, sz = 1, y = .012) => { const m = mesh(new THREE.CircleGeometry(r, 24), BASIC(0x1d1a1f, { transparent: true, opacity: op, depthWrite: false }), x, y, z, scene, false); m.rotation.x = -PI / 2; m.scale.set(sx, sz, 1); return m; };
 
 // ---------- lights (indoor desk-world: hemi fill + window sun + warm lamp)
-const hemi = new THREE.HemisphereLight(0xfff3e0, 0xcfcabe, 1.5); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff0d8, 1.5); sun.position.set(-2, 6, 3); scene.add(sun);
-const lamp = new THREE.PointLight(0xffe2a8, 0.9, 6); lamp.position.set(-1.0, 1.3, 0.2); scene.add(lamp);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.15); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff8ee, 1.15); sun.position.set(-2, 6, 3); scene.add(sun);
+const lamp = new THREE.PointLight(0xffe2a8, 0.25, 6); lamp.position.set(-1.0, 1.3, 0.2); scene.add(lamp);
 const rackLamp = new THREE.PointLight(0x8fb8ff, 0, 3.2); rackLamp.position.set(3.0, 1.1, -.55); scene.add(rackLamp); // night fill so the rack/AI stay legible, not lost to darkness
 
 // ---------- palette
-const C = { wall: 0xcfe3ee, floor: 0xd8cfbf, desk: 0xe9e4d8, deskLeg: 0x8a7358, bezel: 0x2b2b32, screen: 0x0d141c,
+const C = { wall: 0xa9c4d6, floor: 0xa89c8a, desk: 0xb98552, deskLeg: 0x6b4a30, bezel: 0x2b2b32, screen: 0x0d141c,
   cyan: 0x2de2e6, hoodie: 0x9aa0a6, skin: 0xead9c4, hair: 0x3a2e24, metal: 0x4a5160, metalDim: 0x6b7280, vault: 0x3c4660, gold: 0xffd84a, glass: 0x9fd6ea };
 const DAYCOL = new THREE.Color(0xcfe3ee), NIGHTCOL = new THREE.Color(0x121a2c), BGCOL = new THREE.Color(0xcfe3ee); scene.background = BGCOL;
 
@@ -143,7 +143,7 @@ const winTex = ctex(256, 192, (g, w, h, night) => { g.fillStyle = night ? "#0c18
 const windowMat = BASIC(0xffffff, { map: winTex });
 box(1.5, .9, .04, windowMat, .1, 1.95, WALLZ + .08, scene, 0, false);
 box(1.62, 1.0, .07, M(0xffffff), .1, 1.95, WALLZ + .07, scene, .02);
-const logoTex = ctex(256, 256, (g) => { g.fillStyle = "#1d1a1f"; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.fillStyle = "#2de2e6"; g.beginPath(); g.arc(128, 128, 86, 0, 7); g.fill(); g.fillStyle = "#1d1a1f"; g.font = "900 70px Arial"; g.textAlign = "center"; g.fillText("SU", 128, 152); });
+const logoTex = ctex(512, 512, g => { g.fillStyle = "#1b1c21"; g.fillRect(0, 0, 512, 512); g.drawImage(logo, 0, 186, 512, 140); });
 { const fr = box(.46, .46, .05, M(0xffffff), 2.0, 1.85, WALLZ + .08, scene, .02); const lg = mesh(new THREE.PlaneGeometry(.34, .34), BASIC(0xffffff, { map: logoTex }), 2.0, 1.85, WALLZ + .11, scene, false); }
 box(.46, .3, .36, M(C.vault, 0, {}), 3.85, 1.0, WALLZ + .12, scene, .03); // admin vault door shell (built dim from t=0)
 
@@ -151,6 +151,10 @@ box(.46, .3, .36, M(C.vault, 0, {}), 3.85, 1.0, WALLZ + .12, scene, .03); // adm
 const DX0 = -1.75, DX1 = 2.3, DZ0 = -.95, DZ1 = .5, DY = .78;
 box(DX1 - DX0, .07, DZ1 - DZ0, M(C.desk), (DX0 + DX1) / 2, DY, (DZ0 + DZ1) / 2, scene, .02);
 [[DX0 + .12, DZ0 + .12], [DX1 - .12, DZ0 + .12], [DX0 + .12, DZ1 - .12], [DX1 - .12, DZ1 - .12]].forEach(p => box(.06, DY - .04, .06, M(C.deskLeg), p[0], (DY - .04) / 2, p[1], scene, .01));
+// modesty panel across the front of the desk, carrying the logo
+box(DX1 - DX0 - .24, .34, .03, M(0x8d6038), (DX0 + DX1) / 2, DY - .22, DZ1 - .1, scene, .01);
+box(.98, .29, .012, M(0x1b1c21), 0, DY - .22, DZ1 - .078, scene, .01);
+mesh(new THREE.PlaneGeometry(.88, .24), BASIC(0xffffff, { map: ctex(1540, 420, g => g.drawImage(logo, 0, 0, 1540, 420)), transparent: true }), 0, DY - .22, DZ1 - .07, scene, false);
 // keyboard + mouse + cursor
 box(.34, .025, .14, M(0xf4f4f0), 0, DY + .05, .32, scene, .01);
 box(.07, .02, .1, M(0xf4f4f0), .24, DY + .04, .3, scene, .01);
@@ -158,8 +162,8 @@ const cursorBlink = box(.012, .03, .004, M(0x2de2e6), -.02, DY + .09, .32, scene
 
 // ---------- monitor 1 (+ stand, screen, file-tree/ticker content)
 const MON1 = new THREE.Group(); MON1.position.set(0, DY, -.65); scene.add(MON1);
-box(.05, .14, .05, M(C.bezel), 0, .07, 0, MON1, .01);
-const mon1Bezel = box(.56, .36, .035, M(C.bezel), 0, .3, 0, MON1, .03);
+const monitor = parent => { const m = build("Monitor", { shadow: false }); m.scale.setScalar(.47); m.position.z = -.012; parent.add(m); m.getObjectByName("screen").visible = false; return m; };
+monitor(MON1);
 const screenTex = ctex(384, 256, (g, w, h) => {
   g.fillStyle = "#0d141c"; g.fillRect(0, 0, w, h);
   g.fillStyle = "#1a2430"; g.fillRect(0, 0, 96, h);
@@ -168,20 +172,19 @@ const screenTex = ctex(384, 256, (g, w, h) => {
   g.fillStyle = "#8fe8a0"; const lines = ["function run() {", "  fetch(data)", "  return ok;", "}", "", "> _"];
   lines.forEach((l, i) => g.fillText(l, 112, 30 + i * 24));
 });
-mesh(new THREE.PlaneGeometry(.5, .32), BASIC(0xffffff, { map: screenTex }), 0, .3, .019, MON1, false);
-const logoSticker = mesh(new THREE.PlaneGeometry(.045, .045), BASIC(0xffffff, { map: logoTex }), .24, .135, .019, MON1, false); // easter egg, present from t=0
+mesh(new THREE.PlaneGeometry(.5, .32), BASIC(0xffffff, { map: screenTex }), 0, .452, .019, MON1, false);
+const logoSticker = mesh(new THREE.PlaneGeometry(.045, .045), BASIC(0xffffff, { map: logoTex }), .21, .27, .024, MON1, false); // easter egg, present from t=0
 // ghost/flickering file (own 3D plane, flickers over the file tree)
 const ghostTex = ctex(160, 40, (g, w, h) => { g.fillStyle = "#ff8f6a"; g.font = "700 15px monospace"; g.textAlign = "left"; g.fillText("ghost.tmp", 4, 26); });
-const ghostFile = mesh(new THREE.PlaneGeometry(.13, .032), BASIC(0xffffff, { map: ghostTex, transparent: true }), -.185, .05, .021, MON1, false);
+const ghostFile = mesh(new THREE.PlaneGeometry(.13, .032), BASIC(0xffffff, { map: ghostTex, transparent: true }), -.185, .34, .022, MON1, false);
 ghostFile.visible = false;
 
 // ---------- monitor 2 (slides in beside monitor 1 for the two-windows beat)
 const MON2 = new THREE.Group(); MON2.position.set(1.1, DY, -.65); scene.add(MON2);
-box(.05, .14, .05, M(C.bezel), 0, .07, 0, MON2, .01);
-box(.56, .36, .035, M(C.bezel), 0, .3, 0, MON2, .03);
+monitor(MON2);
 const mon2OkTex = ctex(200, 200, g => { g.fillStyle = "#0d141c"; g.fillRect(0, 0, 200, 200); g.fillStyle = "#38c172"; g.beginPath(); g.arc(100, 100, 70, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 16; g.beginPath(); g.moveTo(66, 104); g.lineTo(90, 132); g.lineTo(140, 72); g.stroke(); });
 const mon2XTex = ctex(200, 200, g => { g.fillStyle = "#0d141c"; g.fillRect(0, 0, 200, 200); g.fillStyle = "#ff4b4b"; g.beginPath(); g.arc(100, 100, 70, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 16; g.beginPath(); g.moveTo(68, 68); g.lineTo(132, 132); g.moveTo(132, 68); g.lineTo(68, 132); g.stroke(); });
-const mon2Icon = mesh(new THREE.PlaneGeometry(.22, .22), BASIC(0xffffff, { map: mon2XTex, transparent: true }), 0, .3, .019, MON2, false);
+const mon2Icon = mesh(new THREE.PlaneGeometry(.22, .22), BASIC(0xffffff, { map: mon2XTex, transparent: true }), 0, .452, .019, MON2, false);
 // shared notebook + light cable (between the two monitors)
 const NOTE = new THREE.Group(); NOTE.position.set(.55, DY, -.6); scene.add(NOTE);
 box(.1, .13, .02, M(0x2de2e6, 0, { transparent: true, opacity: .9 }), 0, .09, 0, NOTE, .015);
@@ -215,22 +218,21 @@ const PEN = new THREE.Group();
 // ---------- AI assistant (small cyan chip-bot that lives on the desk; the hero color)
 function aiBot() {
   const g = new THREE.Group(); scene.add(g);
-  const shellM = M(C.cyan);
-  const body = box(.34, .3, .26, shellM, 0, .16, 0, g, .09);
-  const face = box(.23, .17, .02, M(0x123036, 0, {}), 0, .18, .135, g, .035);
-  const eyeL = sph(.026, M(0x0b1a1e, 0, {}), -.055, .2, .145, g, false); eyeL.scale.set(1, 1, .5);
-  const eyeR = sph(.026, M(0x0b1a1e, 0, {}), .055, .2, .145, g, false); eyeR.scale.set(1, 1, .5);
-  const ant = limb(V(0, .31, 0), V(0, .44, 0), .012, .009, shellM, g); const antTip = sph(.026, M(0xfff6e6), 0, .45, 0, g, true, 10);
-  const arms = []; [-1, 1].forEach(s => { const sh = new THREE.Group(); sh.position.set(s * .17, .19, .03); g.add(sh);
-    const up = limb(V(0, 0, 0), V(0, -.13, 0), .035, .028, shellM, sh); const hand = sph(.032, shellM, 0, -.16, 0, sh); arms.push({ sh, hand }); });
-  const badgeSlot = new THREE.Group(); badgeSlot.position.set(0, .18, .15); g.add(badgeSlot);
-  const faceSlot = new THREE.Group(); faceSlot.position.set(0, .22, .15); g.add(faceSlot);
-  const shadow = blob(.2, 0, 0, .18);
-  return { g, body, face, eyeL, eyeR, ant, antTip, arms, badgeSlot, faceSlot, shadow, seed: hash(7.3) * 9 };
+  const bot = build("Robot", { badge: false }); bot.scale.setScalar(.46); g.add(bot);
+  const part = n => bot.getObjectByName(n);
+  part("eyes").visible = false;
+  const eye = x => { const m = sph(.017, BASIC(0xeaffff), x, .405, .094, g, false, 12); m.scale.set(1, 1, .4); return m; };
+  const eyeL = eye(-.026), eyeR = eye(.026);
+  const arms = [part("shoulderL"), part("shoulderR")].map(sh => ({ sh }));
+  const badgeSlot = new THREE.Group(); badgeSlot.position.set(0, .18, .13); g.add(badgeSlot);
+  const faceSlot = new THREE.Group(); faceSlot.position.set(0, .405, .1); g.add(faceSlot);
+  const ant = new THREE.Group(), antTip = new THREE.Group();
+  const shadow = blob(.16, 0, 0, .18);
+  return { g, eyeL, eyeR, ant, antTip, arms, badgeSlot, faceSlot, shadow, seed: hash(7.3) * 9 };
 }
 const AI = aiBot();
 AI.badgeSlot.add(BADGE); BADGE.visible = false;
-AI.badgeSlot.add(CROWN); CROWN.visible = false; CROWN.position.y = .22;
+AI.badgeSlot.add(CROWN); CROWN.visible = false; CROWN.position.y = .34;
 AI.faceSlot.add(GLASSES); GLASSES.visible = false;
 
 // ---------- fact-checker gate (turnstile arch + shield-check icon)
@@ -285,10 +287,13 @@ const glassFrame = box(.06, 2.02, .07, M(0xffffff, 0, {}), 0, 1.0, .85, GLASSWAL
 GLASSWALL.scale.y = 0.0001; GLASSWALL.visible = true;
 const LOGBOOK = new THREE.Group(); LOGBOOK.position.set(2.3, DY, -.1); scene.add(LOGBOOK);
 box(.16, .22, .04, M(0x8a6a4f), 0, .11, 0, LOGBOOK, .02);
+mesh(new THREE.PlaneGeometry(.14, .19), BASIC(0xffffff, { map: ctex(280, 380, g => { g.fillStyle = "#faf7ee"; g.fillRect(0, 0, 280, 380); g.fillStyle = "#1d1a1f"; g.font = "900 46px Arial"; g.fillText("LOG", 24, 56); g.font = "700 30px monospace";
+  ["09:01 read", "09:04 edit", "09:12 test", "09:30 edit", "09:41 read"].forEach((l, i) => { g.fillText(l, 24, 118 + i * 52); g.fillStyle = "#c9c4b8"; g.fillRect(24, 132 + i * 52, 232, 4); g.fillStyle = "#1d1a1f"; }); }) }), 0, .11, .022, LOGBOOK, false);
 const stampDot = sph(.015, M(0xff6161, 0, {}), .03, .23, .03, LOGBOOK, false);
 const SWITCH = new THREE.Group(); SWITCH.position.set(2.35, 0, .4); scene.add(SWITCH);
 box(.1, .55, .1, M(0x3a3f4a), 0, .275, 0, SWITCH, .02);
 const switchBtn = mesh(new THREE.SphereGeometry(.06, 16, 10, 0, PI * 2, 0, PI / 2), M(0xff3b3b), 0, .55, 0, SWITCH, true, 16);
+LOGBOOK.scale.setScalar(2); SWITCH.scale.setScalar(1.6);
 const permTex = ctex(220, 160, (g, w, h, locked) => { g.fillStyle = "#101820"; g.fillRect(0, 0, w, h); const items = ["READ", "EDIT", "DELETE", "DEPLOY"]; items.forEach((it, i) => { const x = 14 + (i % 2) * 108, y = 14 + Math.floor(i / 2) * 74; g.fillStyle = locked && i >= 2 ? "#3a3f4a" : "#38c172"; g.fillRect(x, y, 96, 58); g.fillStyle = "#fff"; g.font = "900 16px Arial"; g.textAlign = "center"; g.fillText(it, x + 48, y + 28); if (locked && i >= 2) { g.fillText("\uD83D\uDD12", x + 48, y + 48); } }); });
 const permPanel = mesh(new THREE.PlaneGeometry(.3, .22), BASIC(0xffffff, { map: permTex }), GLASSX - .03, 1.3, -.2, scene, false); permPanel.rotation.y = -PI / 2; permPanel.visible = false;
 
@@ -389,7 +394,7 @@ function updateAI(t) {
   const squish = ex === "cocky" ? .4 : ex === "guilty" ? .6 : ex === "dizzy" ? Math.abs(Math.sin(t * 14)) : ex === "overload" ? .35 + .65 * Math.abs(Math.sin(t * 31 + hash(Math.floor(t * 9)) * 6.28)) : 1;
   AI.eyeL.scale.y = AI.eyeR.scale.y = .5 * blink * squish;
   const spin = ex === "dizzy" ? t * 20 : ex === "overload" ? (hash(Math.floor(t * 13)) - .5) * 3.4 : 0; AI.eyeL.rotation.z = spin; AI.eyeR.rotation.z = -spin;
-  const eyeTint = ex === "cocky" ? 0xff8a3a : ex === "guilty" ? 0x6b2b2b : ex === "overload" ? 0xff5a3a : 0x0b1a1e; AI.eyeL.material.color.setHex(eyeTint); AI.eyeR.material.color.setHex(eyeTint);
+  const eyeTint = ex === "cocky" ? 0xff8a3a : ex === "guilty" ? 0xff9a9a : ex === "overload" ? 0xff5a3a : 0xeaffff; AI.eyeL.material.color.setHex(eyeTint); AI.eyeR.material.color.setHex(eyeTint);
   // reach poses (file tree / sandbox mini-desk / vault / mop-cleaning / permissions)
   const reachFile = bump(t, E.break3 + .2, E.mythflip - .3, .3);
   const reachSandbox = bump(t, E.fix3 + .8, E.break4 - .5, .4);
@@ -454,6 +459,7 @@ function updateVaultRackBin(t) {
   const binOpen = sm(E.backups_prop - .1, E.backups_prop + .3, t); binLid.rotation.x = -binOpen * 1.6;
   permPanel.visible = t > E.timeskip2 + .2; if (permPanel.visible && !permPanel.userData.locked && t > E.lockdown_prop) { redraw(permTex, true); permPanel.userData.locked = true; } else if (permPanel.visible && !permPanel.userData.drawn) { redraw(permTex, false); permPanel.userData.drawn = true; }
   GLASSWALL.scale.y = t < E.fix5a ? 0.0001 : eOut(seg(t, E.fix5a, E.fix5a + 1.0)) + .0001;
+  LOGBOOK.visible = t > E.fix5a && t < E.timeskip2;
   stampDot.visible = t > E.timestamped_prop && Math.sin(t * 8) > 0;
   switchBtn.position.y = .55 - (t > E.redswitch_prop && t < E.redswitch_prop + .4 ? .02 : 0);
 }
@@ -464,6 +470,8 @@ function updateLaptop(t) {
   if (PEN.visible && !PEN.parent) MON1.add(PEN);
 }
 
+// the render stands 1.75x further out than p, so a shot written as an offset divides by it
+const at = (look, off) => (typeof look === "function" ? look() : look).clone().add(off.clone().divideScalar(1.75));
 // ---------- camera keyframes (one continuous camera, no cuts; see references/camera-direction.md)
 const KF = [
   { t: 0, p: t => vl(V(.6, 4.6, 4.4), V(.1, 1.1, 1.1), ease(seg(t, 0, 2.0))), l: t => vl(V(1.0, 1.0, -.6), V(-.03, .86, .25), ease(seg(t, 0, 2.0))), f: 40, g: .01 }, // CRANE-IN hook
@@ -471,19 +479,19 @@ const KF = [
   { t: E.assistant_pop - .1, p: () => AI.g.position.clone().add(V(.05, .4, 1.35)), l: () => AI.g.position.clone().add(V(0, .18, 0)), f: 36, g: .8 }, // pull-back reveal AI, dead-on and further back so both eyes clear the narrow portrait frame and the caption band doesn't sit on the mouth
   { t: E.naive_flaw - .1, p: () => AI.g.position.clone().add(V(.05, .35, 1.1)), l: () => AI.g.position.clone().add(V(0, .22, 0)), f: 32, g: .8 }, // push-in on badge, dead-on and pulled back so both eyes clear the frame and the caption band doesn't sit on the mouth
   { t: E.break1, p: () => AI.g.position.clone().add(V(.33, .35, .82)), l: () => AI.g.position.clone().add(V(0, .22, 0)), f: 30, g: .8 }, // push-in speech bubble, front-on
-  { t: E.why1 - .1, p: V(-.1, 1.05, -.3), l: V(0, DY + .3, -.6), f: 34, g: 1.0 }, // push into monitor screen
+  { t: E.why1 - .1, p: t => at(V(0, DY + .42, -.63), V(-.25, .2, 1.6)), l: V(0, DY + .42, -.63), f: 34, g: 1.0 },
   { t: E.autocomplete_word, p: V(-.45, 1.1, -.2), l: () => AI.g.position.clone().add(V(0, .32, 0)), f: 32, g: .5 }, // whip-to-face: dice icon over the AI
   { t: E.fix1, p: V(.6, 1.35, .35), l: V(0, DY + .2, -.3), f: 38, g: .9 }, // pull-back as gate builds
   { t: E.name1 + .1, p: t => V(.6 + Math.sin((t - E.name1) * .5) * .12, 1.3, .3), l: V(0, DY + .25, -.28), f: 34, g: .8 }, // orbit hold "fact checker"
-  { t: E.break2, p: V(-.4, 1.1, -.25), l: () => AI.g.position.clone().add(V(0, .05, 0)), f: 30, g: .7 }, // push-in on glitching eyes
-  { t: E.freezes_prop + .4, p: V(-.1, 1.35, .25), l: () => AI.g.position.clone().add(V(0, .22, 0)), f: 36, g: .9 }, // pull-back hold on the messy stacked clutter
-  { t: E.freezes_prop + 3.2, p: t => V(0 + (t - E.freezes_prop - 3.2) * .1, 1.2, .35), l: () => AI.g.position.clone().add(V(.15, .1, 0)), f: 34, g: 1.0 }, // slow drift, anticipating the queue fix
-  { t: E.fix2, p: t => V(.3 + Math.min(t - E.fix2, 1.1) * .35 - .45, 1.35, .85), l: t => V(.35 + Math.min(t - E.fix2, 1.1) * .35, DY + .18, .22), f: 36, g: .9 }, // glide along the pipe, from above-left so the pipe reads as a pipe (capped so it doesn't drift past the pipe's end before the NAME hold)
-  { t: E.name2 + .1, p: t => V(.55 + Math.sin((t - E.name2) * .5) * .15, 1.25, .85), l: V(.55, DY + .18, .22), f: 34, g: .8 }, // orbit hold "queue", pulled back off the pipe surface
+  { t: E.break2, p: t => at(() => AI.g.position.clone().add(V(0, .34, 0)), V(.2, .35, 1.9)), l: () => AI.g.position.clone().add(V(0, .34, 0)), f: 32, g: 0.7 },
+  { t: E.freezes_prop + .4, p: t => at(() => AI.g.position.clone().add(V(0, .34, 0)), V(.3, .6, 2.0)), l: () => AI.g.position.clone().add(V(0, .34, 0)), f: 36, g: 0.9 },
+  { t: E.freezes_prop + 3.2, p: t => at(V(-.35, DY + .25, -.35), V(.2, .8, 2.3)), l: V(-.35, DY + .25, -.35), f: 36, g: 1.0 },
+  { t: E.fix2, p: t => at(V(.6, DY + .2, .1), V(-.2, 1.1, 2.6)), l: V(.6, DY + .2, .1), f: 40, g: 0.9 },
+  { t: E.name2 + .1, p: t => at(V(.6, DY + .2, .1), V(.4, .9, 2.5)), l: V(.6, DY + .2, .1), f: 38, g: 0.8 },
   { t: E.timeskip1, p: V(1.0, 1.6, 1.4), l: V(.2, DY, -.1), f: 42, g: 1.1 }, // hold wide for the time-skip
-  { t: E.break3, p: V(-.1, 1.05, -.35), l: V(-.15, DY + .05, -.62), f: 32, g: .9 }, // push toward the file tree
-  { t: E.file_prop + .9, p: () => AI.g.position.clone().add(V(.22, .3, .92)), l: () => AI.g.position.clone().add(V(0, .2, 0)), f: 30, g: .9 }, // reaction push, ghost file in hand, front-on
-  { t: E.mythflip, p: () => AI.g.position.clone().add(V(.5, .3, .55)), l: () => AI.g.position.clone().add(V(0, .18, 0)), f: 36, g: .9 }, // pull-back as it inflates
+  { t: E.break3, p: t => at(V(-.3, DY + .3, -.55), V(.1, .5, 2.2)), l: V(-.3, DY + .3, -.55), f: 34, g: 0.9 },
+  { t: E.file_prop + .9, p: t => at(() => AI.g.position.clone().add(V(0, .34, 0)), V(-.2, .35, 1.9)), l: () => AI.g.position.clone().add(V(0, .34, 0)), f: 32, g: 0.9 },
+  { t: E.mythflip, p: t => at(() => AI.g.position.clone().add(V(0, .4, 0)), V(.7, .5, 2.4)), l: () => AI.g.position.clone().add(V(0, .4, 0)), f: 36, g: 0.9 },
   { t: E.fix3 + .4, p: V(-.95, 1.45, 1.55), l: V(-1.3, DY + .15, .08), f: 32, g: 1.0 }, // crane down onto the dome at a distance where the glass shell actually reads (too close just fills frame with its inside surface)
   { t: E.name3 + .1, p: t => V(-1.3 + Math.sin((t - E.name3) * .5) * .12, 1.1, .55), l: V(-1.3, DY + .1, .1), f: 32, g: .8 }, // orbit hold "sandbox"
   { t: E.break4, p: V(.55, 1.8, 3.2), l: V(.55, DY + .2, -.55), f: 50, g: .6 }, // wide two-shot so both monitors + both labels are visible together
@@ -494,15 +502,15 @@ const KF = [
   { t: E.danger1, p: t => vl(V(RACKX - 1.5, 1.2, .7), V(RACKX - 1.1, 1.15, .2), ease(seg(t, E.danger1, E.database_prop))), l: V(3.05, .78, -.65), f: 36, g: .9 }, // glide toward the rack, night falls (framed wider + lit so AI/mop/rack stay legible, not too close given the rack's height)
   { t: E.database_prop + .3, p: V(RACKX + 1.4, 1.6, 1.4), l: () => vl(RACK.position, BIN.position, .5).add(V(0, .4, 0)), f: 36, g: .9 }, // pull back further to reveal the empty rack *and* the backup bin together (the rack outline is 1.3m tall — too close and it alone fills the frame)
   { t: E.backups_prop, p: V(3.85, 1.0, .05), l: () => BIN.position.clone().add(V(0, .25, 0)), f: 28, g: .7 }, // push to the backup bin
-  { t: E.fix5a, p: V(2.0, 1.55, .9), l: V(GLASSX, 1.0, -.1), f: 38, g: 1.0 }, // crane up as the wall rises
-  { t: E.fix5b, p: t => V(2.0 + (t - E.fix5b) * .1, 1.2, .3), l: t => vl(LOGBOOK.position, SWITCH.position, seg(t, E.fix5b, E.redswitch_prop)).add(V(0, .3, 0)), f: 34, g: .9 }, // glide logbook -> switch
+  { t: E.fix5a, p: t => at(V(2.4, .95, .05), V(-2.3, 1.1, 2.1)), l: V(2.4, .95, .05), f: 40, g: 1.0 },
+  { t: E.fix5b, p: t => at(V(2.3, .9, .1), V(-1.3, .55, 1.3)), l: V(2.3, .9, .1), f: 36, g: 0.9 },
   { t: E.name4 + .1, p: V(1.6, 1.75, 1.3), l: V(2.45, 1.0, .2), f: 42, g: 1.0 }, // hold wide on the control-room cluster — switch pedestal + glass-wall frame (the logbook sits almost in line with the switch from most angles and is partly hidden behind it; its own dedicated beats elsewhere still show it)
   { t: E.timeskip2, p: () => AI.g.position.clone().add(V(.4, .25, .5)), l: V(GLASSX - .1, 1.1, -.2), f: 32, g: .9 }, // push in on the reaching arm
   { t: E.lockdown_prop, p: V(GLASSX - .3, 1.4, .5), l: V(GLASSX, 1.3, -.2), f: 36, g: .9 }, // pull back as the panel locks
   { t: E.timeskip3, p: V(-.1, 1.1, -.3), l: V(0, DY + .3, -.62), f: 32, g: .9 }, // push in tight on the flickering screen
   { t: E.selfcheck_prop + 1.6, p: V(.35, 1.3, .15), l: V(0, DY + .25, -.6), f: 36, g: .9 }, // pull-back orbit on the self-check loop + infinity icon
-  { t: E.fix7, p: V(1.5, 1.05, .0), l: () => DIAL.position.clone().add(V(0, .2, 0)), f: 30, g: .9 }, // push into the dial
-  { t: E.name5 + .1, p: t => V(1.5 + Math.sin((t - E.name5) * .5) * .1, 1.0, .0), l: () => DIAL.position.clone().add(V(0, .2, 0)), f: 28, g: .8 }, // orbit hold "budget"
+  { t: E.fix7, p: t => at(V(1.8, DY + .24, -.5), V(-.35, .3, 1.7)), l: V(1.8, DY + .24, -.5), f: 32, g: 0.9 },
+  { t: E.name5 + .1, p: t => at(V(1.8, DY + .24, -.5), V(.35, .25, 1.7)), l: V(1.8, DY + .24, -.5), f: 32, g: 0.8 },
   { t: E.timeskip4, p: t => vl(V(.6, 2.0, 2.6), V(.5, 1.5, -.05), ease(seg(t, E.timeskip4, E.typos_prop))), l: t => vl(V(.4, DY + .5, -.4), V(.05, DY + .4, -.6), ease(seg(t, E.timeskip4, E.typos_prop))), f: t => lerp(44, 34, seg(t, E.timeskip4, E.typos_prop)), g: 1.1 }, // pull-out then push back in, raised above the gate so its pillar never crosses the frame
   { t: E.reversal_setup, p: V(-.9, 1.3, 1.3), l: () => LAP.position.clone().add(V(0, .05, 0)), f: 36, g: 1.0 }, // glide to the laptop
   { t: E.reviews_prop - .1, p: V(-.25, 1.05, -.1), l: V(0, DY + .25, -.62), f: 30, g: .9 }, // push in on the screen review
@@ -594,7 +602,7 @@ host.render = (t) => {
   const skips = [E.timeskip1, E.timeskip2, E.timeskip3, E.timeskip4];
   let fl2 = 0; skips.forEach(a => { if (t > a - .05 && t < a + .7) fl2 = Math.max(fl2, .5 - .5 * Math.cos(seg(t, a - .05, a + .7) * PI * 5)); });
   const dim = Math.max(night, fl2 * .35);
-  hemi.intensity = lerp(1.5, .55, dim); sun.intensity = lerp(1.5, .25, dim); lamp.intensity = lerp(.9, 1.3, night);
+  hemi.intensity = lerp(1.15, .5, dim); sun.intensity = lerp(1.15, .25, dim); lamp.intensity = lerp(.25, 1.0, night);
   rackLamp.intensity = night * .9;
   const nightOn = night > .5; if (winTex.userData.lastNight !== nightOn) { redraw(winTex, nightOn); winTex.userData.lastNight = nightOn; }
   BGCOL.lerpColors(DAYCOL, NIGHTCOL, dim); scene.background = BGCOL;
@@ -603,7 +611,7 @@ host.render = (t) => {
   updateMonitors(t); updateVaultRackBin(t); updateLaptop(t);
   scene.updateMatrixWorld(true);
   const c = camAt(t); const drift = V(Math.sin(t * .37) * .012, Math.sin(t * .29 + 1) * .01, 0);
-  camera.position.copy(c.p).add(drift); camera.fov = c.f; camera.updateProjectionMatrix(); camera.lookAt(c.l);
+  camera.position.copy(c.l.clone().add(c.p.sub(c.l).multiplyScalar(1.75))).add(drift); camera.fov = c.f; camera.updateProjectionMatrix(); camera.lookAt(c.l);
   scene.updateMatrixWorld(true);
   renderer.render(scene, camera);
   updateOverlays(t);
