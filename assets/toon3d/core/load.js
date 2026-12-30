@@ -30,9 +30,12 @@ import TestGate from "../models/TestGate.glb";
 import CheckerBooth from "../models/CheckerBooth.glb";
 import Barrier from "../models/Barrier.glb";
 
+import WaterTower from "../models/WaterTower.glb";
+import CoolingTower from "../models/CoolingTower.glb";
+
 const FILES = {
   Folder, GlassCase, Laptop, Checklist, ServerRack, Globe, BrickWall, PaymentCard, GroceryBag, Padlock, MemoryOrb,
-  PasswordChain, Vault, Envelope, ExtensionBadge, PermissionTile, Robot, Desk, Room, Monitor, TestGate, CheckerBooth, Barrier,
+  PasswordChain, Vault, Envelope, ExtensionBadge, PermissionTile, Robot, Desk, Room, Monitor, TestGate, CheckerBooth, Barrier, WaterTower, CoolingTower,
 };
 const loaded = {};
 

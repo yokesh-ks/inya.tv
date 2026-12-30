@@ -1,8 +1,8 @@
 // ================= DATA CENTRE vs TOWN: one outdoor world =================
 const SKY = new THREE.Color(0xbfe6f5), HOT = new THREE.Color(0xf7c493), NIGHT = new THREE.Color(0x9fb4d8);
 scene.fog = new THREE.Fog(SKY.getHex(), 18, 46);
-const hemi = new THREE.HemisphereLight(0xffffff, 0x8a9a70, 1.55); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xfff2d8, 1.5); key.position.set(-3, 7, 5); scene.add(key);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8a9a70, 1.25); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff6e6, 1.25); key.position.set(-3, 7, 5); scene.add(key);
 
 const grp = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 const cyl = (rt, rb, h, mat, x, y, z, parent = scene, ol = true, s = 18) => mesh(new THREE.CylinderGeometry(rt, rb, h, s), mat, x, y, z, parent, ol);
@@ -54,6 +54,9 @@ function setFace(mood, sweat) { const s = mood + sweat; if (s !== faceState) { r
 const CHIP = box(.2, .06, .2, M(0x3a4060), 0, 1.16, 0, RACKS[1], .02);
 box(.11, .015, .11, BASIC(0xff8a3d), 0, .035, 0, CHIP, 0, false);
 
+box(.74, .24, .03, M(0x1b1c21), -1.12, 1.45, -1.15, DC, .012);
+mesh(new THREE.PlaneGeometry(.68, .185), BASIC(0xffffff, { map: ctex(1540, 420, g => g.drawImage(logo, 0, 0, 1540, 420)), transparent: true }), -1.12, 1.45, -1.132, DC, false);
+
 // ---------- puffs (heat, steam): pooled spheres rising in a loop
 function puffs(n, color, opacity) { return Array.from({ length: n }, () => { const m = sph(.1, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }), 0, 0, 0, scene, false, 12); m.visible = false; return m; }); }
 function rise(list, t, on, origin, spread, height, size, speed = .55) {
@@ -92,11 +95,8 @@ tube(PWATER, .06, M(0x3aa6e0));
 
 // ---------- cooling tower (fix 2)
 const CT = grp(2.7, 0, -.55);
-mesh(lathe([[.62, .12], [.43, .7], [.39, 1.1], [.49, 1.65]]), M(0xeef1f7, { side: THREE.DoubleSide }), 0, 0, 0, CT);
-mesh(new THREE.TorusGeometry(.49, .04, 8, 30), M(0x5b9bd5), 0, 1.65, 0, CT).rotation.x = PI / 2;
-const basinMat = new THREE.MeshToonMaterial({ color: 0x55c3f2, gradientMap: GM });
-cyl(.8, .8, .14, M(0xb9c0d0), 0, .07, 0, CT, true, 30);
-cyl(.72, .72, .03, basinMat, 0, .15, 0, CT, false, 30);
+const tower = build("CoolingTower", { shadow: false }); CT.add(tower);
+const basinMat = tower.getObjectByName("water").material;
 const CRUST = grp(0, .17, 0, CT);
 for (let i = 0; i < 26; i++) { const a = hash(i) * 6.28, r = .5 + hash(i + 40) * .2; const c = mesh(new THREE.OctahedronGeometry(.05 + hash(i + 3) * .04), M(0xf3e6c4), Math.cos(a) * r, .02, Math.sin(a) * r * 1, CRUST); c.rotation.set(i, i * 2, 0); }
 const dropTex = ctex(96, 96, (g) => { g.clearRect(0, 0, 96, 96); g.fillStyle = "#2f9fe8"; g.beginPath(); g.moveTo(48, 6); g.quadraticCurveTo(92, 66, 48, 90); g.quadraticCurveTo(4, 66, 48, 6); g.fill(); });
@@ -113,11 +113,7 @@ cyl(.24, .24, .04, M(0x4a4450), 3.1, .025, 1.0, SEWER);
 
 // ---------- town water tower (public supply)
 const WT = grp(-2.9, 0, -2.3);
-[[-.3, -.3], [.3, -.3], [-.3, .3], [.3, .3]].forEach(([x, z]) => cyl(.04, .05, 1.3, M(0x8b90a0), x, .65, z, WT));
-cyl(.55, .55, .75, M(0x6ecbf0), 0, 1.65, 0, WT, true, 28);
-mesh(new THREE.ConeGeometry(.62, .3, 28), M(0x3f86b8), 0, 2.17, 0, WT);
-const wtTex = ctex(256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#fff"; g.font = "900 62px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TOWN", w / 2, h / 2); });
-mesh(new THREE.PlaneGeometry(.7, .35), BASIC(0xffffff, { map: wtTex, transparent: true }), 0, 1.65, .565, WT, false);
+WT.add(build("WaterTower", { shadow: false }));
 
 // ---------- supply pipes (revealed at "until you check")
 const PIPE_MAIN = curve([[-2.9, 1.25, -2.3], [-2.9, .12, -2.0], [-2.2, .1, -.6], [-1.9, .1, .75]]);
@@ -193,7 +189,7 @@ function updateWorld(t) {
   const hot = Math.max(bump(t, E.summer, E.wrong + .6, .8), bump(t, E.hot - .8, E.pushback + .2, .8), bump(t, E.yearlater, E.sealed + 1.5, .8));
   const nf = bump(t, E.yearlater - .1, E.yearlater + 1.2, .4) * (.5 - .5 * Math.cos(seg(t, E.yearlater - .1, E.yearlater + 1.2) * PI * 4));
   const sky = SKY.clone().lerp(HOT, hot * .8).lerp(NIGHT, nf); scene.fog.color.copy(sky); renderer.setClearColor(sky);
-  hemi.intensity = 1.55 - nf * .7; key.intensity = 1.5 - nf * .8;
+  hemi.intensity = 1.25 - nf * .6; key.intensity = 1.25 - nf * .7;
   CLOUDS.forEach((c, i) => c.position.x += Math.sin(t * .08 + i) * .0006);
   pop(SUN, t, E.hot - .7, E.pushback + .3); SUN.rotation.z = t * .25;
 
@@ -292,11 +288,11 @@ const KF = [
   { t: E.sealed - .2, p: V(-1.5, 1.6, 3.2), l: V(.1, .8, -.6), f: 36, g: 1.0 },
   { t: E.roundround - .2, p: orbit([-1.5, 2.0, 4.4], 0, E.roundround, .5), l: V(0, .75, -.55), f: 38, g: 1.0 },
   { t: E.solved - .2, p: V(.9, 2.7, 6.0), l: V(0, .9, -.6), f: 36, g: .8 },
-  { t: E.heatstill - .2, p: V(.45, 1.3, 2.4), l: V(0, .88, -.65), f: 31, g: .8 },
+  { t: E.heatstill - .2, p: V(.7, 1.6, 3.3), l: V(0, .85, -.65), f: 32, g: .8 },
   { t: E.usetower - .2, p: V(.9, 2.5, 5.6), l: V(2.1, 1.4, -.6), f: 40, g: .9 },
   { t: E.dryfans - .3, p: V(1.0, 4.1, 4.2), l: V(0, 1.8, -1.2), f: 38, g: 1.0 },
   { t: E.didit - .5, p: V(-.3, 3.0, 7.4), l: V(0, 1.1, -.8), f: 40, g: 1.0 },
-  { t: E.oneday - .1, p: t => vl(V(1.4, 3.6, 2.2), V(3.0, 3.6, -.6), ease(seg(t, E.cord, E.extra + 1.4))), l: t => vl(V(1.9, .3, -1.7), V(3.7, .8, -5.0), ease(seg(t, E.cord, E.extra + 1.4))), f: 40, g: 1.2 },
+  { t: E.oneday - .1, p: t => vl(V(-.2, 3.9, 1.4), V(2.2, 3.7, -1.6), ease(seg(t, E.cord, E.extra + 1.4))), l: t => vl(V(1.9, .3, -1.7), V(3.7, .8, -5.0), ease(seg(t, E.cord, E.extra + 1.4))), f: 40, g: 1.2 },
   { t: E.boil - .4, p: t => V(3.0 + Math.sin((t - E.boil) * .4) * .4, 2.5, -1.2), l: V(4.2, 1.0, -5.3), f: 40, g: 1.0 },
   { t: E.estimate - .2, p: t => vl(V(-.8, 4.8, 7.4), V(1.4, 5.8, 5.6), ease(seg(t, E.estimate, E.sixty))), l: V(2.0, .5, -3.0), f: 46, g: 1.3 },
   { t: E.sixty - .4, p: V(1.6, 3.6, .2), l: V(4.1, .9, -5.0), f: 40, g: 1.0 },
@@ -397,7 +393,7 @@ host.render = (t) => {
   if ((host.__n = (host.__n || 0) + 1) <= 3) for (const tx of TEX) tx.needsUpdate = true;
   updateWorld(t);
   const c = camAt(t); const drift = V(Math.sin(t * .37) * .015, Math.sin(t * .29 + 1) * .012, 0);
-  camera.position.copy(c.p).add(drift); camera.fov = c.f; camera.updateProjectionMatrix(); camera.lookAt(c.l);
+  camera.position.copy(c.l.clone().add(c.p.sub(c.l).multiplyScalar(1.22))).add(drift); camera.fov = c.f; camera.updateProjectionMatrix(); camera.lookAt(c.l);
   scene.updateMatrixWorld(true);
   renderer.render(scene, camera);
   updateOverlays(t);

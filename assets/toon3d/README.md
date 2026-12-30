@@ -74,6 +74,8 @@ Change the source and export again. A hand edit to a `.glb` is overwritten by th
 | `TestGate` | walk-through gate with a signal lamp | `lamp` |
 | `CheckerBooth` | wooden booth with a red roof | |
 | `Barrier` | stop barrier (origin at the post) | `boom` |
+| `WaterTower` | town water tower on braced legs | `label` |
+| `CoolingTower` | concrete cooling tower in a basin | `water` |
 | `Room` | dark floor and walls (not in the gallery) | |
 
 Every standing model also takes `shadow={false}`.
