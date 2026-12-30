@@ -2,8 +2,8 @@
 const END = E.end;
 const SKY = new THREE.Color(0xcfe9f4), NIGHT = new THREE.Color(0x3b3f6e), DANGER = new THREE.Color(0xf2b8ae);
 scene.fog = new THREE.Fog(SKY.getHex(), 22, 55);
-const hemi = new THREE.HemisphereLight(0xffffff, 0x9a90a8, 1.55); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xfff2d8, 1.45); key.position.set(-3, 7, 5); scene.add(key);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x9a90a8, 1.3); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff6e6, 1.25); key.position.set(-3, 7, 5); scene.add(key);
 
 const grp = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 const cyl = (rt, rb, h, mat, x, y, z, parent = scene, ol = true, s = 18) => mesh(new THREE.CylinderGeometry(rt, rb, h, s), mat, x, y, z, parent, ol);
@@ -207,6 +207,11 @@ function updateWorld(t) {
 // ---------- camera (one continuous move)
 const orbit = (c, at, r = .35) => t => V(c[0] + Math.sin((t - at) * .5) * r, c[1], c[2]);
 const push = (a, b, t0, t1) => t => vl(V(...a), V(...b), ease(seg(t, t0, t1)));
+// ---------- inya.tv sign on the floor in front of the set
+const INYA_SIGN = grp(0, .02, 2.35);
+{ mesh(new THREE.PlaneGeometry(1.3, .4), BASIC(0x1b1c21), 0, 0, 0, INYA_SIGN, false).rotation.x = -PI / 2;
+  mesh(new THREE.PlaneGeometry(1.18, .32), BASIC(0xffffff, { map: ctex(1540, 420, g => g.drawImage(logo, 0, 0, 1540, 420)), transparent: true }), 0, .004, 0, INYA_SIGN, false).rotation.x = -PI / 2; }
+
 const KF = [
   { t: 0, p: push([2.6, 5.0, 10.5], [.9, 2.3, 6.6], 0, 2.4), l: V(.2, 1.1, .2), f: 38, g: .01 },
   { t: E.says - .3, p: V(1.6, 2.3, 6.6), l: V(.75, .9, .5), f: 34, g: .9 },
