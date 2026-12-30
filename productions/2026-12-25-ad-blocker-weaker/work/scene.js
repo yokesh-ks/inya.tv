@@ -35,6 +35,7 @@ function updateWorld(t) {
   sparks(t, [[E.chrome, V(.65, 1.0, -.1)], [E.hands + .8, V(.35, .9, .2)], [E.lighter, V(-.55, .9, .6)], [E.check, V(0, 1.0, .6)]]);
 }
 
+const ZOOM = .9;
 const KF = [
   { t: 0, p: push([.9, 2.4, 6.0], [-.9, 2.2, 5.0], 0, 2.4), l: V(0, .6, 0), f: 40, g: .01 },
   { t: E.chrome - .3, p: V(.8, 2.6, 6.8), l: V(.1, .7, 0), f: 41, g: 1.0 },

@@ -1,8 +1,8 @@
 const END = E.end;
 const SKY = new THREE.Color(0xcfe9f4), NIGHT = new THREE.Color(0x3b3f6e), DANGER = new THREE.Color(0xf2b8ae);
 scene.fog = new THREE.Fog(SKY.getHex(), 22, 55);
-const hemi = new THREE.HemisphereLight(0xffffff, 0x9a90a8, 1.55); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xfff2d8, 1.45); key.position.set(-3, 7, 5); scene.add(key);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x9a90a8, 1.3); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff6e6, 1.25); key.position.set(-3, 7, 5); scene.add(key);
 
 const grp = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 const cyl = (rt, rb, h, mat, x, y, z, parent = scene, ol = true, s = 18) => mesh(new THREE.CylinderGeometry(rt, rb, h, s), mat, x, y, z, parent, ol);
@@ -30,6 +30,10 @@ function person(shirt, parent = scene, hairCol = 0x4a3428) { const g = grp(0, 0,
   const frown = mesh(new THREE.TorusGeometry(.036, .009, 6, 12, PI), BASIC(0x1d1a1f), 0, -.085, .14, head, false);
   const brows = [-1, 1].map(s => { const b = box(.07, .016, .012, BASIC(0x1d1a1f), s * .055, .048, .147, head, 0, false); b.rotation.z = s * .45; return b; });
   const arms = [-1, 1].map(s => { const sh = grp(s * .16, .6, 0, g); cyl(.032, .032, .26, M(shirt), 0, -.12, 0, sh); sph(.042, M(0xf2c29a), 0, -.26, 0, sh); sh.rotation.z = s * .12; return sh; });
+  [-.148, .148].forEach(a => sph(.032, M(0xf2c29a), a, -.01, 0, head, false, 10));
+  sph(.022, M(0xe8ad85), 0, -.018, .152, head, false, 10);
+  const collar = mesh(new THREE.TorusGeometry(.075, .018, 8, 20), M(0xfffdf4), 0, .675, 0, g, false); collar.rotation.x = PI / 2;
+  [-.07, .07].forEach(a => box(.1, .06, .15, M(0x2b2733), a, .03, .025, g, .025));
   const face = mood => { smile.visible = mood === "smile" || mood === "sly"; frown.visible = mood === "sad"; brows.forEach(b => b.visible = mood === "sly"); };
   face("smile"); return { g, head, arms, eyes, face }; }
 const bubble = (txt, x, y, z, col = "#1d1a1f") => { const g = grp(x, y, z); board(.82, .34, 360, 150, (c, w, h) => { card(c, w, h, "#fffdf4"); word(c, txt, w / 2, h / 2 + 4, Math.min(54, Math.round(480 / txt.length)), col); }, 0, 0, 0, g, ""); const tail = mesh(new THREE.ConeGeometry(.07, .14, 3), M(0xfffdf4), 0, -.22, 0, g); tail.rotation.z = PI; return g; };
@@ -47,5 +51,5 @@ const tag = txt => `<div class="pill tag">${txt}</div>`;
 const name = (top, txt) => `<div class="lab big"><small>${top}</small>${txt}</div>`;
 const stamp = txt => `<div class="stamp" style="color:#c92a2a;border-color:#c92a2a">${txt}</div>`;
 const badge = (b, s) => `<div class="badge"><b>${b}</b><span>${s}</span></div>`;
-const TOP = FX(540, 340);
+const TOP = FX(540, 310);
 document.head.insertAdjacentHTML("beforeend", "<style>.ov .lab:not(.big){background:#2b2733;padding:14px 30px;border-radius:30px;border:6px solid #1d1a1f;box-shadow:0 7px 0 #1d1a1f}.ov{max-width:1040px !important}.ov .r2{width:max-content;max-width:1040px;flex-wrap:nowrap}.ov .r2 .lab{white-space:nowrap;font-size:46px !important;width:max-content;max-width:none;flex:none}.ov .lab.big{background:#2b2733;padding:14px 40px;border-radius:30px}</style>");
