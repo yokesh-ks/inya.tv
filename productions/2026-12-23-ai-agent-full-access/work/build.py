@@ -24,7 +24,9 @@ def at(ph, after=0.0): return round(WORDS[find(ph, after)]["start"], 3)
 def endat(ph, after=0.0):
     i = find(ph, after); toks = [norm(x) for x in ph.split() if norm(x)]
     return round(WORDS[i + len(toks) - 1]["end"], 3)
-END = round(WORDS[-1]["end"] + 2.2, 3)
+# the outro card (thanks / like and share) runs for the last 3 s, after the closing card has had 1.8 s
+OUTRO = round(WORDS[-1]["end"] + 1.8, 3)
+END = round(OUTRO + 3.0, 3)
 
 # ---------------- beat anchors (one key per beat word/phrase, matches beats.md)
 P = dict(
@@ -73,6 +75,7 @@ P = dict(
   trustdesigned="trust designed to run out")
 E = {k: at(v) for k, v in P.items()}
 E["end"] = END
+E["outro"] = OUTRO
 E["reads_end"] = endat(P["reads"])
 E["bytheend_end"] = endat(P["remembernoth"])
 
@@ -137,6 +140,8 @@ tr("voiceover.wav", 0, END, 1.0, lane=9)
 # candidates, ~16dB under the voice (vol .07 sits well under narration at vol 1.0)
 tr("music/HoliznaCC0 - Atmosphere 4.mp3", 0, END, 0.07, fin=2.0, fout=2.5, lane=8)
 
+# outro card
+tr("notification-alert-clear.wav", OUTRO + .05, .7, .3)
 # beat 1 -- hook: avatar appears
 tr("shimmer-medium-soft.wav", 0, 1.8, .18, fin=.1, fout=1.0)
 tr("notification-alert-clear.wav", 0.25, .7, .4)
@@ -213,7 +218,12 @@ tr("writing-pencil-tick.wav", e["lesspower"] + 1.0, .4, .35)
 
 # ---------------- page
 DATA = json.dumps(dict(E=E, end=END))
-html = open(os.path.join(HERE, "scene_template.html"), encoding="utf-8").read()
+# the 3D scene is React Three Fiber (r3f/) using the models in assets/toon3d
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "assets", "toon3d"))
+import bundle
+bundle.bundle(os.path.join(HERE, "r3f", "main.jsx"), os.path.join(A, "scene.js"))
+html = open(os.path.join(HERE, "r3f", "shell.html"), encoding="utf-8").read()
 html = html.replace("__END__", f"{END:.3f}").replace("__DATA__", DATA).replace("__AUDIO__", "\n".join(aud)).replace("__RW__", str(RW)).replace("__RH__", str(RH))
 open(os.path.join(VID, "index.html"), "w", encoding="utf-8").write(html)
 print(f"built {END:.1f}s, {len(groups)} caption groups, {len(aud)} audio clips, 3D {RW}x{RH}")

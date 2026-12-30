@@ -127,6 +127,13 @@ state files into the repo:
   or an existing transcript) and the search-phrase step uses YouTube's free,
   keyless autocomplete only.
 
+## 3D asset library (`assets/toon3d`)
+
+InyaTv's own toon 3D models as `.glb` files (built from `source/` by `export.py`), with
+real-world colours. Productions load them with `@toon3d/core/Model.jsx` (React Three Fiber); `assets/toon3d/README.md` has the catalogue and how to add one. Use these
+before building a new model, and keep reusable models there, not inside a production. Install
+once with `npm ci --prefix assets/toon3d`.
+
 ## Website (`apps/web`)
 
 The public inya.tv site: a fresh Astro site (Tailwind 4, shadcn/ui components restyled in

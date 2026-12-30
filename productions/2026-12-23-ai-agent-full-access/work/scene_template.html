@@ -10,31 +10,32 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#10141c; }
 #root { width:100%; height:100%; position:relative; font-family:'Nunito','Segoe UI',Arial,sans-serif; }
 #world { position:absolute; left:0; top:0; width:1080px; height:1920px; }
 .ov { position:absolute; left:0; top:0; pointer-events:none; opacity:0; max-width:700px; }
-.lab { font-weight:900; font-size:44px; color:#fff; -webkit-text-stroke:9px #1d1a1f; paint-order:stroke fill; white-space:normal; text-align:center; line-height:1.1; text-shadow:0 5px 0 #1d1a1f; max-width:620px; }
-.big { font-size:62px; color:#ffd84a; -webkit-text-stroke:11px #1d1a1f; }
-.big small { display:block; font-size:32px; color:#fff; -webkit-text-stroke:8px #1d1a1f; }
-.lab.red { max-width:250px; } .lab.wide { max-width:560px; } .red { color:#ff6161; } .blue { color:#8fdcff; } .green { color:#86ea7c; } .yel { color:#ffd84a; } .cyan { color:#6af0ff; }
+.lab { font-weight:900; font-size:60px; color:#fff; -webkit-text-stroke:9px #1d1a1f; paint-order:stroke fill; white-space:normal; text-align:center; line-height:1.1; text-shadow:0 5px 0 #1d1a1f; max-width:620px; }
+.big { font-size:76px; color:#ffd84a; -webkit-text-stroke:11px #1d1a1f; }
+.big small { display:block; font-size:40px; color:#fff; -webkit-text-stroke:8px #1d1a1f; }
+.lab.red { max-width:420px; } .lab.wide { max-width:560px; } .red { color:#ff6161; } .blue { color:#8fdcff; } .green { color:#86ea7c; } .yel { color:#ffd84a; } .cyan { color:#6af0ff; }
 .mk { width:88px; height:88px; border-radius:50%; border:8px solid #1d1a1f; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:900; color:#fff; box-shadow:0 7px 0 #1d1a1f; flex:none; }
 .x { background:#ff4b4b; } .ok { background:#38c172; }
 .r2 { display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center; max-width:680px; }
 .pill { padding:12px 30px; border-radius:60px; border:7px solid #1d1a1f; background:#fff; color:#1d1a1f; font-weight:900; font-size:38px; white-space:nowrap; box-shadow:0 8px 0 #1d1a1f; }
 .tag { background:#2b2733; color:#fff; border-color:#1d1a1f; font-size:42px; }
-.card { background:#fffdf4; border:8px solid #1d1a1f; border-radius:38px; box-shadow:0 12px 0 #1d1a1f; padding:22px 34px; color:#1d1a1f; font-weight:900; max-width:640px; }
-.card h4 { font-size:34px; margin-bottom:6px; color:#6b5a4a; }
-.row { display:flex; align-items:center; gap:18px; font-size:36px; margin:10px 0; white-space:nowrap; opacity:.35; }
+.card { background:#fffdf4; border:8px solid #1d1a1f; border-radius:38px; box-shadow:0 12px 0 #1d1a1f; padding:22px 34px; color:#1d1a1f; font-weight:900; max-width:760px; }
+.card h4 { font-size:44px; margin-bottom:6px; color:#6b5a4a; }
+.row { display:flex; align-items:center; gap:18px; font-size:46px; margin:10px 0; white-space:nowrap; opacity:.35; }
 .row.on { opacity:1; }
 .tk { width:52px; height:52px; border-radius:50%; border:6px solid #1d1a1f; display:flex; align-items:center; justify-content:center; font-size:30px; color:#fff; background:#d9d4ca; flex:none; }
 .row.on .tk { background:#38c172; } .row.on .tk.xx { background:#ff4b4b; }
 .stamp { font-weight:900; font-size:84px; color:#ff3b3b; border:12px solid #ff3b3b; border-radius:24px; padding:0 30px; letter-spacing:1px; background:rgba(255,253,244,.92); white-space:nowrap; box-shadow:0 10px 0 rgba(29,26,31,.85); }
 .badge { background:#fffdf4; border:7px solid #1d1a1f; border-radius:30px; padding:12px 26px; box-shadow:0 8px 0 #1d1a1f; color:#1d1a1f; font-weight:900; text-align:center; max-width:460px; }
 .badge b { display:block; font-size:52px; color:#ff4b4b; } .badge span { font-size:29px; color:#6b5a4a; }
-.chip { font-weight:900; font-size:30px; color:#fff; background:#ff4b4b; border:5px solid #1d1a1f; border-radius:18px; padding:8px 20px; white-space:normal; max-width:460px; text-align:center; box-shadow:0 5px 0 #1d1a1f; }
+.chip { font-weight:900; font-size:44px; color:#fff; background:#ff4b4b; border:5px solid #1d1a1f; border-radius:18px; padding:8px 20px; white-space:normal; max-width:460px; text-align:center; box-shadow:0 5px 0 #1d1a1f; }
 #grain { position:absolute; inset:-40px; pointer-events:none; opacity:.13; mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .18  0 0 0 0 .15  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
 #vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(130% 85% at 50% 45%, transparent 55%, rgba(5,5,15,.42) 100%); }
 #flash { position:absolute; inset:0; pointer-events:none; background:#fff; opacity:0; }
+.keys { display:flex; gap:14px; white-space:nowrap; } .keys .pill { opacity:.4; } .keys .pill.on { opacity:1; background:#38c172; color:#fff; }
 #endcard { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding-bottom:260px; opacity:0; pointer-events:none; }
-#endcard div { font-weight:900; font-size:48px; color:#fff; letter-spacing:0px; -webkit-text-stroke:3px #1d1a1f; text-shadow:0 10px 30px rgba(0,0,0,.6); max-width:480px; text-align:center; }
+#endcard div { font-weight:900; font-size:96px; color:#ffd84a; letter-spacing:0px; -webkit-text-stroke:3px #1d1a1f; text-shadow:0 10px 30px rgba(0,0,0,.6); max-width:640px; line-height:1.05; text-align:center; }
 </style>
 </head>
 <body>
@@ -104,9 +105,19 @@ const TEX = [];
 function ctex(w, h, draw, rep) { const c = document.createElement("canvas"); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } t.userData = { c, draw }; draw(c.getContext("2d"), w, h); TEX.push(t); return t; }
 function redraw(t, ...a) { t.userData.draw(t.userData.c.getContext("2d"), t.userData.c.width, t.userData.c.height, ...a); t.needsUpdate = true; }
 function mesh(geo, mat, x = 0, y = 0, z = 0, parent = scene, ol = true) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.userData.ol = ol; parent.add(m); return m; }
-function rbox(w, h, d, r = .04, s = 3) { const g = new THREE.BoxGeometry(w, h, d, s, s, s), p = g.attributes.position, v = new THREE.Vector3(), hw = w / 2 - r, hh = h / 2 - r, hd = d / 2 - r;
-  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const c = V(clamp(v.x, -hw, hw), clamp(v.y, -hh, hh), clamp(v.z, -hd, hd)); const n = v.clone().sub(c); if (n.lengthSq() > 1e-9) n.setLength(r); p.setXYZ(i, c.x + n.x, c.y + n.y, c.z + n.z); }
-  g.computeVertexNormals(); return g; }
+function rbox(w, h, d, r = .04) {
+  r = Math.min(r, w / 2, h / 2, d / 2);
+  const g = new THREE.BoxGeometry(w, h, d, 3, 3, 3), p = g.attributes.position, v = V(0, 0, 0);
+  const row = (a, size) => Math.abs(a) < size / 2 - 1e-6 ? Math.sign(a) * (size / 2 - r) : a;
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i); v.set(row(v.x, w), row(v.y, h), row(v.z, d));
+    const c = V(clamp(v.x, r - w / 2, w / 2 - r), clamp(v.y, r - h / 2, h / 2 - r), clamp(v.z, r - d / 2, d / 2 - r));
+    const n = v.clone().sub(c); if (n.lengthSq() > 1e-12) n.setLength(r);
+    p.setXYZ(i, c.x + n.x, c.y + n.y, c.z + n.z);
+  }
+  g.computeVertexNormals(); return g;
+}
+const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 const box = (w, h, d, mat, x, y, z, parent = scene, r = 0, ol = true) => mesh(r ? rbox(w, h, d, r) : new THREE.BoxGeometry(w, h, d), mat, x, y, z, parent, ol);
 const sph = (r, mat, x, y, z, parent = scene, ol = true, seg = 18) => mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * .7)), mat, x, y, z, parent, ol);
 function limb(a, b, r0, r1, mat, parent = scene, ol = true) { const d = b.clone().sub(a), L = d.length(); const m = mesh(new THREE.CylinderGeometry(r1, r0, L, 10), mat, 0, 0, 0, parent, ol); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m; }
@@ -114,13 +125,13 @@ const wpos = o => { const v = V(); o.getWorldPosition(v); return v; };
 
 // ---------- palette: pastel set + one saturated hero color (cyan, the agent)
 const C = { floor: 0x232a3a, floorLine: 0x2f3a52, wall: 0x2a3142, wallBack: 0x242b3a, board: 0x1d2330,
-  cyan: 0x4ff2ff, cyanDk: 0x1c9aa8, green: 0x7be08a, red: 0xff5a5a, amber: 0xffb15a, yel: 0xffd84a,
-  desk: 0x8a93a8, deskTop: 0xaab3c4, slotDark: 0x3a3f4e, metal: 0x9aa3b4, steel: 0x6a7284 };
+  cyan: 0x3fd4e6, cyanDk: 0x1c9aa8, green: 0x7be08a, red: 0xff5a5a, amber: 0xffb15a, yel: 0xffd84a,
+  desk: 0x6f788e, deskTop: 0x8b95a9, slotDark: 0x3a3f4e, metal: 0x9aa3b4, steel: 0x6a7284 };
 
 // ---------- lights (interior control room: cool key + cyan rim off the agent)
 const hemi = new THREE.HemisphereLight(0x8fb6ff, 0x12131c, 1.1); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xdfeeff, 1.3); key.position.set(-3, 6, 4); scene.add(key);
-const rim = new THREE.PointLight(0x4ff2ff, 2.4, 9, 2); rim.position.set(0, 1.6, -0.3); scene.add(rim);
+const key = new THREE.DirectionalLight(0xdfeeff, 1.0); key.position.set(-3, 6, 4); scene.add(key);
+const rim = new THREE.PointLight(0x4ff2ff, 1.1, 9, 2); rim.position.set(0, 1.6, -0.3); scene.add(rim);
 const fillAmber = new THREE.PointLight(0xffb15a, 0.0, 7, 2); fillAmber.position.set(.4, 1.8, -1.0); scene.add(fillAmber);
 
 // ---------- the Grant Room: floor disc + back wall + side hints
@@ -197,11 +208,11 @@ const aGlow = mesh(new THREE.SphereGeometry(.16, 16, 12), cyanGlowM, 0, .62, 0, 
 const aBlob = mesh(new THREE.CircleGeometry(.32, 24), BASIC(0x000000, { transparent: true, opacity: .28, depthWrite: false }), 0, .005, 0, scene, false); aBlob.rotation.x = -PI / 2;
 
 // ---------- prop: sandbox folder (fix #1), drops into a glass cage at (0.5,0.95,-0.9)
-const SANDBOX = new THREE.Group(); SANDBOX.position.set(0.5, 0.95, -0.9); scene.add(SANDBOX);
+const SANDBOX = new THREE.Group(); SANDBOX.position.set(0.5, 1.07, -0.9); scene.add(SANDBOX);
 const folderTex = ctex(128, 96, (g, w, h) => { g.fillStyle = "#ffd84a"; g.fillRect(0, 0, w, h); g.fillStyle = "#e0a62c"; g.fillRect(0, 0, w, 18); });
-box(.16, .02, .12, BASIC(0xffffff, { map: folderTex }), 0, -.03, 0, SANDBOX, .01);
+box(.17, .13, .02, BASIC(0xffffff, { map: folderTex }), 0, -.04, 0, SANDBOX, .008);
 const cage = box(.24, .26, .22, BASIC(0xbfe9ff, { transparent: true, opacity: .25, depthWrite: false }), 0, .02, 0, SANDBOX, .01, false);
-mesh(new THREE.EdgesGeometry(new THREE.BoxGeometry(.24, .26, .22)), new THREE.LineBasicMaterial({ color: 0x8fdcff }), 0, .02, 0, SANDBOX, false);
+const cageEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.24, .26, .22)), new THREE.LineBasicMaterial({ color: 0x8fdcff })); cageEdges.position.y = .02; SANDBOX.add(cageEdges);
 
 // ---------- prop: terminal console (wrong tool) at (0.6,1.0,-1.2); swapped for allowlist at fix #2
 const TERM = new THREE.Group(); TERM.position.set(0.6, 1.0, -1.2); scene.add(TERM);
@@ -219,18 +230,35 @@ const allowTex = ctex(176, 240, (g, w, h) => { g.fillStyle = "#fffdf4"; g.fillRe
 mesh(new THREE.PlaneGeometry(.2, .27), BASIC(0xffffff, { map: allowTex }), 0, 0, .012, ALLOW, false);
 
 // ---------- prop: database rack (victim), cracks red on the delete-table beat
-const DB = new THREE.Group(); DB.position.set(-1.2, 0.9, -1.6); scene.add(DB);
+const DB = new THREE.Group(); DB.position.set(-1.0, 1.2, -1.15); scene.add(DB);
 box(.22, .5, .18, M(0x3a4254), 0, -.02, 0, DB, .02);
 const dbLights = []; for (let i = 0; i < 3; i++) dbLights.push(mesh(new THREE.BoxGeometry(.02, .02, .01), BASIC(0x7be08a), .07, .15 - i * .1, .1, DB, false));
 const dbCrack = mesh(new THREE.PlaneGeometry(.2, .46), BASIC(0xff5a5a, { transparent: true, opacity: 0, depthWrite: false }), 0, -.02, .091, DB, false);
 const dbRing2 = mesh(new THREE.RingGeometry(.02, .3, 32), BASIC(0xff5a5a, { transparent: true, opacity: 0, side: THREE.DoubleSide }), 0, -.27, 0, DB, false); dbRing2.rotation.x = -PI / 2;
 
 // ---------- prop: network globe above desk center-back (0,1.65,-1.3)
-const GLOBE = new THREE.Group(); GLOBE.position.set(0, 1.65, -1.3); scene.add(GLOBE);
-const globeTex = ctex(256, 128, (g, w, h) => { g.fillStyle = "#1c6b78"; g.fillRect(0, 0, w, h); g.strokeStyle = "#bfe9ff"; g.lineWidth = 2;
-  for (let i = 0; i < 8; i++) { g.beginPath(); g.ellipse(w / 2, h / 2, (i + 1) * 14, h / 2, 0, 0, 7); g.stroke(); }
-  for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, i * h / 6); g.lineTo(w, i * h / 6); g.stroke(); } });
-const globeSphere = mesh(new THREE.SphereGeometry(.16, 24, 16), BASIC(0xffffff, { map: globeTex }), 0, 0, 0, GLOBE);
+const GLOBE = new THREE.Group(); GLOBE.position.set(0, 1.86, -1.3); scene.add(GLOBE);
+const globeTex = (() => {
+  const LAND = [
+    [[-168,66],[-140,70],[-95,72],[-80,63],[-55,52],[-66,44],[-76,35],[-81,25],[-97,26],[-97,18],[-87,15],[-83,8],[-105,20],[-117,32],[-125,42],[-132,55],[-152,59],[-165,55]],
+    [[-55,60],[-42,60],[-20,70],[-25,82],[-55,82],[-72,77]],
+    [[-78,8],[-60,10],[-35,-6],[-39,-18],[-48,-27],[-58,-38],[-67,-55],[-74,-50],[-71,-18],[-81,-5]],
+    [[-17,15],[-10,30],[-6,36],[10,37],[32,31],[43,11],[51,11],[40,-5],[40,-16],[32,-29],[18,-35],[12,-18],[9,4],[-8,4]],
+    [[-9,37],[-9,44],[-2,49],[-6,58],[5,62],[25,71],[60,69],[105,77],[140,72],[180,68],[180,65],[160,60],[142,54],[135,43],[122,39],[122,30],[108,20],[109,11],[100,3],[97,16],[88,22],[80,8],[72,20],[66,25],[57,26],[60,22],[52,13],[43,13],[35,28],[35,36],[27,37],[22,37],[13,45],[3,43],[-2,36]],
+    [[130,31],[141,36],[142,45],[140,41],[132,34]],
+    [[96,5],[106,-6],[120,-9],[141,-3],[150,-10],[131,-1],[118,6],[105,1]],
+    [[114,-22],[130,-12],[142,-11],[153,-27],[146,-39],[132,-32],[115,-34]],
+    [[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]]];
+  return ctex(1024, 512, (g, w, h) => {
+    g.fillStyle = "#1c6b9a"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(191,233,255,.35)"; g.lineWidth = 2;
+    for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo(i * w / 12, 0); g.lineTo(i * w / 12, h); g.stroke(); }
+    for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, i * h / 6); g.lineTo(w, i * h / 6); g.stroke(); }
+    g.fillStyle = "#7be08a";
+    LAND.forEach(poly => { g.beginPath(); poly.forEach(([lon, lat], i) => { const x = (lon + 180) / 360 * w, y = (90 - lat) / 180 * h; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); });
+  });
+})();
+const globeSphere = mesh(new THREE.SphereGeometry(.16, 64, 40), BASIC(0xffffff, { map: globeTex }), 0, 0, 0, GLOBE);
 const dotTex = ctex(32, 32, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#4ff2ff"; g.beginPath(); g.arc(w / 2, h / 2, 10, 0, 7); g.fill(); });
 const ghostTex = ctex(256, 128, (g, w, h) => {});
 const globeGhost = mesh(new THREE.SphereGeometry(.165, 20, 14), BASIC(0xffffff, { map: ghostTex, transparent: true, opacity: .7 }), 0, 0, 0, GLOBE, false);
@@ -238,17 +266,24 @@ function drawGhost(off) { const c = ghostTex.userData.c, g = c.getContext("2d");
   for (let i = 0; i < 8; i++) g.fillText("01 10 11 00", (off * 40 + i * 70) % 300 - 40, 10 + i * 16); ghostTex.needsUpdate = true; }
 
 // ---------- prop: firewall gate (fix #3), slides up in front of the globe at (0,1.35,-1.55)
-const GATE = new THREE.Group(); GATE.position.set(0, 1.35, -1.55); scene.add(GATE);
-box(.34, .5, .04, M(0x5a6478), 0, 0, 0, GATE, .02);
-for (let i = -1; i <= 1; i++) for (let j = -2; j <= 2; j++) box(.1, .08, .042, M(0x4a5468), i * .11, j * .09, .001, GATE, .006, false);
+const GATE = new THREE.Group(); GATE.position.set(0.55, 1.3, -1.3); scene.add(GATE);
+const mortar = M(0xd8cbb8), brickM = [M(0xb83a2a), M(0xa83022), M(0xc44a32)];
+box(.45, .52, .034, mortar, 0, 0, 0, GATE, .004);
+for (let r = 0; r < 8; r++) {  // every other course is shifted by half a brick
+  const edges = r % 2 ? [-.225, -.1688, -.0563, .0563, .1688, .225] : [-.225, -.1125, 0, .1125, .225];
+  for (let i = 0; i + 1 < edges.length; i++) {
+    const w = edges[i + 1] - edges[i] - .008;
+    box(w, .057, .05, brickM[(r * 2 + i) % 3], (edges[i] + edges[i + 1]) / 2, -.2275 + r * .065, 0, GATE, .005);
+  }
+}
 
 // ---------- prop: card (payment) at (0.3,0.9,-0.75); replaced by spending gate at fix #4
-const CARD = new THREE.Group(); CARD.position.set(0.3, 0.9, -0.75); scene.add(CARD);
+const CARD = new THREE.Group(); CARD.position.set(0.3, 0.945, -0.75); scene.add(CARD);
 box(.16, .01, .1, M(0xffb15a), 0, 0, 0, CARD, .012);
 const cardGlow = mesh(new THREE.PlaneGeometry(.17, .11), BASIC(0xffe0a0, { transparent: true, opacity: .3, depthWrite: false }), 0, .007, 0, CARD, false); cardGlow.rotation.x = -PI / 2;
-const BAG = new THREE.Group(); BAG.position.set(0.55, 1.1, -0.7); scene.add(BAG);
+const BAG = new THREE.Group(); BAG.position.set(0.55, 0.995, -0.7); scene.add(BAG);
 box(.09, .12, .06, M(0x9ec77a), 0, 0, 0, BAG, .02);
-const SPEND = new THREE.Group(); SPEND.position.set(0.3, 0.9, -0.75); scene.add(SPEND);
+const SPEND = new THREE.Group(); SPEND.position.set(0.3, 0.96, -0.75); scene.add(SPEND);
 box(.1, .1, .09, M(0x6a7284), 0, .03, 0, SPEND, .015);
 mesh(new THREE.TorusGeometry(.035, .012, 8, 16), M(0x6a7284), 0, .1, 0, SPEND);
 const keypadTex = ctex(64, 64, (g, w, h) => { g.fillStyle = "#1d2330"; g.fillRect(0, 0, w, h); g.fillStyle = "#4ff2ff"; g.font = "900 14px monospace"; g.textAlign = "center"; g.fillText("* * *", w / 2, h / 2 + 5); });
@@ -264,16 +299,15 @@ function drawMem(u) { const c = memTex.userData.c, g = c.getContext("2d"); g.cle
   for (let i = 0; i < 6; i++) g.fillText("pw:" + (1000 + i * 37 + Math.floor(u * 90)), 4, 18 + i * 20); memTex.needsUpdate = true; }
 
 // ---------- prop: shared-password chain (vulnerable) at (-0.6,0.9,-0.9); replaced by token vault at fix #6
-const CHAIN = new THREE.Group(); CHAIN.position.set(-0.6, 0.9, -0.9); scene.add(CHAIN);
+const CHAIN = new THREE.Group(); CHAIN.position.set(-0.6, 1.02, -0.9); scene.add(CHAIN);
 box(.1, .08, .03, M(0x6a7284), 0, .06, 0, CHAIN, .015);
 mesh(new THREE.TorusGeometry(.03, .01, 8, 14), M(0x6a7284), 0, .13, 0, CHAIN);
 for (let i = 0; i < 4; i++) { const link = mesh(new THREE.TorusGeometry(.025, .007, 6, 10), M(0x8a93a8), i % 2 ? .02 : -.02, .18 + i * .045, 0, CHAIN); link.rotation.x = i % 2 ? PI / 2 : 0; }
-const VAULT = new THREE.Group(); VAULT.position.set(-0.6, 0.9, -0.9); scene.add(VAULT);
+const VAULT = new THREE.Group(); VAULT.position.set(-0.6, 1.02, -0.9); scene.add(VAULT);
 box(.16, .18, .13, M(0x5a6478), 0, 0, 0, VAULT, .02);
 box(.1, .1, .01, M(0x3a4254), 0, 0, .066, VAULT, .01, false);
 const keyIconTex = ctex(48, 48, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#4ff2ff"; g.beginPath(); g.arc(16, 16, 9, 0, 7); g.fill(); g.fillRect(14, 22, 5, 20); g.fillRect(14, 36, 10, 5); });
 mesh(new THREE.PlaneGeometry(.045, .045), BASIC(0xffffff, { map: keyIconTex, transparent: true }), 0, .02, .072, VAULT, false);
-const vaultRing = mesh(new THREE.RingGeometry(.03, .038, 24, 1, 0, PI * 2), BASIC(0x4ff2ff, { transparent: true, opacity: .9, side: THREE.DoubleSide }), 0, -.02, .072, VAULT, false);
 
 // ---------- prop: envelope (phishing) flies in from off-frame right, lands at (0.9,1.3,-0.8)
 const ENV = new THREE.Group(); ENV.position.set(3.5, 1.3, -0.8); scene.add(ENV);
@@ -289,6 +323,160 @@ mesh(new THREE.PlaneGeometry(.045, .045), BASIC(0xffffff, { map: extTex, transpa
 
 // ---------- grocery "no" stamp + credential-leak key shard + stat ticker ring (small accents)
 const keyShard = mesh(new THREE.ConeGeometry(.018, .05, 4), M(0x4ff2ff), -0.6, 1.1, -0.9, scene, true, 8); keyShard.visible = false;
+
+
+// ---------- detailed models, shaded and outlined like the rest of the toon world
+const BM = (c, x = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: GM, ...x });
+const PBR = (color, roughness, metalness, map = null) => BM(color, map ? { map } : {});
+function grainTex(base) { return ctex(8, 8, g => { g.fillStyle = base; g.fillRect(0, 0, 8, 8); }, [1, 1]); }
+const part = (w, h, d, material, x, y, z, parent, r = .008) => mesh(rbox(w, h, d, r), material, x, y, z, parent, Math.min(w, h) > .12);
+const noOutlines = g => g;
+// A flat shape from [x, y] points with rounded corners, given a little thickness.
+function plate(points, depth, color, parent, z = 0, radius = .03) {
+  const s = new THREE.Shape(), n = points.length, pt = i => new THREE.Vector2(...points[(i + n) % n]);
+  for (let i = 0; i < n; i++) {
+    const c = pt(i), towards = o => c.clone().add(o.sub(c).setLength(Math.min(radius, c.distanceTo(pt(i + 1)) / 2, c.distanceTo(pt(i - 1)) / 2)));
+    const a = towards(pt(i - 1)), b = towards(pt(i + 1));
+    i ? s.lineTo(a.x, a.y) : s.moveTo(a.x, a.y);
+    s.quadraticCurveTo(c.x, c.y, b.x, b.y);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelThickness: .006, bevelSize: .006, bevelSegments: 2, curveSegments: 6 });
+  g.translate(0, 0, -depth / 2);
+  return mesh(g, color.isMaterial ? color : M(color), 0, 0, z, parent);
+}
+const real = {
+  folder({ x = 0, y = 0, z = 0, to = scene } = {}) {
+    const g = group(to, x, y, z);
+    const card = PBR(0xffffff, .92, 0, grainTex("#b98d55", .07, 3)), paper = PBR(0xffffff, .85, 0, grainTex("#f4f1e8", .025));
+    for (const t of [card.map, paper.map]) t.repeat.set(2, 2);
+    plate([[-.3, 0], [.3, 0], [.3, .39], [.02, .39], [-.035, .435], [-.3, .435]], .008, card, g, -.035, .012);
+    for (let i = 0; i < 4; i++) plate([[-.27, .012], [.27, .012], [.27, .4 - i * .006], [-.27, .4 - i * .006]], .0025, paper, g, -.022 + i * .006, .004).rotation.z = (hash(i) - .5) * .03;
+    const cover = group(g, 0, .002, .014); cover.rotation.x = .1;
+    plate([[-.305, 0], [.305, 0], [.305, .345], [-.305, .345]], .008, card, cover, 0, .012);
+    part(.2, .065, .003, paper, 0, .22, .0075, cover, .001);
+    for (const [ly, w] of [[.232, .14], [.21, .1]]) part(w, .006, .001, PBR(0x3a3f4a, .8), 0, ly, .0095, cover, .0004);
+    return noOutlines(g);
+  },
+  server({ x = 0, y = 0, z = 0, to = scene } = {}) {
+    const g = group(to, x, y, z);
+    const brushed = grainTex("#9a9a9a", .1, 40), shell = PBR(0x454b55, .42, .85, brushed), face = PBR(0x23272e, .5, .7, brushed);
+    const black = PBR(0x07080a, .7), rail = PBR(0xc4c9d1, .28, 1);
+    part(.55, 1.2, .45, shell, 0, .6, 0, g, .012);
+    for (let i = 0; i < 6; i++) {
+      const uy = .13 + i * .185;
+      part(.49, .16, .02, face, 0, uy, .228, g, .005);
+      for (let s = 0; s < 14; s++) part(.011, .1, .004, black, -.19 + s * .019, uy, .24, g, .002); // vents
+      for (const [lx, c] of [[.13, 0x46ff7a], [.165, i % 3 ? 0x46ff7a : 0xffb030]])
+        mesh(new THREE.SphereGeometry(.008, 10, 8), new THREE.MeshBasicMaterial({ color: c }), lx, uy - .04, .241, g);
+      part(.014, .09, .02, rail, .222, uy, .245, g, .005); // handle
+    }
+    return noOutlines(g);
+  },
+  padlock({ x = 0, y = 0, z = 0, to = scene } = {}) {
+    const g = group(to, x, y, z);
+    const brass = PBR(0xd4a84b, .34, 1, grainTex("#c8c8c8", .05, 30)), steel = PBR(0xd9dde3, .16, 1), dark = PBR(0x141414, .6, .5);
+    part(.34, .27, .12, brass, 0, .135, 0, g, .035);
+    mesh(new THREE.TorusGeometry(.105, .028, 20, 48, PI), steel, 0, .345, 0, g);
+    for (const s of [-1, 1]) mesh(new THREE.CylinderGeometry(.028, .028, .09, 24), steel, s * .105, .3, 0, g);
+    const keyway = mesh(new THREE.CylinderGeometry(.033, .033, .006, 24), steel, 0, .15, .061, g); keyway.rotation.x = PI / 2;
+    part(.011, .04, .004, dark, 0, .145, .066, g, .002);
+    for (const ry of [.04, .07]) part(.3, .006, .004, PBR(0xa87f30, .4, 1), 0, ry, .061, g, .002);
+    return noOutlines(g);
+  },
+};
+
+function dressRobot({ hips, chest, head, arms, accent, keep }) {
+  hips.traverse(o => { if (o.isMesh) o.visible = false; });
+  if (keep) keep.traverse(o => { o.visible = true; });
+  const shell = accent;
+  const glass = BASIC(0x0c1018);
+  const glow = new THREE.MeshBasicMaterial({ color: 0xeaffff });
+  const HALF = Math.PI / 2;
+  const soft = (r, len, m, y, p) => mesh(new THREE.CapsuleGeometry(r, len, 16, 40), m, 0, y, 0, p);
+  // body: one smooth egg
+  const body = [[0, -.02], [.09, -.005], [.145, .07], [.176, .2], [.186, .34], [.174, .48], [.142, .6], [.095, .675], [.045, .708], [0, .715]];
+  const egg = mesh(new THREE.LatheGeometry(new THREE.SplineCurve(body.map(q => new THREE.Vector2(...q))).getPoints(64), 72), shell, 0, 0, 0, hips);
+  egg.scale.z = .8;
+  // head: a soft oval with a dark face and two eyes
+  const collar = mesh(new THREE.TorusGeometry(.062, .009, 16, 64), M(0x1c9aa8), 0, -.128, 0, head); collar.rotation.x = HALF;
+  const skull = mesh(new THREE.SphereGeometry(.162, 64, 48), shell, 0, .012, 0, head); skull.scale.set(1.14, .96, 1);
+  const face = mesh(new THREE.SphereGeometry(.1635, 64, 32, HALF - .9, 1.8, 1.12, .86), glass, 0, .012, 0, head); face.scale.set(1.14, .96, 1);
+  const eyes = [-1, 1].map(s => {
+    const g = group(head, s * .05, .022, .162); g.rotation.y = s * .31;
+    mesh(new THREE.CapsuleGeometry(.017, .02, 8, 20), glow, 0, 0, 0, g, false).scale.z = .25; return g;
+  });
+  // arms: two smooth segments and a round hand
+  arms.forEach(a => {
+    soft(.04, .2, shell, -.15, a.sh);
+    soft(.036, .17, shell, -.125, a.el);
+    mesh(new THREE.SphereGeometry(.047, 40, 28), M(0xe8fbff), 0, -.012, 0, a.hand);
+  });
+  return { eyes };
+}
+
+// sandbox: a real manila folder with papers
+SANDBOX.children.filter(o => o !== cage && o !== cageEdges).forEach(o => o.visible = false);
+real.folder({ y: -.11, to: SANDBOX }).scale.setScalar(.33);
+// database: server rack with vents, lights and handles
+DB.children[0].visible = false; DB.children[0].userData.ol = false; dbLights.forEach(l => l.visible = false);
+real.server({ y: -.27, z: -.02, to: DB }).scale.setScalar(.42);
+dbCrack.position.z = .085;
+// spending gate: brass padlock
+SPEND.children.forEach(o => { o.visible = false; o.userData.ol = false; });
+real.padlock({ y: -.02, to: SPEND }).scale.setScalar(.45);
+// agent: smooth robot with a glass face
+dressRobot({ hips: aHips, chest: aChest, head: aHead, arms: aArms, accent: cyanM, keep: aSash });
+aSash.position.set(.075, -.17, .14); aSash.rotation.y = .3; aSash.material = BASIC(0x000000, { visible: false }); aSash.userData.ol = false;
+// terminal: a laptop with keys and a hinged screen
+TERM.children[0].visible = false; TERM.children[0].userData.ol = false;
+box(.3, .016, .2, M(0xc9d1de), 0, -.06, .02, TERM, .006);
+for (let r = 0; r < 4; r++) for (let c = 0; c < 11; c++) box(.02, .006, .018, M(0x2b3140), -.125 + c * .025, -.05, -.045 + r * .025, TERM, .002, false);
+box(.09, .002, .045, M(0x8a93a8), 0, -.051, .085, TERM, 0, false);
+const lid = group(TERM, 0, -.052, -.08); lid.rotation.x = -.16;
+box(.3, .2, .012, M(0xc9d1de), 0, .1, -.006, lid, .005);
+lid.add(termScreen); termScreen.rotation.set(0, 0, 0); termScreen.position.set(0, .102, .003); termScreen.scale.set(1.36, 1.5, 1);
+lid.add(cursor); cursor.rotation.set(0, 0, 0); cursor.position.set(.05, .075, .005);
+// allowlist: the checklist stands on a monitor foot
+ALLOW.position.y = 1.16;
+box(.03, .06, .02, M(0x3a3f4e), 0, -.175, -.004, ALLOW, .004);
+box(.13, .016, .08, M(0x3a3f4e), 0, -.21, 0, ALLOW, .005);
+// grocery bag: kraft paper, handles, a loaf and greens
+BAG.children[0].material = M(0xc79a62);
+for (const z of [-.026, .026]) mesh(new THREE.TorusGeometry(.022, .004, 8, 24, PI), M(0x8a6638), 0, .06, z, BAG);
+mesh(new THREE.CapsuleGeometry(.018, .06, 8, 20), M(0xe0a050), -.018, .075, 0, BAG).rotation.z = .25;
+sph(.024, M(0x4fae4a), .022, .07, 0, BAG);
+// payment card: stripe, chip and number
+box(.16, .003, .022, M(0x2b2f38), 0, .007, -.026, CARD, 0, false);
+box(.028, .004, .022, M(0xffd84a), -.048, .007, .008, CARD, .001, false);
+for (let i = 0; i < 4; i++) box(.022, .003, .007, M(0xfffdf4), -.052 + i * .033, .007, .034, CARD, 0, false);
+// vault: a safe with a framed door, hinges, combination dial, expiry ring and wheel handle
+VAULT.children.forEach(o => { o.visible = false; o.userData.ol = false; });
+const vbody = M(0x34405a), vdoor = M(0x55657f), vsteel = M(0xd9dde3), vgold = BM(0xffc83d, { emissive: 0x6b3d00 }), vdark = M(0x1b1f29);
+box(.21, .2, .13, vbody, 0, .02, 0, VAULT, .018);
+for (const sx of [-1, 1]) box(.04, .022, .11, vdark, sx * .07, -.084, 0, VAULT, .006);
+box(.176, .168, .016, vdoor, 0, .02, .068, VAULT, .007);
+for (const sy of [-1, 1]) mesh(new THREE.CylinderGeometry(.009, .009, .036, 16), vsteel, -.092, .02 + sy * .048, .074, VAULT);
+for (const sx of [-1, 1]) for (const sy of [-1, 1]) sph(.0055, vsteel, sx * .072, .02 + sy * .068, .077, VAULT, false);
+const dialTex = ctex(256, 256, (g, w, h) => { g.fillStyle = "#eef2f7"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.strokeStyle = "#1d1a1f"; g.lineCap = "round";
+  for (let i = 0; i < 40; i++) { const a = i * Math.PI / 20, r = i % 5 ? 108 : 92; g.lineWidth = i % 5 ? 4 : 9; g.beginPath(); g.moveTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); g.lineTo(128 + Math.cos(a) * 118, 128 + Math.sin(a) * 118); g.stroke(); } });
+mesh(new THREE.CircleGeometry(.038, 48), BASIC(0xffffff, { map: dialTex }), 0, .052, .0775, VAULT, false);
+const vknob = group(VAULT, 0, .052, .084);
+mesh(new THREE.CylinderGeometry(.016, .019, .014, 32), vsteel, 0, 0, 0, vknob).rotation.x = PI / 2;
+box(.004, .014, .003, vdark, 0, .009, .008, vknob, 0, false);
+const vaultRing = mesh(new THREE.RingGeometry(.043, .05, 64, 1, 0, PI * 1.6), BASIC(0x4ff2ff, { side: THREE.DoubleSide }), 0, .052, .078, VAULT, false);
+const vwheel = group(VAULT, 0, -.028, .086);
+mesh(new THREE.TorusGeometry(.027, .0055, 12, 40), vgold, 0, 0, 0, vwheel);
+for (let i = 0; i < 3; i++) box(.058, .006, .006, vgold, 0, 0, 0, vwheel, .002, false).rotation.z = i * PI / 3;
+mesh(new THREE.CylinderGeometry(.009, .009, .016, 20), vsteel, 0, 0, .002, vwheel).rotation.x = PI / 2;
+// memory orb: smooth, with a ring
+orbMesh.geometry = new THREE.SphereGeometry(.1, 48, 32);
+mesh(new THREE.TorusGeometry(.135, .006, 10, 64), M(0xffd84a), 0, 0, 0, ORB, false).rotation.x = 1.25;
+// brand on the desk front
+const brandPanel = box(1.34, .44, .012, M(0x1b1f29), 0, .6, -.592, scene, .02);
+const logoImg = new Image(); logoImg.src = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTU0MCIgaGVpZ2h0PSI0MjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAtNzYgMzg1IDEwNSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJpbnlhLnR2Ij4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCAtNjYpIHNjYWxlKDEuMTMpIj4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0NjNjNCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xNiA1TDMyIDMwTTQ4IDVMMjIgNDciLz4KICAgIDxyZWN0IHg9IjQiIHk9IjE3IiB3aWR0aD0iNTYiIGhlaWdodD0iNDIiIHJ4PSIxMyIgZmlsbD0iIzE0NjNjNCIvPgogICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjciIGQ9Ik0yMy43IDE3TDMyIDMwTTQwLjUgMTdMMjIgNDciLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0zMiAzMEwzMC42IDMyLjJNMjIgNDdMMjIuMSA0Ni45Ii8+CiAgPC9nPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjZjRmN2ZiIiBkPSJNODggLTQ0VjBNODggLTY1Vi02NC45TTExMCAwVi00NE0xMTAgLTI0YTE4IDIwIDAgMCAxIDM2IDBWME0xNjcgLTQ0Vi0yNGExOCAyMCAwIDAgMCAzNiAwVi00NE0yMDMgLTQ0VjRhMTggMTggMCAwIDEtMzIgMTFNMjY1IC00NFYwTTI2NSAtMjJhMjAgMjIgMCAxIDAtNDAgMGEyMCAyMiAwIDEgMCA0MCAwIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiM0ZjlkZmYiIGQ9Ik0yODUgMFYtLjFNMzExIC02MlYtMTRxMCAxNCAxNCAxNGgzTTMwMyAtNDRoMjVNMzQzIC00NEwzNjAgMEwzNzcgLTQ0Ii8+Cjwvc3ZnPgo="; await logoImg.decode();
+const logoTex = ctex(1540, 420, g => g.drawImage(logoImg, 0, 0, 1540, 420)); logoTex.anisotropy = 8;
+const brand = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .3), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, toneMapped: false }));
+brand.position.set(0, .6, -.583); scene.add(brand);
 
 addOutlines();
 
@@ -314,7 +502,7 @@ function expr(t) {
   // breach glitch: red flicker + jitter
   const glitch = (t > E.opensemail && t < E.cutnetwork + .3) ? (Math.sin(t * 40) > .7 ? 1 : 0) : 0;
   const flashT = bump(t, E.installsit - .05, E.installsit + .35, .08);
-  cyanM.color.setHex(glitch ? 0xff5a5a : 0x4ff2ff);
+  cyanM.color.setHex(glitch ? 0xe04848 : C.cyan);
   AGENT.position.x = (glitch ? (hash(Math.floor(t * 50)) - .5) * .03 : 0);
   fillAmber.intensity = glitch ? 1.6 : lerp(fillAmber.intensity, 0, .1);
 }
@@ -333,7 +521,7 @@ function updateSandbox(t) {
   const u = backOut(seg(t, E.sofolder - .05, E.sofolder + .35)) + .0001;
   SANDBOX.visible = t > E.sofolder - .1; SANDBOX.scale.setScalar(Math.max(u, .0001));
   const dropU = clamp(seg(t, E.sofolder - .2, E.sofolder + .05));
-  SANDBOX.position.y = lerp(1.6, 0.95, eIn(dropU));
+  SANDBOX.position.y = lerp(1.7, 1.07, eIn(dropU));
 }
 
 function updateTerminal(t) {
@@ -349,8 +537,8 @@ function updateTerminal(t) {
 }
 
 function updateDB(t) {
-  const inU = backOut(seg(t, E.wrongmove - .05, E.wrongmove + .3)) + .0001;
-  DB.visible = t > E.wrongmove - .1; DB.scale.setScalar(Math.max(inU, .0001));
+  const inU = backOut(seg(t, E.wrongmove - .65, E.wrongmove - .3)) + .0001;
+  DB.visible = t > E.wrongmove - .7; DB.scale.setScalar(Math.max(inU, .0001));
   const crackU = sm(E.deletes, E.deletes + .3, t);
   dbCrack.material.opacity = crackU * (.5 + .4 * Math.sin(t * 14));
   dbRing2.material.opacity = crackU * .7 * (.5 + .5 * Math.sin(t * 6));
@@ -368,7 +556,7 @@ function updateGlobe(t) {
   GLOBE.rotation.y = t * .25;
   const gateU = backOut(seg(t, E.firewall - .1, E.firewall + .3)) + .0001;
   GATE.visible = t > E.firewall - .15; GATE.scale.setScalar(Math.max(gateU, .0001));
-  GATE.position.y = lerp(0.6, 1.35, eOut(seg(t, E.firewall - .1, E.firewall + .3)));
+  GATE.position.y = lerp(0.6, 1.3, eOut(seg(t, E.firewall - .1, E.firewall + .3)));
 }
 
 function updateEnvAndExt(t) {
@@ -393,7 +581,7 @@ function updateCardLine(t) {
   BAG.visible = t > E.realagents + .85 && t < T_CARD_OUT + .35; BAG.scale.setScalar(Math.max(bagU, .0001) * (1 - outU));
   const spendU = backOut(seg(t, T_SPEND_IN, T_SPEND_IN + .35)) + .0001;
   SPEND.visible = t > T_SPEND_IN - .05; SPEND.scale.setScalar(Math.max(spendU, .0001));
-  vaultRing.rotation.z = -t * .4;
+  
 }
 
 function updateMemory(t) {
@@ -411,48 +599,49 @@ function updateChainVault(t) {
   const outU = sm(T_CHAIN_OUT, T_CHAIN_OUT + .3, t);
   CHAIN.visible = t > T_CHAIN_IN - .05 && t < T_CHAIN_OUT + .35; CHAIN.scale.setScalar(Math.max(inU, .0001) * (1 - outU));
   const shardU = bump(t, E.onecred + .1, E.onecred + .6, .2);
-  keyShard.visible = shardU > .02; keyShard.scale.setScalar(shardU); keyShard.position.y = 1.1 + (1 - shardU) * .1; keyShard.rotation.z = t * 8;
+  keyShard.visible = shardU > .02; keyShard.scale.setScalar(shardU); keyShard.position.y = 1.2 + (1 - shardU) * .1; keyShard.rotation.z = t * 8;
   const vaultU = backOut(seg(t, T_VAULT_IN, T_VAULT_IN + .35)) + .0001;
   VAULT.visible = t > T_VAULT_IN - .05; VAULT.scale.setScalar(Math.max(vaultU, .0001));
+  vaultRing.rotation.z = -t * 1.2; vknob.rotation.z = Math.sin(t * 2.4) * 1.4; vwheel.rotation.z = sm(E.tokenvault - .2, E.tokenvault + .5, t) * PI * 1.5;
 }
 
 // ---------- camera keyframes (one continuous camera, one set, no cuts) -- values from beats.md
 const KF = [
-  { t: 0, p: t => vl(V(3.6, 3.5, 4.4), V(2.3, 2.1, 2.6), ease(seg(t, 0, 1.8))), l: t => vl(V(0, 1.7, -1.2), V(0, 1.0, -1.1), ease(seg(t, 0, 1.8))), f: t => lerp(48, 42, seg(t, 0, 1.8)), g: .01 },
+  { t: 0, p: t => vl(V(1.6, 1.9, 2.3), V(0.95, 1.65, 1.35), ease(seg(t, 0, 1.8))), l: V(0, 1.14, -1.0), f: t => lerp(44, 40, seg(t, 0, 1.8)), g: .01 },
   { t: E.check, p: V(1.8, 1.8, 2.0), l: V(0, 1.5, -2.6), f: 38, g: 1.2 },
-  { t: E.reads, p: V(0.65, 1.55, 0.15), l: V(0, 1.3, -1.05), f: 34, g: 1.0 },
+  { t: E.reads, p: V(0.7, 1.55, 0.3), l: V(0, 1.25, -1.05), f: 37, g: 1.0 },
   { t: E.but0, p: V(0.7, 1.3, -0.4), l: V(0.6, 1.0, -1.2), f: 32, g: .8 },
   { t: E.actjudg, p: V(1.6, 1.7, 1.8), l: V(0, 1.1, -1.3), f: 38, g: 1.0 },
-  { t: E.sofolder, p: V(0.9, 1.5, 0.1), l: V(0.5, 0.95, -0.9), f: 30, g: 1.0 },
-  { t: E.sandbox, p: V(0.9, 1.5, 0.1), l: V(0.5, 0.95, -0.9), f: 27, g: .5 },
+  { t: E.sofolder, p: V(1.1, 1.65, 0.45), l: V(0.4, 1.1, -0.95), f: 34, g: 1.0 },
+  { t: E.sandbox, p: V(1.1, 1.65, 0.45), l: V(0.4, 1.1, -0.95), f: 31, g: .5 },
   { t: E.butshell, p: V(0.9, 1.4, -0.1), l: V(0.6, 1.0, -1.2), f: 30, g: .9 },
-  { t: E.wrongmove, p: V(-0.65, 1.45, -0.2), l: V(-1.2, 0.95, -1.6), f: 28, g: .8 },
+  { t: E.wrongmove - .8, p: V(-0.35, 1.6, 0.75), l: V(-1.0, 1.12, -1.15), f: 30, g: .8 },
   { t: E.shelldoesnt, p: V(1.3, 1.6, 1.0), l: V(0, 1.0, -1.2), f: 36, g: 1.0 },
-  { t: E.takeshell, p: V(0.9, 1.4, -0.1), l: V(0.6, 1.0, -1.2), f: 30, g: .9 },
-  { t: E.allowlist, p: V(0.9, 1.4, -0.1), l: V(0.6, 1.0, -1.2), f: 27, g: .5 },
-  { t: E.bigmistake, p: V(0.3, 1.9, -0.3), l: V(0, 1.65, -1.3), f: 32, g: .9 },
-  { t: E.browseweb, p: t => V(0.5 + Math.sin((t - E.browseweb) * .25) * .06, 1.9, -0.1 + (t - E.browseweb) * .003), l: V(0, 1.65, -1.3), f: 32, g: 1.0 },
+  { t: E.takeshell, p: V(0.95, 1.45, 0.0), l: V(0.66, 1.07, -1.2), f: 42, g: .9 },
+  { t: E.allowlist, p: V(0.95, 1.45, 0.0), l: V(0.66, 1.07, -1.2), f: 40, g: .5 },
+  { t: E.bigmistake, p: V(0.6, 1.85, 0.65), l: V(0, 1.6, -1.25), f: 37, g: .9 },
+  { t: E.browseweb, p: t => V(0.65 + Math.sin((t - E.browseweb) * .25) * .06, 1.85, 0.65 + (t - E.browseweb) * .003), l: V(0, 1.6, -1.25), f: 37, g: 1.0 },
   { t: E.opensemail, p: V(1.15, 1.65, 0.35), l: V(0.3, 1.15, -1.0), f: 33, g: 1.0 },
   { t: E.hiddeninstr, p: V(1.0, 1.4, 0.3), l: V(0, 1.1, -1.1), f: 34, g: 1.0 },
-  { t: E.cutnetwork, p: V(0.6, 2.0, 0.3), l: V(0, 1.65, -1.3), f: 32, g: .9 },
-  { t: E.firewall, p: V(0.6, 2.0, 0.3), l: V(0, 1.65, -1.3), f: 30, g: .5 },
+  { t: E.cutnetwork, p: V(0.95, 1.75, 0.75), l: V(0.25, 1.35, -1.25), f: 38, g: .9 },
+  { t: E.firewall, p: V(0.95, 1.75, 0.75), l: V(0.25, 1.35, -1.25), f: 35, g: .5 },
   { t: E.nowfolder, p: V(2.6, 2.3, 2.8), l: V(0, 1.1, -1.3), f: 44, g: 1.3 },
   { t: E.until, p: V(1.6, 1.9, 0.9), l: V(0.15, 0.95, -0.9), f: 36, g: .6 },
-  { t: E.realagents, p: V(0.95, 1.55, 0.3), l: V(0.4, 1.05, -0.8), f: 30, g: .9 },
-  { t: E.stat31, p: V(0.95, 1.55, 0.3), l: V(0.4, 1.05, -0.8), f: 27, g: .5 },
+  { t: E.realagents, p: V(1.0, 1.65, 0.5), l: V(0.3, 1.15, -0.85), f: 37, g: .9 },
+  { t: E.stat31, p: V(1.0, 1.65, 0.5), l: V(0.3, 1.15, -0.85), f: 34, g: .5 },
   { t: E.oneunapproved, p: V(1.3, 1.6, 0.6), l: V(0, 1.05, -1.0), f: 34, g: .9 },
   { t: E.removecard, p: V(1.6, 1.9, 0.9), l: V(0.15, 0.95, -0.9), f: 36, g: .9 },
   { t: E.spendinggate, p: V(1.6, 1.9, 0.9), l: V(0.15, 0.95, -0.9), f: 34, g: .5 },
-  { t: E.stillrem, p: V(0.9, 2.0, -0.25), l: V(0.4, 1.6, -1.15), f: 38, g: .9 },
-  { t: E.wipemem, p: V(0.9, 2.0, -0.25), l: V(0.4, 1.6, -1.15), f: 36, g: .5 },
-  { t: E.onecred, p: V(-0.3, 1.3, -0.1), l: V(-0.3, 0.95, -1.0), f: 30, g: .9 },
+  { t: E.stillrem, p: V(1.45, 1.95, 0.7), l: V(0.2, 1.35, -1.15), f: 37, g: .9 },
+  { t: E.wipemem, p: V(1.45, 1.95, 0.7), l: V(0.2, 1.35, -1.15), f: 34, g: .5 },
+  { t: E.onecred, p: V(-0.25, 1.45, 0.1), l: V(-0.55, 1.08, -0.9), f: 31, g: .9 },
   { t: E.permthesis, p: V(1.2, 1.6, 0.8), l: V(0, 1.1, -1.2), f: 36, g: .9 },
-  { t: E.swaptoken, p: V(-0.3, 1.3, -0.1), l: V(-0.6, 0.9, -0.9), f: 28, g: .9 },
-  { t: E.onetaskkey, p: V(-0.3, 1.3, -0.1), l: V(-0.6, 0.9, -0.9), f: 26, g: .5 },
-  { t: E.tokenvault, p: V(-0.3, 1.3, -0.1), l: V(-0.6, 0.9, -0.9), f: 27, g: .5 },
-  { t: E.bytheend, p: t => vl(V(2.3, 2.1, 2.6), V(3.4, 3.0, 3.6), ease(seg(t, E.bytheend, E.bytheend_end + 1.0))), l: V(0, 1.1, -1.3), f: t => lerp(42, 50, seg(t, E.bytheend, E.bytheend_end + 1.0)), g: 1.2 },
-  { t: E.lesspower, p: t => V(3.4 + Math.sin(t * .09) * .1, 3.0, 3.6 + Math.cos(t * .09) * .1), l: V(0, 1.1, -1.3), f: 50, g: 1.0 },
-  { t: E.thatsleast, p: V(3.4, 3.0, 3.6), l: V(0, 1.1, -1.3), f: 50, g: 1.0 },
+  { t: E.swaptoken, p: V(-0.3, 1.42, 0.15), l: V(-0.6, 0.965, -0.9), f: 29, g: .9 },
+  { t: E.onetaskkey, p: V(-0.3, 1.42, 0.15), l: V(-0.6, 0.965, -0.9), f: 28, g: .5 },
+  { t: E.tokenvault, p: V(-0.3, 1.42, 0.15), l: V(-0.6, 0.965, -0.9), f: 29, g: .5 },
+  { t: E.bytheend, p: t => vl(V(1.6, 1.9, 1.6), V(2.2, 2.3, 2.3), ease(seg(t, E.bytheend, E.bytheend_end + 1.0))), l: V(0, 1.2, -1.3), f: t => lerp(40, 46, seg(t, E.bytheend, E.bytheend_end + 1.0)), g: 1.2 },
+  { t: E.lesspower, p: t => V(2.2 + Math.sin(t * .09) * .1, 2.3, 2.3 + Math.cos(t * .09) * .1), l: V(0, 1.2, -1.3), f: 46, g: 1.0 },
+  { t: E.thatsleast, p: V(2.2, 2.3, 2.3), l: V(0, 1.2, -1.3), f: 46, g: 1.0 },
 ];
 const ev = (x, t) => typeof x === "function" ? x(t) : (x.clone ? x.clone() : x);
 function camK(i, t) { const k = KF[i], raw = { p: ev(k.p, t), l: ev(k.l, t), f: ev(k.f, t) };
@@ -506,7 +695,7 @@ O(`<div class="r2" style="gap:14px"><div class="pill">SANDBOX \u2713</div><div c
 O(lab("UNTIL\u2026", "yel"), E.everythingneed + .6, E.until + .1, FX(540, 400));
 // beat 22-26: card / spending
 O(mx("SAVED CARD ON FILE", "red"), E.until, E.realagents - .1, A(() => CARD.position.clone().add(V(0, .2, 0)), -20));
-O(mx("BOUGHT GROCERIES", "red"), E.boughtgroceries, E.stat31 - .1, A(() => BAG.position, -90));
+O(mx("BOUGHT GROCERIES", "red"), E.boughtgroceries, E.stat31 - .1, () => [700, 1540]);
 O(`<div class="badge"><b>$31</b><span>NO CONFIRMATION</span></div>`, E.stat31, E.oneunapproved - .05, FX(540, 300));
 O(lab("ACROSS EVERY TOOL = A PATTERN", "red wide"), E.oneunapproved, E.removecard - .1, FX(540, 420));
 O(mk("TYPED APPROVAL NEEDED", "green"), E.typedapproval, E.spendinggate + .1, FX(540, 460));
@@ -518,8 +707,8 @@ O(mk("MEMORY WIPED"), E.wipemem + .5, E.onecred - .1, A(() => ORB.position.clone
 // beat 31-32: credential leak
 O(mx("CREDENTIAL LEAKED", "red"), E.onecred, E.permthesis - .1, A(() => CHAIN.position.clone().add(V(0, .3, 0)), -20));
 // beat 33-35: fix #6 token vault
-O(mk("1 TASK \u00B7 1 KEY \u00B7 1 EXPIRY", "green"), E.swaptoken + .8, E.tokenvault + .1, FX(540, 300));
-O(`<div class="lab big"><small>THAT'S THE</small>TOKEN VAULT</div>`, E.tokenvault + .1, E.bytheend - .1, A(() => VAULT.position.clone().add(V(0, .4, 0)), -20));
+O(`<div class="keys"><div class="pill" data-t="${E.onetaskkey + .25}">1 TASK</div><div class="pill" data-t="${E.onetaskkey + .8}">1 KEY</div><div class="pill" data-t="${E.onetaskkey + 1.45}">1 EXPIRY</div></div>`, E.swaptoken + .8, E.tokenvault - .2, FX(540, 360));
+O(`<div class="lab big"><small>THAT'S THE</small>TOKEN VAULT</div>`, E.tokenvault, E.bytheend - .25, FX(540, 360));
 // ending
 O(`<div class="card"><h4>BY THE END</h4><div class="row on">\u2713 1 folder</div><div class="row on">\u2713 5 approved actions</div><div class="row on">\u2713 1 site</div><div class="row on">\u2713 approval to spend</div><div class="row on">\u2713 no memory between jobs</div></div>`, E.bytheend, E.lesspower - .2, FX(540, 360));
 O(`<div class="badge"><b id="taskcount">0</b><span>TASKS COMPLETED</span></div>`, E.lesspower + .3, E.thatsleast - .1, FX(650, 420), { upd: (d, t) => { const n = Math.floor(lerp(0, 47, sm(E.lesspower + .3, E.thatsleast - .3, t))); const el = d.querySelector("#taskcount"); if (el) el.textContent = n; } });
@@ -547,9 +736,9 @@ host.render = (t) => {
   const nf = Math.max(
     (t > E.overnight - .05 && t < E.actjudg - .3) ? .5 - .5 * Math.cos(seg(t, E.overnight - .05, E.overnight + .8) * PI * 4) : 0,
     (t > E.weektwo - .05 && t < E.opensemail - .1) ? .4 : 0);
-  hemi.intensity = lerp(1.1, .55, nf); key.intensity = lerp(1.3, .5, nf); scene.fog.color.setRGB(lerp(.043, .02, nf), lerp(.051, .02, nf), lerp(.078, .04, nf));
+  hemi.intensity = lerp(1.1, .55, nf); key.intensity = lerp(1.0, .45, nf); scene.fog.color.setRGB(lerp(.043, .02, nf), lerp(.051, .02, nf), lerp(.078, .04, nf));
   renderer.setClearColor(scene.fog.color);
-  rim.intensity = 2.4 + Math.sin(t * 2) * .2;
+  rim.intensity = 1.1 + Math.sin(t * 2) * .2;
   expr(t);
   scene.updateMatrixWorld(true);
   updateBoard(t); updateSandbox(t); updateTerminal(t); updateDB(t); updateGlobe(t); updateEnvAndExt(t); updateCardLine(t); updateMemory(t); updateChainVault(t);

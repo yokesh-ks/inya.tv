@@ -57,7 +57,7 @@ existing set pieces, not just "pops in on its word".
 - **Pulsing red ring** under or around the danger spot (two expanding circles, 0.8 s loop) while the narrator describes it.
 - "?" / "!" bubbles over heads; wavy stink lines, sweat drops, ripple circles; a yellow ⚠ triangle for incoming predators.
 - Time-skip tag: "⏩ day 10" top-left in a white pill with dark text, sliding in for ~1.5 s.
-- Easter eggs: 1–2 small props with our own logo (a framed poster, a sticker on a tool). Never a corner watermark.
+- Branding: plan where our own logo fits before building (SKILL.md step 7). Put it on the table if it fits there, otherwise on another flat surface in the world that faces the camera. Small extra props with the logo are fine. Never a corner watermark.
 
 ## 7. Sound (free-sfx-library + music-files by default; Epidemic Sound if connected)
 - **Source, default (free, scriptable, no account):**
