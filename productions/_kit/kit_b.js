@@ -1,9 +1,9 @@
 const ev = x => t => typeof x === "function" ? x(t) : (x.clone ? x.clone() : x);
-const SIGN = grp(0, .012, 2.35);
-{ const plate = mesh(new THREE.PlaneGeometry(1.3, .4), BASIC(0x1b1c21), 0, 0, 0, SIGN, false);
-  const art = mesh(new THREE.PlaneGeometry(1.18, .32), BASIC(0xffffff, { map: ctex(1540, 420, g => g.drawImage(logo, 0, 0, 1540, 420)), transparent: true }), 0, .004, 0, SIGN, false);
+const INYA_SIGN = grp(0, .012, 2.35);
+{ const plate = mesh(new THREE.PlaneGeometry(1.3, .4), BASIC(0x1b1c21), 0, 0, 0, INYA_SIGN, false);
+  const art = mesh(new THREE.PlaneGeometry(1.18, .32), BASIC(0xffffff, { map: ctex(1540, 420, g => g.drawImage(logo, 0, 0, 1540, 420)), transparent: true }), 0, .004, 0, INYA_SIGN, false);
   plate.rotation.x = art.rotation.x = -PI / 2; }
-if (typeof SIGN_AT !== "undefined") SIGN.position.set(...SIGN_AT);
+if (typeof SIGN_AT !== "undefined") INYA_SIGN.position.set(...SIGN_AT);
 function camK(i, t) { const k = KF[i], raw = { p: ev(k.p)(t), l: ev(k.l)(t), f: ev(k.f)(t) };
   if (i === 0 || t - k.t >= k.g) return raw; const b = sm(0, 1, (t - k.t) / k.g), q = camK(i - 1, t);
   return { p: q.p.lerp(raw.p, b), l: q.l.lerp(raw.l, b), f: lerp(q.f, raw.f, b) }; }
