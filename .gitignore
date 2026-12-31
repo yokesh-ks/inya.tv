@@ -27,3 +27,7 @@ output-carousel/**/slides.html
 # Logs
 *.log
 productions/**/log.txt
+
+# Bundled scene scripts, recreated by each build
+productions/**/work/scene.entry.js
+productions/**/work/video/assets/scene.js
