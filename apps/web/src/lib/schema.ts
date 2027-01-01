@@ -10,7 +10,7 @@ export const organization = {
   name: site.name,
   alternateName: site.otherNames,
   url: `${site.url}/`,
-  logo: new URL(site.logo, site.url).href,
+  logo: `${site.url}${site.logo}`,
   description: site.description,
   sameAs: site.profiles,
   founder: { "@type": "Person", name: site.maker.name, url: site.maker.url, sameAs: site.maker.profiles },

@@ -4,7 +4,7 @@ import ArticleList from "@/components/ArticleList.astro";
 import InstagramButton from "@/components/InstagramButton.astro";
 import Link from "@/components/Link.astro";
 import ScrollScene from "@/components/ScrollScene.astro";
-import { site } from "@/config/site";
+import { withBase } from "@/config/site";
 import Base from "@/layouts/Base.astro";
 import { getArticles, reelLink } from "@/lib/articles";
 import { linkProps } from "@/lib/links";
@@ -44,7 +44,7 @@ const checked = data.factsChecked.toLocaleDateString("en-GB", { dateStyle: "long
         datePublished: data.pubDate.toISOString(),
         dateModified: data.factsChecked.toISOString(),
         mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
-        image: new URL(data.ogImage ?? "/og/home.png", Astro.site),
+        image: new URL(withBase(data.ogImage ?? "/og/home.png"), Astro.site),
         author: { "@id": organizationId },
         publisher: { "@id": organizationId },
         citation: data.sources.map((source) => source.url),

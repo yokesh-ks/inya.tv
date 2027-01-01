@@ -3,9 +3,18 @@ const instagram = {
   url: "https://www.instagram.com/inya.tv/",
 };
 
+/**
+ * Empty at the root of the old subdomain. Set SITE_BASE=/inyatv to build for
+ * www.ingeniousclan.com/inyatv.
+ */
+export const base = (process.env.SITE_BASE ?? "").replace(/\/+$/, "");
+
+/** A root-relative path, under the base the site is served from. */
+export const withBase = (path: string) => `${base}${path}`;
+
 export const site = {
   /** The one place the domain is set. Canonical links, sitemap and RSS all use it. */
-  url: "https://inya.tv.ingeniousclan.com",
+  url: base ? `https://www.ingeniousclan.com${base}` : "https://inya.tv.ingeniousclan.com",
   name: "inya.tv",
   /** Other ways people write the name, so search engines match them too. */
   otherNames: ["Inya TV", "inyatv", "@inya.tv"],

@@ -1,0 +1,7 @@
+name = "inyatv-path"
+main = "inyatv.js"
+compatibility_date = "2027-01-01"
+routes = [{ pattern = "www.ingeniousclan.com/inyatv*", zone_name = "ingeniousclan.com" }]
+
+[vars]
+ORIGIN = "https://REPLACE-ME.pages.dev"

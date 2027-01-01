@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { site } from "@/config/site";
+import { site, withBase } from "@/config/site";
 
 /**
  * Published articles, newest first. The site is static, so "published" means
@@ -18,7 +18,7 @@ export async function getArticles() {
 }
 
 export function articlePath(article: CollectionEntry<"articles">) {
-  return `/articles/${article.id}/`;
+  return withBase(`/articles/${article.id}/`);
 }
 
 /** Links to the reel once `reelUrl` is set, and to the profile until then. */

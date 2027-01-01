@@ -1,7 +1,7 @@
 ---
 import "@/styles/global.css";
 import SiteHeader from "@/components/SiteHeader.astro";
-import { site } from "@/config/site";
+import { site, withBase } from "@/config/site";
 import { linkProps } from "@/lib/links";
 
 interface Props {
@@ -14,7 +14,7 @@ interface Props {
 }
 const { title, description, ogImage = "/og/home.png", ogType = "website", jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(ogImage, Astro.site);
+const image = new URL(withBase(ogImage), Astro.site);
 ---
 
 <!doctype html>
@@ -25,7 +25,7 @@ const image = new URL(ogImage, Astro.site);
       /* Visitor tracking, left out of `npm run dev` and loaded only once the visitor accepts
          (public/consent.js). Google Tag Manager loads Google Analytics. */
       import.meta.env.PROD && (
-        <script is:inline defer src="/consent.js" data-gtm="GTM-K6WZKVQ9" data-clarity="zy57srxza2" data-button="none" />
+        <script is:inline defer src={withBase("/consent.js")} data-gtm="GTM-K6WZKVQ9" data-clarity="zy57srxza2" data-button="none" />
       )
     }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,11 +33,11 @@ const image = new URL(ogImage, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {site.profiles.map((profile) => <link rel="me" href={profile} />)}
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="48x48" />
+    <link rel="icon" href={withBase("/favicon.svg")} sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+    <link rel="manifest" href={withBase("/site.webmanifest")} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={withBase("/rss.xml")} />
     <meta name="theme-color" content="#cfe3ee" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content={ogType} />
@@ -65,7 +65,7 @@ const image = new URL(ogImage, Astro.site);
       </p>
       <div class="flex flex-wrap gap-x-6">
         <a class="inline-flex min-h-11 items-center underline underline-offset-4" {...linkProps(site.instagram.url)}>{site.instagram.handle} on Instagram</a>
-        <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/about/">About</a>
+        <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={withBase("/about/")}>About</a>
         <button type="button" class="inline-flex min-h-11 items-center underline underline-offset-4" data-cookie-settings>Cookie settings</button>
         {site.legal.map(({ label, url }) => (
           <a class="inline-flex min-h-11 items-center underline underline-offset-4" {...linkProps(url)}>{label}</a>

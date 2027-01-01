@@ -1,13 +1,13 @@
 ---
 import Logo from "@/assets/logo.svg";
 import InstagramButton from "@/components/InstagramButton.astro";
-import { site } from "@/config/site";
+import { site, withBase } from "@/config/site";
 ---
 
 <header
   class="site-header sticky top-0 z-10 flex h-(--header-height) items-center justify-between border-b border-transparent bg-secondary px-5 sm:px-16"
 >
-  <a href="/" class="inline-flex min-h-11 items-center">
+  <a href={withBase("/")}class="inline-flex min-h-11 items-center">
     <Logo class="h-9 w-auto" />
   </a>
   <InstagramButton href={site.instagram.url} variant="dark" size="compact">
