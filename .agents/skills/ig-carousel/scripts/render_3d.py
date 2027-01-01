@@ -32,7 +32,7 @@ fonts = "".join(
 page = work / "slides.html"
 page.write_text((HERE / "stage3d.html").read_text()
                 .replace("__FONTS__", fonts)
-                .replace("__LOGO__", (ROOT / "apps/web/public/icon-512.png").as_uri())
+                .replace("__LOGO__", (ROOT / "assets/brand/icon-512.png").as_uri())
                 .replace("__PROPS__", props)
                 .replace("__SPEC__", json.dumps(spec).replace("</", "<\\/")))
 

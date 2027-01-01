@@ -12,6 +12,6 @@ Plan: run 3 weeks, analyze performance, improve the content, repeat.
 Run from the repo root (needs Pillow):
 
 ```
-python3 social/2026-12-27-three-weeks-scheduled/linkedin/poster.py assets/fonts/Inter.ttf apps/web/public/icon-512.png social/2026-12-27-three-weeks-scheduled/raw/calendar-jan-2027.png social/2026-12-27-three-weeks-scheduled/linkedin/poster.png
-python3 social/2026-12-27-three-weeks-scheduled/x/image.py assets/fonts/Inter.ttf apps/web/public/icon-512.png social/2026-12-27-three-weeks-scheduled/raw/calendar-jan-2027.png social/2026-12-27-three-weeks-scheduled/x/image.png
+python3 social/2026-12-27-three-weeks-scheduled/linkedin/poster.py assets/fonts/Inter.ttf assets/brand/icon-512.png social/2026-12-27-three-weeks-scheduled/raw/calendar-jan-2027.png social/2026-12-27-three-weeks-scheduled/linkedin/poster.png
+python3 social/2026-12-27-three-weeks-scheduled/x/image.py assets/fonts/Inter.ttf assets/brand/icon-512.png social/2026-12-27-three-weeks-scheduled/raw/calendar-jan-2027.png social/2026-12-27-three-weeks-scheduled/x/image.png
 ```

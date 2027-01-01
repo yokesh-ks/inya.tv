@@ -15,7 +15,7 @@ social/<date>-<slug>/
 ```
 
 Every `.py` next to an image is the script that draws it (Pillow, Inter font from
-`assets/fonts/`, icon from `apps/web/public/`). Its arguments are listed in the post's `brief.md`.
+`assets/fonts/`, icon from `assets/brand/`). Its arguments are listed in the post's `brief.md`.
 
 ## Tracker
 

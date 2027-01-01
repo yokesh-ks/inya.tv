@@ -51,11 +51,10 @@ hashtags, British English), those win.
   numbers) back into the decision. Routes, never makes anything itself.
   First-party. State at `state/social/` (`week.md`, `results.md`).
 - **web-article** (`.agents/skills/web-article/SKILL.md`) — turns a finished
-  production into a draft article on the website (`apps/web`): text from the
-  production's `narration.md` and `facts.md`, a cartoon, the 1200x630 link
-  preview picture and the next free publish date. The `article-writer` agent
-  runs it as the last step of `build-up-shorts`. Stays `draft: true` until the
-  user approves it. First-party.
+  production into a draft article in `stories/`: text from the production's
+  `narration.md` and `facts.md`, a cartoon and the next free publish date. The
+  `article-writer` agent runs it as the last step of `build-up-shorts`. Stays
+  `draft: true` until the user approves it. First-party.
 - More skills (e.g. an image generator) land here as they're built.
 
 ### Vendored skills (`.agents/skills/`)
@@ -76,7 +75,7 @@ state files into the repo:
 - **grill-me** and **grilling** — interviews you about a plan until nothing is
   left open; `/grill-me` calls `grilling`. From `mattpocock/skills` (MIT),
   unmodified.
-- **frontend-design** — design guidance for new UI such as `apps/web`. From
+- **frontend-design** — design guidance for new UI. From
   `anthropics/skills` (Apache 2.0), unmodified.
 - **humanizer** (`.agents/skills/humanizer/SKILL.md`) — rewrites AI-sounding
   prose without changing what it says. From `blader/humanizer` v5.0.2 (MIT),
@@ -134,29 +133,19 @@ real-world colours. Productions load them with `@toon3d/core/Model.jsx` (React T
 before building a new model, and keep reusable models there, not inside a production. Install
 once with `npm ci --prefix assets/toon3d`.
 
-## Website (`apps/web`)
+## Stories (`stories/`)
 
-The public inya.tv site: a fresh Astro site (Tailwind 4, shadcn/ui components restyled in
-`src/components/ui/`) whose one job is sending visitors to the inya.tv Instagram. Static, no
-client framework code. Run `npm ci`, then `npm run dev`, `npm run check` or `npm run build` in
-`apps/web`. Hosting is Cloudflare Pages, connected to this repo from the Cloudflare dashboard:
-root directory `apps/web`, build command `npm run build`, output directory `dist`, production
-branch `main`. Nothing in this repo deploys it.
+The articles for inya.tv, one per reel, in `stories/<slug>.mdx`. This repo holds the content only:
+the site is rendered from the `ingeniousclan.com` repo. What that site needs (schema, components,
+cartoons, styles, link preview pictures) is in `assets/stories/`, described in its `README.md`.
+Logo and icons are in `assets/brand/`.
 
-- **One article per reel** in `stories/<slug>.mdx` at the repo root (`.md` works too). Fields are
-  documented in `src/content.config.ts`. Facts come from the production's `facts.md`, with its
-  hedges kept, and every article lists its sources.
-- **`pubDate` decides what is live.** Write it with the India offset
-  (`2026-12-26T08:00:00+05:30`). A build includes only articles whose time has passed: the newest
-  is the home page hero (its `hook` and `scene`), the rest are the list below. Rebuild after a
-  reel goes out. `npm run dev` also shows upcoming articles.
-- **`reelUrl`** is the reel's own Instagram link. Until it is set, buttons go to the profile.
-- **Cartoons** live in `src/components/scenes/`. Add a new one to `names.ts` and `index.ts`;
+- Facts come from the production's `facts.md`, with its hedges kept, and every article lists its
+  sources.
+- `pubDate` decides what is live. Write it with the India offset (`2026-12-26T08:00:00+05:30`).
+- `reelUrl` is the reel's own Instagram link.
+- Cartoons live in `assets/stories/components/scenes/`. Add a new one to `names.ts` and `index.ts`;
   `<Stage part={n} />` in an article marks where part `n` appears.
-- **Link preview pictures** are 1200x630 PNGs in `public/og/`, set with `ogImage`. They are
-  photographed from `src/pages/og/[id].astro`, a page that exists only in `npm run dev`, by the
-  `web-article` skill's `shots.mjs`.
-- The domain and Instagram address are set once, in `src/config/site.ts`.
 
 ## Shared infrastructure
 
