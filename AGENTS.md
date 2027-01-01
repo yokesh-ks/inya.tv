@@ -140,6 +140,11 @@ the site is rendered from the `ingeniousclan.com` repo. What that site needs (sc
 cartoons, styles, link preview pictures) is in `assets/stories/`, described in its `README.md`.
 Logo and icons are in `assets/brand/`.
 
+That site's `scripts/sync-inyatv.mjs` downloads this repo's `main` on every build and copies
+`stories/`, `assets/stories/components/scenes/` and `assets/stories/og/`. So a story goes live once
+it is on `main` and `ingeniousclan.com` is rebuilt after its `pubDate`. If you move any of those
+paths, change the script too and push both repos together, this one first.
+
 - Facts come from the production's `facts.md`, with its hedges kept, and every article lists its
   sources.
 - `pubDate` decides what is live. Write it with the India offset (`2026-12-26T08:00:00+05:30`).
