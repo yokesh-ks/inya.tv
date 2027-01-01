@@ -17,7 +17,7 @@ user's call.
 `productions/<date>-<slug>/` with the narration (the story) and `facts.md` (the claims and sources).
 The narration is in `narration.md`, or in the file it links to, often `work/voice/paragraphs.txt`.
 If the narration's words or `facts.md` are missing, stop and say which. If `apps/web/node_modules` is
-missing, run `npm --prefix apps/web ci`. Then list `apps/web/src/content/articles/`: if one already
+missing, run `npm --prefix apps/web ci`. Then list `stories/`: if one already
 covers this video, revise that file and keep its `pubDate`, `reelUrl` and file name.
 
 Read two existing articles and their cartoons before writing. They are the standard for length, tone
@@ -27,7 +27,7 @@ and shape.
 
 ### 1. Write the article
 
-`apps/web/src/content/articles/<article-slug>.mdx`. The slug is the question people search for, in
+`stories/<article-slug>.mdx`. The slug is the question people search for, in
 kebab case (`why-do-data-centers-use-so-much-water`), not the production's folder name.
 
 ```yaml

@@ -143,7 +143,7 @@ client framework code. Run `npm ci`, then `npm run dev`, `npm run check` or `npm
 root directory `apps/web`, build command `npm run build`, output directory `dist`, production
 branch `main`. Nothing in this repo deploys it.
 
-- **One article per reel** in `src/content/articles/<slug>.mdx` (`.md` works too). Fields are
+- **One article per reel** in `stories/<slug>.mdx` at the repo root (`.md` works too). Fields are
   documented in `src/content.config.ts`. Facts come from the production's `facts.md`, with its
   hedges kept, and every article lists its sources.
 - **`pubDate` decides what is live.** Write it with the India offset

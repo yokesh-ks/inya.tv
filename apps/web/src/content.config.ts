@@ -4,7 +4,7 @@ import { z } from "astro/zod";
 import { sceneNames } from "./components/scenes/names";
 
 const articles = defineCollection({
-  loader: glob({ base: "./src/content/articles", pattern: "**/*.{md,mdx}" }),
+  loader: glob({ base: "../../stories", pattern: "**/*.{md,mdx}" }),
   schema: z.object({
     /** The question, as the heading on the page. */
     title: z.string(),

@@ -12,7 +12,7 @@ import { promisify } from "node:util";
 const [slug, review] = process.argv.slice(2);
 if (!slug || !review) throw new Error("Usage: shots.mjs <article-slug> <review-folder>");
 const web = resolve("apps/web");
-if (!globSync(`${web}/src/content/articles/${slug}.{md,mdx}`).length) throw new Error(`No article called ${slug}`);
+if (!globSync(`${web}/../../stories/${slug}.{md,mdx}`).length) throw new Error(`No article called ${slug}`);
 
 // The video pipeline (HyperFrames) already keeps a headless Chrome here.
 const chrome = [

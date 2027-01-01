@@ -22,7 +22,7 @@ export function nextDate(pubDates, now = Date.now()) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const dir = "apps/web/src/content/articles";
+  const dir = "stories";
   const at = process.argv.indexOf("--skip");
   const skip = at > 0 ? process.argv[at + 1] : undefined;
   const dates = readdirSync(dir)
