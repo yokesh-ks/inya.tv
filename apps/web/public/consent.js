@@ -1,7 +1,7 @@
 // Cookie consent for IngeniousClan's apps. No analytics loads until the visitor accepts.
 // The original lives in the ingeniousclan.com repository (shared/consent.js), with its tests.
 //
-//   <script src="/consent.js" data-gtm="GTM-…" data-ga="G-…" data-clarity="…" defer></script>
+//   <script src="/consent.js" data-gtm="GTM-…" data-ga="G-…" data-clarity="…" data-posthog="phc_…" defer></script>
 //
 // Any element with data-cookie-settings reopens the banner; with none, a small button is added
 // (data-button="none" turns that off).
@@ -64,6 +64,15 @@
           (window.clarity.q = window.clarity.q || []).push(arguments);
         };
       script("https://www.clarity.ms/tag/" + ids.clarity);
+    }
+    if (ids.posthog) {
+      // PostHog's script reads its settings from this queue when it arrives.
+      window.posthog = window.posthog || [];
+      window.posthog.__SV = 1;
+      window.posthog._i = [
+        [ids.posthog, { api_host: "https://us.i.posthog.com", defaults: "2026-05-30", person_profiles: "identified_only" }],
+      ];
+      script("https://us-assets.i.posthog.com/static/array.js");
     }
   }
 
