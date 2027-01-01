@@ -1,6 +1,11 @@
 # Rendering the stories
 
-This repo holds the content. Another Astro site renders it. It needs:
+This repo holds the content. The `ingeniousclan.com` site renders it: its
+`scripts/sync-inyatv.mjs` copies `stories/`, `components/scenes/` and `og/` from this repo's `main`
+at build time. It has its own `Stage`, `ShareBar`, `ComparisonTable` and styles, so a new component
+has to be added there too.
+
+The full list, for any renderer:
 
 ## What to read
 
